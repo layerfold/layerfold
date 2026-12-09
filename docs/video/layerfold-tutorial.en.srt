@@ -1,0 +1,60 @@
+1
+00:00:04,865 --> 00:00:09,369
+This is the home screen: the current state of your system and a live preview.
+
+2
+00:00:09,369 --> 00:00:23,882
+Pick a ready-made profile and see how it looks. Nothing changes on your system until you apply.
+
+3
+00:00:23,882 --> 00:00:27,086
+In Modules you turn on and tweak each customization, with the preview following along.
+
+4
+00:00:27,086 --> 00:00:32,779
+Rounded window corners, with real anti-aliasing.
+
+5
+00:00:32,779 --> 00:00:40,020
+Floating taskbar: whole or split into pills, like Windows 11.
+
+6
+00:00:40,020 --> 00:00:50,663
+Transparent taskbar with blur or acrylic, and centered icons.
+
+7
+00:00:50,663 --> 00:00:56,448
+Taskbar items: clock with seconds, system icons, search and notifications.
+
+8
+00:00:56,448 --> 00:01:08,555
+Ready-made cursor themes, or import the ones you download from the internet.
+
+9
+00:01:08,555 --> 00:01:13,482
+System colors: dark mode, transparency and the Windows accent color.
+
+10
+00:01:13,482 --> 00:01:24,290
+Like it? Click Apply. “Revert all” or Ctrl+Shift+R bring back the original look instantly.
+
+11
+00:01:24,290 --> 00:01:30,149
+Profiles: apply, create, duplicate, import and export your combinations.
+
+12
+00:01:30,149 --> 00:01:45,025
+Just reinstalled Windows? The Apps tab has the official downloads, and what's already installed is marked.
+
+13
+00:01:45,025 --> 00:01:49,327
+Choose the panel's accent color, its theme and whether it starts with Windows.
+
+14
+00:01:49,327 --> 00:01:53,921
+Global shortcuts work even with Layerfold in the tray.
+
+15
+00:01:53,921 --> 00:02:02,230
+An independent open-source project (MIT license), crediting the projects that inspired it.
+

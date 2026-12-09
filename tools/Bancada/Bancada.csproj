@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <NoWarn>$(NoWarn);WFO0003;CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Layerfold.Modules\Layerfold.Modules.csproj" />
+    <ProjectReference Include="..\..\src\Layerfold.Guard\Layerfold.Guard.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Target Name="CopiarGuard" AfterTargets="Build">
+    <ItemGroup>
+      <ArquivosGuard Include="..\..\src\Layerfold.Guard\bin\$(Configuration)\net10.0-windows\Layerfold.Guard.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ArquivosGuard)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

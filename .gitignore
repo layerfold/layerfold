@@ -1,0 +1,14 @@
+# Repositórios de terceiros clonados só para estudo
+refs/
+
+# Build
+bin/
+obj/
+.vs/
+*.user
+
+# Arquivos gerados (publicar como anexos da Release no GitHub)
+dist/
+docs/video/*.mp4
+docs/video/*.wav
+/*.mp4

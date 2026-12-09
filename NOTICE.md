@@ -1,0 +1,35 @@
+# Créditos e licenças de terceiros
+
+O Layerfold é distribuído sob a licença MIT (veja `LICENSE`). É um projeto independente, sem relação com a Microsoft nem com o Windhawk.
+
+**Nenhum código GPL foi copiado.** Os projetos GPL abaixo serviram de estudo: entendemos *qual* técnica eles usam e escrevemos a nossa implementação do zero. Onde reaproveitamos ideias de projetos MIT, isso está indicado.
+
+## Inspirações e estudo
+
+| Projeto | Licença | O que aprendemos com ele |
+|---|---|---|
+| [RoundedTB](https://github.com/torchgm/RoundedTB) | GPL-3.0 | Barra com margens e cantos por região (`SetWindowRgn`) e o "split mode" (barra dividida). Base da ideia da barra flutuante e do estilo dividido. |
+| [TranslucentTB](https://github.com/TranslucentTB/TranslucentTB) | GPL-3.0 | Transparência, desfoque e acrílico na barra via `SetWindowCompositionAttribute`, e como devolver o visual padrão (`WM_DWMCOMPOSITIONCHANGED`). |
+| [TaskbarX](https://github.com/ChrisAnd1998/TaskbarX) | MIT | Centralizar os ícones movendo a lista de tarefas (`MSTaskListWClass`) sem injeção. |
+| [Windhawk](https://github.com/ramensoftware/windhawk) | GPL-3.0 | Ideia de personalização em módulos independentes. |
+| [ExplorerPatcher](https://github.com/valinet/ExplorerPatcher) | GPL-2.0 | Estudo da estrutura da barra e do Explorer. |
+| [Open-Shell](https://github.com/Open-Shell/Open-Shell-Menu) | MIT | Referência de integração com o shell do Windows 10. |
+| [FluentWpfCore](https://github.com/TwilightLemon/FluentWpfCore) | MIT | Efeitos de vidro (acrílico/desfoque) em janelas WPF no Windows 10. |
+| [EarTrumpet](https://github.com/File-New-Project/EarTrumpet) | MIT | Referência de app de bandeja moderno em WPF. |
+| [Lively Wallpaper](https://github.com/rocksdanister/lively) | GPL-3.0 | Inspiração para ideias futuras (papel de parede animado). |
+| [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) | MIT | Estilo dos ícones da interface (desenhados por nós no mesmo estilo). |
+
+## Dependências
+
+| Pacote | Licença |
+|---|---|
+| [.NET](https://github.com/dotnet/runtime) e [WPF](https://github.com/dotnet/wpf) | MIT |
+| [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | MIT |
+| [xUnit](https://github.com/xunit/xunit) (só testes) | Apache-2.0 |
+
+## Recursos do sistema
+
+- Ícones da interface: fonte **Segoe MDL2 Assets**, que já vem no Windows 10 (não é redistribuída).
+- Temas de cursor do Layerfold (Neon, Oceano, Grafite, Pôr do sol): desenhados pelo próprio app, em código.
+- Temas de cursor importados pelo usuário pertencem aos seus autores; o Layerfold só copia os arquivos `.cur`/`.ani` para a pasta do usuário. O botão "Procurar temas na web" abre a biblioteca pública do [RW Designer](https://www.rw-designer.com/cursor-library), sem vínculo com o Layerfold.
+- Trilha de fundo do vídeo de apresentação: composta e sintetizada em código para este projeto (tools/Video/Musica.cs), sem samples de terceiros. Livre para qualquer uso (CC0).

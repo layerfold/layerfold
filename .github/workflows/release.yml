@@ -1,0 +1,26 @@
+name: Release
+
+# Ao criar uma tag "v*" (ex.: v0.1.0), compila e anexa APENAS o Layerfold.exe à Release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Testes
+        run: dotnet test tests/Layerfold.Tests -c Release
+      - name: Publicar Layerfold.exe (arquivo único)
+        run: dotnet publish src/Layerfold.App -c Release -r win-x64 -o dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Layerfold.exe
+          body_path: docs/release-notes.md

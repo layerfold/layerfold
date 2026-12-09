@@ -1,0 +1,206 @@
+<UserControl x:Class="Layerfold.App.Views.ModulosView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Layerfold.App.Controles"
+             xmlns:vm="clr-namespace:Layerfold.App.ViewModels">
+    <UserControl.Resources>
+        <!-- Controles de configuração por tipo -->
+        <DataTemplate DataType="{x:Type vm:SliderViewModel}">
+            <Grid Margin="0,5">
+                <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="64"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Rotulo}" Style="{StaticResource TxtSecundario}" VerticalAlignment="Center"/>
+                <Slider Grid.Column="1" Style="{StaticResource SliderLf}" Minimum="{Binding Minimo}" Maximum="{Binding Maximo}"
+                        TickFrequency="{Binding Passo}" SmallChange="{Binding Passo}" LargeChange="{Binding Passo}"
+                        Value="{Binding Valor}" AutomationProperties.Name="{Binding Rotulo}"/>
+                <Border Grid.Column="2" HorizontalAlignment="Right" CornerRadius="6" Padding="8,3" Background="{DynamicResource SuperficieForte}">
+                    <TextBlock Text="{Binding Texto}" FontSize="12" FontWeight="SemiBold"/>
+                </Border>
+                <TextBlock Grid.Row="1" Grid.ColumnSpan="3" Text="{Binding Aviso}" Style="{StaticResource AvisoOpcao}"
+                           Visibility="{Binding Aviso, Converter={StaticResource NuloVis}}"/>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SelecaoViewModel}">
+            <Grid Margin="0,5">
+                <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Rotulo}" Style="{StaticResource TxtSecundario}" VerticalAlignment="Center"/>
+                <ComboBox Grid.Column="1" Style="{StaticResource ComboLf}" HorizontalAlignment="Left" MinWidth="190" MaxWidth="300"
+                          ItemsSource="{Binding Opcoes}" SelectedItem="{Binding Selecionada}" DisplayMemberPath="Texto"
+                          AutomationProperties.Name="{Binding Rotulo}"/>
+                <TextBlock Grid.Row="1" Grid.ColumnSpan="3" Text="{Binding Aviso}" Style="{StaticResource AvisoOpcao}"
+                           Visibility="{Binding Aviso, Converter={StaticResource NuloVis}}"/>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AlternarViewModel}">
+            <Grid Margin="0,7">
+                <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Rotulo}" Style="{StaticResource TxtSecundario}" VerticalAlignment="Center"/>
+                <CheckBox Grid.Column="1" Style="{StaticResource Alternador}" IsChecked="{Binding Valor}" AutomationProperties.Name="{Binding Rotulo}"/>
+                <TextBlock Grid.Row="1" Grid.ColumnSpan="3" Text="{Binding Aviso}" Style="{StaticResource AvisoOpcao}"
+                           Visibility="{Binding Aviso, Converter={StaticResource NuloVis}}"/>
+            </Grid>
+        </DataTemplate>
+
+        <!-- Cartão do módulo -->
+        <DataTemplate x:Key="CartaoModulo" DataType="{x:Type vm:ModuloViewModel}">
+            <Grid x:Name="cartao" Margin="0,0,0,12">
+                <Border x:Name="fundoCartao" Style="{StaticResource Cartao}" Padding="0"/>
+                <Border x:Name="realce" CornerRadius="12" Background="{DynamicResource SuperficieRealce}" Opacity="0" IsHitTestVisible="False"/>
+                <Border x:Name="contornoAtivo" CornerRadius="12" BorderThickness="1" BorderBrush="{DynamicResource DestaqueGradiente}" Opacity="0" IsHitTestVisible="False"/>
+                <StackPanel>
+                    <Grid Margin="16,14,16,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="tileIcone" Width="42" Height="42" CornerRadius="11" Background="{DynamicResource SuperficieForte}" VerticalAlignment="Top">
+                            <Path x:Name="icone" Width="24" Height="24" Data="{Binding Icone, Converter={StaticResource Recurso}}"
+                                  Stroke="{DynamicResource TextoSecundario}" StrokeThickness="1.6" StrokeLineJoin="Round"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" Grid.ColumnSpan="2" Margin="14,0,16,0" VerticalAlignment="Center">
+                            <WrapPanel>
+                                <TextBlock Text="{Binding Nome}" FontSize="15" FontWeight="SemiBold" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <Border Style="{StaticResource Etiqueta}" Background="{DynamicResource SuperficieForte}" Margin="0,0,6,0">
+                                    <TextBlock Text="{Binding Etiqueta}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextoSecundario}"/>
+                                </Border>
+                                <Border CornerRadius="99" Padding="8,2,9,3" Background="#26FFB547" VerticalAlignment="Center"
+                                        Visibility="{Binding Pendente, Converter={StaticResource BoolVis}}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="6" Height="6" Fill="{DynamicResource Aviso}" Margin="0,1,6,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Estado.Pendente}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Aviso}"/>
+                                    </StackPanel>
+                                </Border>
+                            </WrapPanel>
+                            <TextBlock Text="{Binding Descricao}" Style="{StaticResource TxtSecundario}" Margin="0,3,0,0"/>
+                            <TextBlock Text="{Binding MotivoIndisponivel}" FontSize="12" Foreground="{DynamicResource Aviso}" Margin="0,4,0,0"
+                                       TextWrapping="Wrap" Visibility="{Binding Suportado, Converter={StaticResource BoolVisInv}}"/>
+                        </StackPanel>
+                        <CheckBox Grid.Column="3" Style="{StaticResource Alternador}" IsChecked="{Binding Ativo}" IsEnabled="{Binding Suportado}"
+                                  AutomationProperties.Name="{Binding Nome}"/>
+                    </Grid>
+                    <c:Expansor Expandido="{Binding Expandido}">
+                        <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Borda}" Padding="72,10,18,14">
+                            <StackPanel>
+                                <ItemsControl ItemsSource="{Binding Itens}" Focusable="False"/>
+                                <!-- Cursor: temas baixados da internet -->
+                                <Border Visibility="{Binding EhCursor, Converter={StaticResource BoolVis}}" Margin="0,10,0,0" Padding="12,10"
+                                        CornerRadius="10" Background="{DynamicResource SuperficieForte}">
+                                    <StackPanel>
+                                        <WrapPanel>
+                                            <Button Style="{StaticResource BtnSecundario}" c:Ui.Icone="&#xE896;" Content="{DynamicResource Cursor.Importar}" Margin="0,0,8,6"
+                                                    Command="{Binding DataContext.ImportarCursorCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                                            <Button Style="{StaticResource BtnFantasma}" c:Ui.Icone="&#xE774;" Content="{DynamicResource Cursor.Biblioteca}" Margin="0,0,8,6"
+                                                    Command="{Binding DataContext.AbrirBibliotecaCursoresCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                                            <Button Style="{StaticResource BtnFantasma}" c:Ui.Icone="&#xE74D;" Content="{DynamicResource Cursor.Remover}" Margin="0,0,0,6"
+                                                    Command="{Binding DataContext.RemoverTemaCursorCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                                        </WrapPanel>
+                                        <TextBlock Text="{DynamicResource Cursor.Importar.Dica}" Style="{StaticResource AvisoOpcao}" Margin="0"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </c:Expansor>
+                </StackPanel>
+            </Grid>
+            <DataTemplate.Triggers>
+                <Trigger SourceName="cartao" Property="IsMouseOver" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="realce" Storyboard.TargetProperty="Opacity" To="0.035" Duration="0:0:0.15"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="realce" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.25"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+                <DataTrigger Binding="{Binding Ativo}" Value="True">
+                    <Setter TargetName="tileIcone" Property="Background" Value="{DynamicResource DestaqueSuave}"/>
+                    <Setter TargetName="icone" Property="Stroke" Value="{DynamicResource DestaqueTexto}"/>
+                    <Setter TargetName="fundoCartao" Property="Background" Value="{DynamicResource SuperficieForte}"/>
+                    <DataTrigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="contornoAtivo" Storyboard.TargetProperty="Opacity" To="0.75" Duration="0:0:0.25"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.EnterActions>
+                    <DataTrigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="contornoAtivo" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.ExitActions>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Suportado}" Value="False">
+                    <Setter TargetName="cartao" Property="Opacity" Value="0.6"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,4,6,22">
+            <TextBox DockPanel.Dock="Right" x:Name="busca" Style="{StaticResource CaixaTexto}" Width="250" VerticalAlignment="Bottom"
+                     c:Ui.Icone="&#xE721;" c:Ui.DicaVazia="{DynamicResource Modulos.Busca}" AutomationProperties.Name="{DynamicResource Modulos.Busca}"
+                     Text="{Binding Busca, UpdateSourceTrigger=PropertyChanged}"/>
+            <StackPanel Margin="0,0,24,0">
+                <TextBlock Text="{DynamicResource Modulos.Titulo}" Style="{StaticResource TxtTitulo}"/>
+                <TextBlock Text="{DynamicResource Modulos.Subtitulo}" Style="{StaticResource TxtSecundario}" FontSize="14" Margin="0,6,0,0"/>
+            </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="22"/>
+                <ColumnDefinition Width="330"/>
+            </Grid.ColumnDefinitions>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0">
+                <StackPanel Margin="0,0,0,120">
+                    <ItemsControl ItemsSource="{Binding ModulosFiltrados}" ItemTemplate="{StaticResource CartaoModulo}" Focusable="False"/>
+                    <TextBlock Text="{DynamicResource Modulos.Nenhum}" Style="{StaticResource TxtSecundario}" Margin="4,8"
+                               Visibility="{Binding NenhumResultado, Converter={StaticResource BoolVis}}"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Column="2" Style="{StaticResource Cartao}" Padding="14" VerticalAlignment="Top" Margin="0,0,6,0">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Modulos.PreviewTitulo}" Style="{StaticResource TxtSubtitulo}" FontSize="14" Margin="2,0,0,10"/>
+                    <Border CornerRadius="10" BorderBrush="{DynamicResource Borda}" BorderThickness="1">
+                        <c:PreviewDesktop Estado="{Binding Preview}"/>
+                    </Border>
+                    <StackPanel Orientation="Horizontal" Margin="2,10,0,0">
+                        <TextBlock Style="{StaticResource Glifo}" Text="&#xE7B3;" FontSize="12" Foreground="{DynamicResource TextoTerciario}" Margin="0,0,6,0"/>
+                        <TextBlock Text="{DynamicResource Inicio.PreviewDica}" Style="{StaticResource TxtLegenda}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

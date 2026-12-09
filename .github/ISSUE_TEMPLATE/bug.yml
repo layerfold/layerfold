@@ -1,0 +1,68 @@
+name: 🐞 Problema
+description: Algo não funcionou como esperado
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por avisar! Se o visual do Windows ficou estranho, use **Reverter tudo** (`Ctrl+Shift+R`) ou feche o Layerfold: tudo volta ao original.
+  - type: input
+    id: versao-layerfold
+    attributes:
+      label: Versão do Layerfold
+      description: Configurações › Sobre
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Versão e build do Windows
+      description: "Tecla Windows + R › `winver` (ex.: Windows 10 22H2, build 19045.5247)"
+      placeholder: "Windows 10 22H2, build 19045.xxxx"
+    validations:
+      required: true
+  - type: dropdown
+    id: modulo
+    attributes:
+      label: Módulo
+      multiple: true
+      options:
+        - Cantos arredondados
+        - Barra flutuante
+        - Barra transparente
+        - Ícones centralizados
+        - Itens da barra
+        - Tema de cursor
+        - Cores do sistema
+        - Perfis
+        - Apps
+        - Painel / interface
+        - Outro
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Liguei ...
+        2. Cliquei em Aplicar ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava e o que aconteceu
+    validations:
+      required: true
+  - type: input
+    id: tela
+    attributes:
+      label: Monitores e escala
+      placeholder: "2 monitores, 1920×1080 em 100% e 2560×1440 em 125%"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (opcional)
+      description: "Arquivos em `%APPDATA%\Layerfold\logs` (erros.log, atividade.log, guard.log). Confira se não há nada pessoal antes de colar."
+      render: text

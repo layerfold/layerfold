@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layerfold — o Windows 10 com cara de novo</title>
+<meta name="description" content="Personalização simples, bonita e reversível para o Windows 10: cantos arredondados, barra flutuante, transparência, cursores e cores. Um único .exe, sem instalar nada.">
+<meta property="og:title" content="Layerfold">
+<meta property="og:description" content="O Windows 10 com cara de novo — sem instalar nada e com um botão para voltar atrás.">
+<meta property="og:image" content="capturas/1-inicio-escuro.png">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#090a10;--txt:#eef0f7;--mut:#9aa0b8;--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.045);--acc:#4cc2ff;--acc2:#7c6cff;--ok:#3ddc97;--warn:#ffb547}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:var(--acc);text-decoration:none}
+.fundo{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.fundo i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:flutua 18s ease-in-out infinite alternate}
+.fundo i:nth-child(1){width:620px;height:620px;background:#4c6cff;left:-180px;top:-160px}
+.fundo i:nth-child(2){width:520px;height:520px;background:#2ec8f0;right:-160px;top:80px;animation-delay:-6s}
+.fundo i:nth-child(3){width:640px;height:640px;background:#e04f9a;right:10%;top:900px;opacity:.25;animation-delay:-12s}
+@keyframes flutua{to{transform:translate(60px,40px) scale(1.1)}}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;gap:14px;padding:20px 0}
+nav .marca{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--txt)}
+nav .marca img{width:32px}
+nav .links{margin-left:auto;display:flex;gap:22px;font-size:14px}
+nav .links a{color:var(--mut)}nav .links a:hover{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .18s,box-shadow .18s,filter .18s;cursor:pointer;border:0}
+.btn.pri{background:linear-gradient(135deg,var(--acc),#3d8bff);color:#04121c;box-shadow:0 10px 30px -10px var(--acc)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px var(--acc)}
+.btn.sec{background:var(--card);border:1px solid var(--line);color:var(--txt)}.btn.sec:hover{border-color:var(--acc)}
+.hero{text-align:center;padding:70px 0 40px}
+.selo{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:99px;background:rgba(255,181,71,.12);color:var(--warn);font-size:13px;font-weight:600;margin-bottom:22px}
+.selo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warn);box-shadow:0 0 10px var(--warn)}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:0 0 18px;letter-spacing:-1.5px}
+h1 span{background:linear-gradient(120deg,var(--acc),var(--acc2) 60%,#e04f9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:19px;color:var(--mut);max-width:680px;margin:0 auto 32px}
+.acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.nota{margin-top:14px;font-size:13px;color:var(--mut)}
+.vitrine{margin:56px auto 0;max-width:1000px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 120px -30px rgba(76,108,255,.55);transform:perspective(1600px) rotateX(8deg);transition:transform .6s}
+.vitrine:hover{transform:perspective(1600px) rotateX(0)}
+.vitrine img{display:block;width:100%}
+section{padding:90px 0 20px}
+h2{font-size:clamp(28px,4vw,42px);margin:0 0 10px;letter-spacing:-.5px}
+.sub{color:var(--mut);font-size:17px;margin:0 0 40px;max-width:640px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(76,194,255,.45)}
+.card .ic{font-size:26px;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(76,194,255,.2),rgba(124,108,255,.2));margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:14px}
+
+/* ---------- demonstração ---------- */
+.demo{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}
+@media(max-width:860px){.demo{grid-template-columns:1fr}}
+.tela{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+ background:radial-gradient(700px 400px at 20% 20%,#3b5bdb 0,transparent 60%),radial-gradient(600px 420px at 85% 30%,#1aa6d1 0,transparent 60%),radial-gradient(600px 500px at 70% 100%,#b83280 0,transparent 60%),#141629}
+.win{position:absolute;background:#1d2030;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px -10px rgba(0,0,0,.6);transition:border-radius .35s}
+.win .tb{height:11%;min-height:16px;background:#252939;display:flex;align-items:center;justify-content:flex-end;gap:7%;padding:0 4%}
+.win .tb i{width:6px;height:6px;border-radius:50%;background:#59607a}
+.win .ln{height:5px;border-radius:3px;margin:7px 8%;background:#2f3446}
+.w1{left:14%;top:14%;width:46%;height:52%}
+.w2{left:50%;top:26%;width:40%;height:44%;background:#f2f3f8}.w2 .tb{background:#e2e4ec}.w2 .ln{background:#d4d7e2}
+.w1 .ln:nth-child(3){width:50%;background:#7c6cff}.w1 .ln:nth-child(5){width:40%;background:#3ddc97}.w1 .ln:nth-child(6){width:60%;background:#4cc2ff}
+.barra{position:absolute;left:0;right:0;bottom:0;height:9%;display:flex;align-items:center;gap:1.4%;padding:0 1.6%;background:rgba(16,17,24,.96);transition:all .4s}
+.barra .ini{width:3%;aspect-ratio:1;border-radius:3px;background:linear-gradient(135deg,#4cc2ff,#7c6cff)}
+.barra .apps{display:flex;gap:1.6%;flex:1;transition:padding .4s}
+.barra .apps b{width:3.6%;aspect-ratio:1;border-radius:5px;flex:none}
+.barra .relogio{width:7%;height:30%;border-radius:3px;background:#3a3f55}
+.tela.cantos .win{border-radius:10px;overflow:hidden}
+.tela.flutuante .barra{left:3%;right:3%;bottom:0;border-radius:14px 14px 0 0}
+.tela.transp .barra{background:rgba(16,17,24,.35);backdrop-filter:blur(14px)}
+.tela.centro .barra .apps{justify-content:center;padding-right:9%}
+.tela.claro .barra{background:rgba(238,240,246,.95)}.tela.claro.transp .barra{background:rgba(238,240,246,.4)}.tela.claro .barra .relogio{background:#c4c8d6}
+.tela.claro .w1{background:#f2f3f8}.tela.claro .w1 .tb{background:#e2e4ec}
+.cursor{position:absolute;left:62%;top:58%;width:18px;transition:filter .3s,transform .3s}
+.tela.neon .cursor{filter:drop-shadow(0 0 6px #2bf5ff) hue-rotate(150deg)}
+.painel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:11px;cursor:pointer;user-select:none}
+.sw:hover{background:rgba(255,255,255,.04)}
+.sw small{display:block;color:var(--mut);font-size:12px}
+.sw input{display:none}
+.sw .k{flex:none;width:42px;height:24px;border-radius:99px;background:#2a2e40;position:relative;transition:background .2s}
+.sw .k::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#9aa0b8;transition:transform .2s cubic-bezier(.2,.8,.3,1),background .2s}
+.sw input:checked+.k{background:var(--acc)}.sw input:checked+.k::after{transform:translateX(18px);background:#04121c}
+.reverter{width:100%;margin-top:6px;justify-content:center;background:rgba(255,90,90,.1);color:#ff8a8a;border:1px solid rgba(255,90,90,.25)}
+.dica{font-size:13px;color:var(--mut);margin:14px 4px 0}
+
+/* ---------- seções finais ---------- */
+.promessas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.promessas div{padding:18px;border-left:2px solid var(--acc);background:linear-gradient(90deg,rgba(76,194,255,.07),transparent)}
+.promessas b{display:block;margin-bottom:4px}
+.promessas span{color:var(--mut);font-size:14px}
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.galeria{grid-template-columns:1fr}}
+.galeria img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.galeria figcaption{color:var(--mut);font-size:13px;text-align:center;margin-top:8px}
+.beta{border:1px solid rgba(255,181,71,.3);background:rgba(255,181,71,.06);border-radius:18px;padding:30px}
+.beta h2{font-size:28px}
+.passos{counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.passos li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04121c;font-weight:700;margin-bottom:12px}
+.passos b{display:block;margin-bottom:4px}.passos span{color:var(--mut);font-size:14px}
+kbd{font:12px Consolas,monospace;padding:2px 7px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;background:rgba(255,255,255,.05)}
+footer{padding:80px 0 50px;color:var(--mut);font-size:13px;text-align:center}
+.revela{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.revela.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="fundo"><i></i><i></i><i></i></div>
+
+<div class="wrap">
+  <nav>
+    <a class="marca" href="#"><img src="logo.png" alt="">Layerfold</a>
+    <div class="links">
+      <a href="#demo">Experimente</a>
+      <a href="#recursos">Recursos</a>
+      <a href="GUIA.md" class="link-repo" data-caminho="blob/main/docs/GUIA.md">Guia</a>
+      <a href="#" class="link-repo" data-caminho="">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="selo">Novo · versão 0.1.0 beta</div>
+    <h1>O Windows 10 com<br><span>cara de novo.</span></h1>
+    <p>Cantos arredondados, barra flutuante, transparência, cursores e cores — num único arquivo, sem instalar nada e com um botão para voltar tudo atrás.</p>
+    <div class="acoes">
+      <a class="btn pri link-repo" href="#" data-caminho="releases/latest">⬇&nbsp; Baixar Layerfold.exe</a>
+      <a class="btn sec" href="#demo">Experimentar no navegador</a>
+    </div>
+    <div class="nota">Windows 10 (1903+) e 11 · grátis e de código aberto · sem administrador</div>
+    <div class="vitrine revela"><img src="capturas/1-inicio-escuro.png" alt="Tela inicial do Layerfold"></div>
+  </header>
+
+  <!-- ===== demonstração ===== -->
+  <section id="demo" class="revela">
+    <h2>Ligue. Veja. Aplique.</h2>
+    <p class="sub">Este é o mesmo princípio do painel: uma pré-visualização que muda na hora. No app, nada chega ao Windows até você clicar em <b>Aplicar</b>.</p>
+    <div class="demo">
+      <div class="tela" id="tela">
+        <div class="win w1"><div class="tb"><i></i><i></i><i></i></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+        <div class="win w2"><div class="tb"><i></i><i></i><i></i></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+        <svg class="cursor" viewBox="0 0 17 27"><path d="M0,0 L0,23 L5.6,17.6 L9.5,26.4 L13.2,24.8 L9.4,16.3 L16.8,16.3 Z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        <div class="barra">
+          <div class="ini"></div>
+          <div class="apps"><b style="background:#ffc247"></b><b style="background:#4cc2ff"></b><b style="background:#7c6cff"></b><b style="background:#ff6f61"></b><b style="background:#3ddc97"></b><b style="background:#5865f2"></b></div>
+          <div class="relogio"></div>
+        </div>
+      </div>
+      <div>
+        <div class="painel" id="painel">
+          <label class="sw"><span>Cantos arredondados<small>Janelas suaves, sem quinas</small></span><input type="checkbox" data-c="cantos"><i class="k"></i></label>
+          <label class="sw"><span>Barra flutuante<small>Pontas arredondadas</small></span><input type="checkbox" data-c="flutuante"><i class="k"></i></label>
+          <label class="sw"><span>Barra transparente<small>Desfoque acrílico</small></span><input type="checkbox" data-c="transp"><i class="k"></i></label>
+          <label class="sw"><span>Ícones centralizados<small>Como no Windows 11</small></span><input type="checkbox" data-c="centro"><i class="k"></i></label>
+          <label class="sw"><span>Cursor neon<small>Tema de cursor</small></span><input type="checkbox" data-c="neon"><i class="k"></i></label>
+          <label class="sw"><span>Modo claro<small>Cores do sistema</small></span><input type="checkbox" data-c="claro"><i class="k"></i></label>
+          <button class="btn reverter" id="reverter">↺&nbsp; Reverter tudo</button>
+        </div>
+        <p class="dica">Dica: no app, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> faz o mesmo que esse botão — em qualquer momento.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== recursos ===== -->
+  <section id="recursos" class="revela">
+    <h2>Tudo o que dá para mudar</h2>
+    <p class="sub">Sete módulos independentes, perfis de um clique e uma página para reinstalar seus apps depois de formatar.</p>
+    <div class="grade">
+      <div class="card"><div class="ic">▢</div><h3>Cantos arredondados</h3><p>Suavização de verdade e sem as quinas da borda do sistema.</p></div>
+      <div class="card"><div class="ic">▭</div><h3>Barra flutuante</h3><p>Inteira ou dividida em pílulas — Iniciar, apps e relógio separados.</p></div>
+      <div class="card"><div class="ic">◫</div><h3>Barra transparente</h3><p>Transparente, desfoque ou acrílico; opaca quando há janela maximizada.</p></div>
+      <div class="card"><div class="ic">⋯</div><h3>Ícones centralizados</h3><p>Ícones no meio da barra, com animação suave.</p></div>
+      <div class="card"><div class="ic">🕑</div><h3>Itens da barra</h3><p>Segundos no relógio, 24h/12h, ícones do sistema, notificações, pesquisa.</p></div>
+      <div class="card"><div class="ic">➚</div><h3>Temas de cursor</h3><p>Quatro temas próprios ou importe os que baixar (.zip, .inf, .cur, .ani).</p></div>
+      <div class="card"><div class="ic">🎨</div><h3>Cores do sistema</h3><p>Modo claro/escuro, transparência e cor de destaque do Windows.</p></div>
+      <div class="card"><div class="ic">📦</div><h3>Apps</h3><p>Downloads oficiais para depois de formatar, marcando o que já está instalado.</p></div>
+    </div>
+  </section>
+
+  <section class="revela">
+    <h2>Por dentro do painel</h2>
+    <p class="sub">Tema escuro e claro, sua cor de destaque, vidro desfocado e animações discretas.</p>
+    <div class="galeria">
+      <figure style="margin:0"><img src="capturas/2-modulos-escuro.png" alt="Módulos" loading="lazy"><figcaption>Módulos com pré-visualização ao vivo</figcaption></figure>
+      <figure style="margin:0"><img src="capturas/3-perfis-escuro.png" alt="Perfis" loading="lazy"><figcaption>Perfis prontos e os seus</figcaption></figure>
+      <figure style="margin:0"><img src="capturas/4-apps-escuro.png" alt="Apps" loading="lazy"><figcaption>Apps para depois de formatar</figcaption></figure>
+      <figure style="margin:0"><img src="capturas/2-modulos-claro.png" alt="Tema claro" loading="lazy"><figcaption>Também no tema claro</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== segurança ===== -->
+  <section class="revela">
+    <h2>Feito para não quebrar nada</h2>
+    <p class="sub">Personalizar não deveria dar medo.</p>
+    <div class="promessas">
+      <div><b>Sem injeção de código</b><span>Só APIs públicas do Windows. Nada entra no Explorer.</span></div>
+      <div><b>Sem administrador</b><span>Só configurações do seu usuário. Nenhum arquivo do sistema.</span></div>
+      <div><b>Tudo reversível</b><span>O original é guardado antes e devolvido ao desligar ou sair.</span></div>
+      <div><b>À prova de queda</b><span>Um vigia silencioso desfaz tudo se o app fechar de repente.</span></div>
+      <div><b>Leve</b><span>~0% de CPU parado e ~11 MB na bandeja.</span></div>
+      <div><b>Sem rastro</b><span>"Remover do PC" apaga tudo. Sobra só o .exe.</span></div>
+    </div>
+  </section>
+
+  <!-- ===== como começar ===== -->
+  <section class="revela">
+    <h2>Comece em 30 segundos</h2>
+    <p class="sub">Sem instalador. Sem cadastro. Sem complicação.</p>
+    <ol class="passos">
+      <li><b>Baixe o Layerfold.exe</b><span>Um único arquivo, com tudo dentro.</span></li>
+      <li><b>Abra</b><span>Se o Windows avisar: <i>Mais informações › Executar assim mesmo</i>.</span></li>
+      <li><b>Escolha e aplique</b><span>Clique num perfil, confira a prévia e aperte Aplicar.</span></li>
+    </ol>
+  </section>
+
+  <!-- ===== beta ===== -->
+  <section class="revela">
+    <div class="beta">
+      <h2>🧪 Um app novo, em beta</h2>
+      <p style="color:var(--mut);margin:0 0 18px;max-width:760px">O Layerfold acabou de nascer. Foi testado no Windows 10 21H2 e 22H2 com vários monitores, mas ainda pode ter bugs — alguma janela que não arredonda direito, a barra piscando quando o Explorer se redesenha. Nada é permanente: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>, sair do app ou reiniciar o PC devolve o visual original. Encontrou algo? Conta pra gente.</p>
+      <div class="acoes" style="justify-content:flex-start">
+        <a class="btn sec link-repo" href="#" data-caminho="issues/new/choose">Relatar um problema</a>
+        <a class="btn sec link-repo" href="#" data-caminho="issues/new/choose">Sugerir uma ideia</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="revela" style="text-align:center">
+    <h2>Pronto para mudar de cara?</h2>
+    <p class="sub" style="margin:0 auto 28px">Grátis, de código aberto e reversível.</p>
+    <a class="btn pri link-repo" href="#" data-caminho="releases/latest">⬇&nbsp; Baixar Layerfold.exe</a>
+  </section>
+
+  <footer>
+    Layerfold é um projeto independente e de código aberto (licença MIT), sem relação com a Microsoft nem com o Windhawk.<br>
+    Inspirado por RoundedTB, TranslucentTB, TaskbarX, Windhawk, ExplorerPatcher, Open-Shell, FluentWpfCore, EarTrumpet e Lively Wallpaper.
+  </footer>
+</div>
+
+<script>
+// Links para o repositório: descobre usuário/repositório pelo endereço do GitHub Pages (usuario.github.io/repo).
+(function () {
+  var host = location.hostname, partes = location.pathname.split('/').filter(Boolean);
+  var repo = host.endsWith('.github.io') ? 'https://github.com/' + host.split('.')[0] + '/' + (partes[0] || '') : null;
+  document.querySelectorAll('.link-repo').forEach(function (a) {
+    if (repo) a.href = repo + (a.dataset.caminho ? '/' + a.dataset.caminho : '');
+    else if (a.dataset.caminho === 'blob/main/docs/GUIA.md') a.href = 'GUIA.md';
+    else a.href = '../' + (a.dataset.caminho.startsWith('releases') ? 'README.md' : 'README.md');
+  });
+})();
+
+// Demonstração
+var tela = document.getElementById('tela');
+document.querySelectorAll('#painel input').forEach(function (c) {
+  c.addEventListener('change', function () { tela.classList.toggle(c.dataset.c, c.checked); });
+});
+document.getElementById('reverter').addEventListener('click', function () {
+  document.querySelectorAll('#painel input').forEach(function (c) { c.checked = false; tela.classList.remove(c.dataset.c); });
+});
+// Começa mostrando o "Estilo moderno" ligando um módulo por vez quando a demo aparece.
+var demoVista = false;
+new IntersectionObserver(function (es, o) {
+  es.forEach(function (e) {
+    if (!e.isIntersecting || demoVista) return;
+    demoVista = true; o.disconnect();
+    ['cantos', 'flutuante', 'transp', 'centro'].forEach(function (c, i) {
+      setTimeout(function () { var x = document.querySelector('[data-c="' + c + '"]'); x.checked = true; tela.classList.add(c); }, 600 + i * 550);
+    });
+  });
+}, { threshold: .5 }).observe(tela);
+
+// Revelar seções ao rolar
+var obs = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('on'); }); }, { threshold: .12 });
+document.querySelectorAll('.revela').forEach(function (el) { obs.observe(el); });
+</script>
+</body>
+</html>

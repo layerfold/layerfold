@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- WinExe: sem janela de console. -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Layerfold.Guard</RootNamespace>
+    <AssemblyName>Layerfold.Guard</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Layerfold.Core\Layerfold.Core.csproj" />
+    <ProjectReference Include="..\Layerfold.Interop\Layerfold.Interop.csproj" />
+  </ItemGroup>
+</Project>

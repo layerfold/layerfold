@@ -1,0 +1,60 @@
+1
+00:00:04,865 --> 00:00:09,369
+Esta é a tela inicial: o estado atual do sistema e uma pré-visualização ao vivo.
+
+2
+00:00:09,369 --> 00:00:23,882
+Escolha um perfil pronto e veja como fica. Nada muda no sistema até você aplicar.
+
+3
+00:00:23,882 --> 00:00:27,086
+Em Módulos você liga e ajusta cada personalização, com a prévia acompanhando tudo.
+
+4
+00:00:27,086 --> 00:00:32,779
+Cantos arredondados nas janelas, com suavização de verdade.
+
+5
+00:00:32,779 --> 00:00:40,020
+Barra flutuante: inteira ou dividida em pílulas, como no Windows 11.
+
+6
+00:00:40,020 --> 00:00:50,663
+Barra transparente com desfoque ou acrílico, e ícones no centro.
+
+7
+00:00:50,663 --> 00:00:56,448
+Itens da barra: relógio com segundos, ícones do sistema, pesquisa e notificações.
+
+8
+00:00:56,448 --> 00:01:08,555
+Temas de cursor prontos, ou importe os que você baixar da internet.
+
+9
+00:01:08,555 --> 00:01:13,482
+Cores do sistema: modo escuro, transparência e cor de destaque do Windows.
+
+10
+00:01:13,482 --> 00:01:24,290
+Gostou? Clique em Aplicar. “Reverter tudo” ou Ctrl+Shift+R voltam ao visual original na hora.
+
+11
+00:01:24,290 --> 00:01:30,149
+Perfis: aplique, crie, duplique, importe e exporte suas combinações.
+
+12
+00:01:30,149 --> 00:01:45,025
+Formatou o PC? Na aba Apps estão os downloads oficiais, e o que já está instalado aparece marcado.
+
+13
+00:01:45,025 --> 00:01:49,327
+Escolha a cor de destaque do painel, o tema e se ele inicia com o Windows.
+
+14
+00:01:49,327 --> 00:01:53,921
+Atalhos globais funcionam até com o Layerfold na bandeja.
+
+15
+00:01:53,921 --> 00:02:02,230
+Projeto independente e de código aberto (licença MIT), com crédito aos projetos que inspiraram.
+

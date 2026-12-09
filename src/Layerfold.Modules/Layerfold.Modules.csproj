@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Layerfold.Modules</RootNamespace>
+    <!-- WPF: UI Automation (ícones centralizados) e desenho dos cursores. -->
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Layerfold.Core\Layerfold.Core.csproj" />
+    <ProjectReference Include="..\Layerfold.Interop\Layerfold.Interop.csproj" />
+  </ItemGroup>
+</Project>

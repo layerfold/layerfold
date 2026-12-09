@@ -1,0 +1,31 @@
+Sistema: 21H2 (build 19044) | escala 100%
+Título próprio detectado: própria=True clássica=False escura=True
+
+== nitida == ativar: 18 ms, janelas: 3
+CPU em repouso (5 s): 0 ms (0.00% da máquina)
+400 movimentos/redimensionamentos em 6181 ms: CPU do Layerfold 406 ms, eventos 901
+região acompanha o tamanho após redimensionar: sim
+maximizada → região: removida (ok)
+restaurada → região: reaplicada (ok)
+minimizar/restaurar → região: ok
+clássicas = ignorar → região na clássica: removida (ok), na própria: mantida (ok)
+contadores: eventos=959 regiões=111 leiturasCor=0 falhas=0 tempoTotal=344.6ms piorEvento=7.49ms  erros: 0
+reverter: 5 ms → regiões restantes: 0, registro existe: False
+
+== suave == ativar: 110 ms, janelas: 3
+CPU em repouso (5 s): 0 ms (0.00% da máquina)
+400 movimentos/redimensionamentos em 6189 ms: CPU do Layerfold 641 ms, eventos 900
+região acompanha o tamanho após redimensionar: sim
+maximizada → região: removida (ok)
+restaurada → região: reaplicada (ok)
+minimizar/restaurar → região: ok
+clássicas = ignorar → região na clássica: removida (ok), na própria: mantida (ok)
+contadores: eventos=958 regiões=111 leiturasCor=10 falhas=0 tempoTotal=1,212.4ms piorEvento=60.42ms  erros: 0
+reverter: 10 ms → regiões restantes: 0, registro existe: False
+
+queda (guard): código 80131623, região após a queda: removida, registro existe: False
+
+queda (sem-guard): código 80131623, região após a queda: ficou, registro existe: True
+  recuperação na próxima abertura: 1 janela(s) restaurada(s), região agora: 0
+
+memória da bancada (inclui WinForms e o módulo): working set 39 MB

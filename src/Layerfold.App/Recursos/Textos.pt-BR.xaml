@@ -1,0 +1,332 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=mscorlib">
+    <!-- Textos em português do Brasil. Para traduzir: copie este arquivo como Textos.<idioma>.xaml, traduza os valores e inclua o idioma em Loc.Idiomas. -->
+    <s:String x:Key="App.Nome">Layerfold</s:String>
+    <s:String x:Key="App.Slogan">Seu visual, do seu jeito</s:String>
+
+    <s:String x:Key="Nav.Inicio">Início</s:String>
+    <s:String x:Key="Nav.Modulos">Módulos</s:String>
+    <s:String x:Key="Nav.Perfis">Perfis</s:String>
+    <s:String x:Key="Nav.Configuracoes">Configurações</s:String>
+    <s:String x:Key="Nav.Sobre">Sobre</s:String>
+    <s:String x:Key="Nav.Apps">Apps</s:String>
+
+    <s:String x:Key="Acao.ReverterTudo">Reverter tudo</s:String>
+    <s:String x:Key="Acao.ReverterTudo.Dica">Volta tudo ao visual original do sistema (Ctrl+Shift+R)</s:String>
+    <s:String x:Key="Acao.Aplicar">Aplicar</s:String>
+    <s:String x:Key="Acao.Descartar">Descartar</s:String>
+    <s:String x:Key="Acao.Duplicar">Duplicar</s:String>
+    <s:String x:Key="Acao.Exportar">Exportar JSON</s:String>
+    <s:String x:Key="Acao.Importar">Importar</s:String>
+    <s:String x:Key="Acao.Excluir">Excluir</s:String>
+    <s:String x:Key="Acao.Experimentar">Pré-visualizar</s:String>
+    <s:String x:Key="Acao.CriarDoAtual">Criar a partir do atual</s:String>
+    <s:String x:Key="Acao.Abrir">Abrir o Layerfold</s:String>
+    <s:String x:Key="Acao.Sair">Sair</s:String>
+    <s:String x:Key="Acao.Minimizar">Minimizar</s:String>
+    <s:String x:Key="Acao.Maximizar">Maximizar</s:String>
+    <s:String x:Key="Acao.Fechar">Fechar para a bandeja</s:String>
+    <s:String x:Key="Acao.Renomear">Clique para renomear</s:String>
+
+    <s:String x:Key="Pendente.Titulo">Alterações não aplicadas</s:String>
+    <s:String x:Key="Pendente.Desc">A pré-visualização mostra como vai ficar. Nada muda no sistema até você aplicar.</s:String>
+
+    <s:String x:Key="Inicio.Titulo">Início</s:String>
+    <s:String x:Key="Inicio.Original">Seu sistema está com o visual original.</s:String>
+    <s:String x:Key="Inicio.Perfil">Perfil “{0}” ativo · {1} módulos ligados</s:String>
+    <s:String x:Key="Inicio.Personalizado">Visual personalizado · {0} módulos ligados</s:String>
+    <s:String x:Key="Inicio.Preview">Pré-visualização</s:String>
+    <s:String x:Key="Inicio.PreviewDica">Simulação: nada muda até você aplicar</s:String>
+    <s:String x:Key="Inicio.Estado">Estado atual</s:String>
+    <s:String x:Key="Inicio.Destaques">Perfis em destaque</s:String>
+    <s:String x:Key="Inicio.DestaquesDica">Escolha um perfil para ver como fica. Depois é só aplicar.</s:String>
+    <s:String x:Key="Inicio.Sistema">Sistema</s:String>
+    <s:String x:Key="Inicio.Compativel">Compatível</s:String>
+    <s:String x:Key="Inicio.Parcial">Compatibilidade parcial</s:String>
+    <s:String x:Key="Inicio.VerModulos">Ver módulos</s:String>
+    <s:String x:Key="Inicio.Dica">Dica: Ctrl+Shift+R reverte tudo a qualquer momento, e sair do Layerfold também restaura o visual original.</s:String>
+
+    <s:String x:Key="Estado.Ligado">Ligado</s:String>
+    <s:String x:Key="Estado.Desligado">Desligado</s:String>
+    <s:String x:Key="Estado.Indisponivel">Indisponível</s:String>
+    <s:String x:Key="Estado.Pendente">Pendente</s:String>
+
+    <s:String x:Key="Modulos.Titulo">Módulos</s:String>
+    <s:String x:Key="Modulos.Subtitulo">Ligue o que quiser e ajuste os detalhes. A pré-visualização acompanha cada mudança.</s:String>
+    <s:String x:Key="Modulos.Busca">Buscar módulos</s:String>
+    <s:String x:Key="Modulos.PreviewTitulo">Pré-visualização ao vivo</s:String>
+    <s:String x:Key="Modulos.Nenhum">Nenhum módulo encontrado.</s:String>
+    <s:String x:Key="Modulos.Indisponivel">Não se aplica a este sistema. O módulo fica desligado para não estragar nada.</s:String>
+
+    <s:String x:Key="Tag.Mvp">Janelas</s:String>
+    <s:String x:Key="Tag.Barra">Barra de tarefas</s:String>
+    <s:String x:Key="Tag.Cursor">Cursor</s:String>
+    <s:String x:Key="Tag.Sistema">Sistema</s:String>
+
+    <s:String x:Key="Mod.Cantos.Nome">Cantos arredondados</s:String>
+    <s:String x:Key="Mod.Cantos.Desc">Arredonda os cantos das janelas, com suavização.</s:String>
+    <s:String x:Key="Mod.Cantos.Raio">Raio</s:String>
+    <s:String x:Key="Mod.Cantos.Suavizacao">Acabamento</s:String>
+    <s:String x:Key="Mod.Cantos.Suavizacao.suave">Suave</s:String>
+    <s:String x:Key="Mod.Cantos.Suavizacao.nitida">Nítido</s:String>
+    <s:String x:Key="Mod.Cantos.Maximizadas">Arredondar também janelas maximizadas</s:String>
+    <s:String x:Key="Mod.Cantos.Classicas">Janelas com barra de título clássica</s:String>
+    <s:String x:Key="Mod.Cantos.Classicas.ignorar">Não mexer</s:String>
+    <s:String x:Key="Mod.Cantos.Classicas.inferiores">Só cantos de baixo</s:String>
+
+    <s:String x:Key="Mod.Flutuante.Nome">Barra flutuante</s:String>
+    <s:String x:Key="Mod.Flutuante.Desc">Descola a barra de tarefas das bordas da tela, com cantos arredondados.</s:String>
+    <s:String x:Key="Mod.Flutuante.Margem">Margem</s:String>
+    <s:String x:Key="Mod.Flutuante.Raio">Raio</s:String>
+
+    <s:String x:Key="Mod.Transparente.Nome">Barra transparente</s:String>
+    <s:String x:Key="Mod.Transparente.Desc">Deixa a barra de tarefas transparente, desfocada ou com efeito acrílico.</s:String>
+    <s:String x:Key="Mod.Transparente.Efeito">Efeito</s:String>
+    <s:String x:Key="Mod.Transparente.Efeito.transparente">Transparente</s:String>
+    <s:String x:Key="Mod.Transparente.Efeito.desfoque">Desfoque</s:String>
+    <s:String x:Key="Mod.Transparente.Efeito.acrilico">Acrílico</s:String>
+    <s:String x:Key="Mod.Transparente.Opacidade">Tinta</s:String>
+    <s:String x:Key="Mod.Transparente.OpacaMaximizada">Ficar opaca com janela maximizada</s:String>
+
+    <s:String x:Key="Mod.Centro.Nome">Ícones centralizados</s:String>
+    <s:String x:Key="Mod.Centro.Desc">Centraliza os ícones dos programas na barra de tarefas.</s:String>
+    <s:String x:Key="Mod.Centro.Animar">Animar quando os ícones mudarem</s:String>
+
+    <s:String x:Key="Mod.Cursor.Nome">Tema de cursor</s:String>
+    <s:String x:Key="Mod.Cursor.Desc">Troca o ponteiro do mouse por um tema pronto.</s:String>
+    <s:String x:Key="Mod.Cursor.Tema">Tema</s:String>
+    <s:String x:Key="Mod.Cursor.Tema.neon">Neon</s:String>
+    <s:String x:Key="Mod.Cursor.Tema.oceano">Oceano</s:String>
+    <s:String x:Key="Mod.Cursor.Tema.grafite">Grafite</s:String>
+    <s:String x:Key="Mod.Cursor.Tema.por-do-sol">Pôr do sol</s:String>
+    <s:String x:Key="Mod.Cursor.Tamanho">Tamanho</s:String>
+
+    <!-- Página Apps -->
+    <s:String x:Key="Apps.Titulo">Apps</s:String>
+    <s:String x:Key="Apps.Desc">Formatou o PC? Baixe seus programas direto dos sites oficiais. O que já está instalado aparece marcado.</s:String>
+    <s:String x:Key="Apps.Busca">Buscar app</s:String>
+    <s:String x:Key="Apps.Filtro.Todos">Todos</s:String>
+    <s:String x:Key="Apps.Filtro.Favoritos">★ Favoritos</s:String>
+    <s:String x:Key="Apps.Filtro.Faltando">Faltando instalar</s:String>
+    <s:String x:Key="Apps.Resumo">{0} de {1} já instalados · {2} visitados</s:String>
+    <s:String x:Key="Apps.Verificar">Verificar de novo</s:String>
+    <s:String x:Key="Apps.LimparVisitados">Limpar visitados</s:String>
+    <s:String x:Key="Apps.Vazio">Nada por aqui. Tente outra busca ou marque um favorito com a ☆.</s:String>
+    <s:String x:Key="Apps.Baixar">Baixar</s:String>
+    <s:String x:Key="Apps.Abrir">Abrir</s:String>
+    <s:String x:Key="Apps.Instalar">Instalar com winget</s:String>
+    <s:String x:Key="Apps.Instalar.Dica">Abre uma janela do winget, o instalador oficial da Microsoft, para você acompanhar</s:String>
+    <s:String x:Key="Apps.Instalado">✓ Instalado</s:String>
+    <s:String x:Key="Apps.Visitado">Visitado</s:String>
+    <s:String x:Key="Apps.Favoritar">Favoritar</s:String>
+    <s:String x:Key="Apps.Cat.apps">Apps</s:String>
+    <s:String x:Key="Apps.Cat.perifericos">Drivers e periféricos</s:String>
+    <s:String x:Key="Apps.Cat.dev">Desenvolvimento</s:String>
+    <s:String x:Key="Apps.Cat.sistema">Componentes do Windows</s:String>
+    <s:String x:Key="Apps.Nota.Web">Versão web</s:String>
+    <s:String x:Key="Apps.Nota.Portatil">Portátil</s:String>
+    <s:String x:Key="Apps.Nota.Loja">Microsoft Store</s:String>
+    <s:String x:Key="Apps.Nota.X64X86">Baixe x64 e x86</s:String>
+    <s:String x:Key="Apps.Nota.DotNet">Necessário para o Layerfold · escolha x64</s:String>
+
+    <!-- Itens da barra -->
+    <s:String x:Key="Mod.Itens.Nome">Itens da barra</s:String>
+    <s:String x:Key="Mod.Itens.Desc">Relógio, ícones do sistema, notificações e botões da barra de tarefas.</s:String>
+    <s:String x:Key="Mod.Itens.Indisponivel">No Windows 11 essas opções ficam em Configurações › Personalização › Barra de tarefas.</s:String>
+    <s:String x:Key="Mod.Itens.FormatoHora">Formato da hora</s:String>
+    <s:String x:Key="Mod.Itens.FormatoHora.24h">24 horas (14:30)</s:String>
+    <s:String x:Key="Mod.Itens.FormatoHora.12h">12 horas (2:30 PM)</s:String>
+    <s:String x:Key="Mod.Itens.Segundos">Mostrar os segundos no relógio</s:String>
+    <s:String x:Key="Mod.Itens.Relogio">Mostrar o relógio</s:String>
+    <s:String x:Key="Mod.Itens.Volume">Ícone de volume</s:String>
+    <s:String x:Key="Mod.Itens.Rede">Ícone de rede</s:String>
+    <s:String x:Key="Mod.Itens.Energia">Ícone de bateria</s:String>
+    <s:String x:Key="Mod.Itens.TodosIcones">Mostrar todos os ícones da área de notificação</s:String>
+    <s:String x:Key="Mod.Itens.Central">Central de notificações</s:String>
+    <s:String x:Key="Mod.Itens.Notificacoes">Notificações aparecendo na tela</s:String>
+    <s:String x:Key="Mod.Itens.Pesquisa">Pesquisa</s:String>
+    <s:String x:Key="Mod.Itens.Pesquisa.caixa">Caixa de pesquisa</s:String>
+    <s:String x:Key="Mod.Itens.Pesquisa.icone">Só o ícone</s:String>
+    <s:String x:Key="Mod.Itens.Pesquisa.oculta">Oculta</s:String>
+    <s:String x:Key="Mod.Itens.VisaoTarefas">Botão Visão de Tarefas</s:String>
+    <s:String x:Key="Mod.Itens.Pessoas">Botão Pessoas</s:String>
+    <s:String x:Key="Mod.Itens.MeetNow">Ícone Reunir Agora</s:String>
+    <s:String x:Key="Mod.Itens.IconesPequenos">Ícones pequenos na barra</s:String>
+    <s:String x:Key="Mod.Itens.Noticias">Notícias e interesses</s:String>
+    <s:String x:Key="Mod.Itens.Noticias.completo">Ícone e texto</s:String>
+    <s:String x:Key="Mod.Itens.Noticias.icone">Só o ícone</s:String>
+    <s:String x:Key="Mod.Itens.Noticias.oculto">Oculto</s:String>
+    <s:String x:Key="Aviso.Itens.Reinicia">Esta opção e as de relógio, volume, rede, bateria, central e Reunir Agora só valem reiniciando a barra de tarefas: ao aplicar, o Layerfold reinicia a barra (some por ~2 s e as pastas abertas fecham).</s:String>
+    <s:String x:Key="Aviso.Itens.Energia">Só aparece em notebooks.</s:String>
+
+    <!-- Cores do sistema -->
+    <s:String x:Key="Mod.Cores.Nome">Cores do sistema</s:String>
+    <s:String x:Key="Mod.Cores.Desc">Modo claro ou escuro, transparência e cor de destaque do Windows.</s:String>
+    <s:String x:Key="Mod.Cores.ModoApps">Modo dos aplicativos</s:String>
+    <s:String x:Key="Mod.Cores.ModoApps.escuro">Escuro</s:String>
+    <s:String x:Key="Mod.Cores.ModoApps.claro">Claro</s:String>
+    <s:String x:Key="Mod.Cores.ModoSistema">Modo do Windows (barra, Iniciar)</s:String>
+    <s:String x:Key="Mod.Cores.ModoSistema.escuro">Escuro</s:String>
+    <s:String x:Key="Mod.Cores.ModoSistema.claro">Claro</s:String>
+    <s:String x:Key="Mod.Cores.Destaque">Cor de destaque</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.atual">Manter a atual</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.automatica">Automática (do papel de parede)</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.layerfold">A mesma do Layerfold</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.azul">Azul</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.azul-ceu">Azul-céu</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.ciano">Ciano</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.verde">Verde</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.menta">Menta</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.amarelo">Amarelo</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.laranja">Laranja</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.vermelho">Vermelho</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.rosa">Rosa</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.roxo">Roxo</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.lilas">Lilás</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.grafite">Grafite</s:String>
+    <s:String x:Key="Mod.Cores.Transparencia">Efeitos de transparência</s:String>
+    <s:String x:Key="Mod.Cores.CorNaBarra">Cor de destaque no Iniciar, barra e central</s:String>
+    <s:String x:Key="Mod.Cores.CorNosTitulos">Cor de destaque nas barras de título</s:String>
+    <s:String x:Key="Aviso.Cores.Destaque">Algumas partes do Windows (como o Iniciar) só trocam de cor por completo depois de sair da conta e entrar de novo.</s:String>
+
+    <!-- Telas (vários monitores) -->
+    <s:String x:Key="Mod.Telas">Em qual tela</s:String>
+    <s:String x:Key="Mod.Telas.todas">Todas as telas</s:String>
+    <s:String x:Key="Mod.Telas.principal">Só a principal</s:String>
+    <s:String x:Key="Telas.Rotulo">Tela {0} · {1}×{2} ({3})</s:String>
+    <s:String x:Key="Telas.Principal">principal</s:String>
+    <s:String x:Key="Telas.Esquerda">à esquerda</s:String>
+    <s:String x:Key="Telas.Direita">à direita</s:String>
+    <s:String x:Key="Telas.Outra">acima/abaixo</s:String>
+
+    <!-- Barra flutuante: estilo -->
+    <s:String x:Key="Mod.Flutuante.Estilo">Estilo</s:String>
+    <s:String x:Key="Mod.Flutuante.Estilo.inteira">Inteira</s:String>
+    <s:String x:Key="Mod.Flutuante.Estilo.dividida">Dividida em pílulas</s:String>
+
+    <!-- Cursor: importação -->
+    <s:String x:Key="Cursor.Importar">Importar tema…</s:String>
+    <s:String x:Key="Cursor.Importar.Dica">Arquivo .zip, install.inf ou cursores .cur/.ani baixados da internet</s:String>
+    <s:String x:Key="Cursor.Biblioteca">Procurar temas na web</s:String>
+    <s:String x:Key="Cursor.Remover">Remover tema importado</s:String>
+    <s:String x:Key="Cursor.Filtro">Temas de cursor (*.zip;*.inf;*.cur;*.ani)|*.zip;*.inf;*.cur;*.ani</s:String>
+    <s:String x:Key="Toast.CursorImportado">Tema "{0}" importado com {1} cursores. Escolha-o em Tema e aplique.</s:String>
+    <s:String x:Key="Toast.CursorRemovido">Tema "{0}" removido.</s:String>
+    <s:String x:Key="Toast.CursorErro">Não foi possível importar: {0}</s:String>
+
+    <!-- Avisos de limitação (sob cada opção) -->
+    <s:String x:Key="Aviso.Cantos.Classicas">No Windows 10, o Explorer, os apps da Loja (como Configurações) e os apps clássicos têm a barra de título desenhada pelo sistema: só os cantos de baixo podem ser arredondados. Os quatro cantos só no Windows 11.</s:String>
+    <s:String x:Key="Aviso.Flutuante.Margem">Vale só para a barra da tela principal. A margem afasta as laterais. Embaixo a barra fica encostada: o Windows 10 desenha ali o traço dos apps abertos, que sumiria.</s:String>
+    <s:String x:Key="Aviso.Flutuante.Dividida">Dividida: Iniciar, apps e relógio em pílulas separadas, como no Windows 11. Fica melhor junto com "Ícones centralizados".</s:String>
+    <s:String x:Key="Aviso.Flutuante.Dividida11">No Windows 11 só o estilo inteiro é suportado.</s:String>
+    <s:String x:Key="Aviso.Transparente.Maximizada">Com isso ligado, a barra só fica transparente quando não houver janela maximizada naquela tela.</s:String>
+    <s:String x:Key="Aviso.Centro.Nativo11">No Windows 11 a centralização é a opção nativa do sistema e vale para todas as telas.</s:String>
+    <s:String x:Key="Aviso.Cursor.Tamanho">Temas importados usam o tamanho que vieram; o Windows só amplia ou reduz.</s:String>
+
+    <!-- Motivo quando o módulo não se aplica ao sistema -->
+    <s:String x:Key="Mod.Cantos.Indisponivel">O Windows 11 já arredonda as janelas nativamente.</s:String>
+    <s:String x:Key="Mod.Transparente.Indisponivel">No Windows 11 a barra é desenhada de outro jeito e só aceita transparência com injeção (como o TranslucentTB faz). O Layerfold não injeta código.</s:String>
+
+    <s:String x:Key="Perfil.Moderno">Estilo moderno</s:String>
+    <s:String x:Key="Perfil.Moderno.Desc">Cantos arredondados, barra flutuante em acrílico e ícones no centro.</s:String>
+    <s:String x:Key="Perfil.Minimalista">Minimalista</s:String>
+    <s:String x:Key="Perfil.Minimalista.Desc">Barra transparente e ícones centralizados. Só o essencial.</s:String>
+    <s:String x:Key="Perfil.Noturno">Neon noturno</s:String>
+    <s:String x:Key="Perfil.Noturno.Desc">Cantos generosos, barra flutuante desfocada e cursor neon.</s:String>
+    <s:String x:Key="Perfil.Original">Original</s:String>
+    <s:String x:Key="Perfil.Original.Desc">O visual padrão do sistema, sem nenhuma alteração.</s:String>
+
+    <s:String x:Key="Perfis.Titulo">Perfis</s:String>
+    <s:String x:Key="Perfis.Subtitulo">Combinações prontas de módulos. Aplique com um clique ou crie as suas.</s:String>
+    <s:String x:Key="Perfis.Modulos">{0} módulos ligados</s:String>
+    <s:String x:Key="Perfis.Nenhum">Nenhum módulo ligado</s:String>
+    <s:String x:Key="Perfis.Embutido">Incluído</s:String>
+    <s:String x:Key="Perfis.Aplicado">Aplicado</s:String>
+    <s:String x:Key="Perfis.NovoNome">Meu perfil {0}</s:String>
+    <s:String x:Key="Perfis.NovoDesc">Criado a partir da pré-visualização.</s:String>
+    <s:String x:Key="Perfis.Copia">{0} (cópia)</s:String>
+
+    <s:String x:Key="Config.Titulo">Configurações</s:String>
+    <s:String x:Key="Config.Subtitulo">Aparência do Layerfold, inicialização e cópias de segurança.</s:String>
+    <s:String x:Key="Config.Aparencia">Aparência</s:String>
+    <s:String x:Key="Config.Tema">Tema</s:String>
+    <s:String x:Key="Config.Tema.Escuro">Escuro</s:String>
+    <s:String x:Key="Config.Tema.Claro">Claro</s:String>
+    <s:String x:Key="Config.Destaque">Cor de destaque</s:String>
+    <s:String x:Key="Config.Destaque.Desc">Usada em botões, chaves, controles deslizantes e realces.</s:String>
+    <s:String x:Key="Config.Fundo">Fundo da janela</s:String>
+    <s:String x:Key="Config.Fundo.Desc">Desfoque é o mais fluido. Acrílico é mais rico, mas pode deixar o arrasto da janela lento no Windows 10.</s:String>
+    <s:String x:Key="Config.Fundo.Desfoque">Desfoque</s:String>
+    <s:String x:Key="Config.Fundo.Acrilico">Acrílico</s:String>
+    <s:String x:Key="Config.Fundo.Solido">Sólido</s:String>
+    <s:String x:Key="Config.Fundo.SemTransparencia">Os efeitos de transparência estão desligados nas configurações de cor do sistema; o fundo fica sólido.</s:String>
+    <s:String x:Key="Config.Inicializacao">Inicialização</s:String>
+    <s:String x:Key="Config.IniciarComSistema">Iniciar com o sistema</s:String>
+    <s:String x:Key="Config.IniciarComSistema.Desc">Reaplica seu visual automaticamente ao entrar.</s:String>
+    <s:String x:Key="Config.IniciarNaBandeja">Iniciar minimizado na bandeja</s:String>
+    <s:String x:Key="Config.IniciarNaBandeja.Desc">Ao iniciar com o sistema, não abre a janela.</s:String>
+    <s:String x:Key="Config.Backup">Backup e restauração</s:String>
+    <s:String x:Key="Config.Backup.Desc">Guarda configurações, perfis e o estado aplicado em um arquivo .zip.</s:String>
+    <s:String x:Key="Config.Backup.Criar">Criar backup</s:String>
+    <s:String x:Key="Config.Backup.Restaurar">Restaurar backup</s:String>
+    <s:String x:Key="Config.Backup.AbrirPasta">Abrir pasta de dados</s:String>
+    <s:String x:Key="Config.Idioma">Idioma</s:String>
+    <s:String x:Key="Config.Idioma.Desc">Troca o idioma do painel.</s:String>
+    <s:String x:Key="Config.Seguranca">Segurança</s:String>
+    <s:String x:Key="Config.Seguranca.Desc">Antes de mudar qualquer coisa, o Layerfold guarda uma cópia do estado original. Ao sair, usar “Reverter tudo” ou se o app fechar de forma inesperada, o visual original é restaurado.</s:String>
+
+    <s:String x:Key="Config.Remover">Remover</s:String>
+    <s:String x:Key="Config.Remover.Titulo">Remover o Layerfold deste PC</s:String>
+    <s:String x:Key="Config.Remover.Desc">Restaura o visual original, tira o início automático e apaga os dados do Layerfold. Depois é só apagar o Layerfold.exe.</s:String>
+    <s:String x:Key="Config.Remover.Botao">Remover do PC</s:String>
+    <s:String x:Key="Config.Remover.Confirmar">Remover o Layerfold deste PC?
+
+O visual original do Windows será restaurado, o início automático será desligado e as configurações e perfis do Layerfold serão apagados.
+
+Depois, a pasta do Layerfold.exe vai abrir para você apagar o arquivo.</s:String>
+    <s:String x:Key="Config.Atalhos">Atalhos globais</s:String>
+    <s:String x:Key="Config.Atalhos.Desc">Ctrl+Alt+Shift+R reverte tudo e Ctrl+Alt+Shift+P troca para o próximo perfil em destaque, mesmo com o Layerfold na bandeja.</s:String>
+    <s:String x:Key="Sobre.Titulo">Sobre</s:String>
+    <s:String x:Key="Sobre.Tagline">Personalização simples, bonita e reversível para o Windows 10 e 11.</s:String>
+    <s:String x:Key="Sobre.Versao">Versão {0} · beta</s:String>
+    <s:String x:Key="Sobre.Aviso">Projeto independente e de código aberto, sem relação com a Microsoft nem com o Windhawk.</s:String>
+    <s:String x:Key="Sobre.Licenca">Licença MIT</s:String>
+    <s:String x:Key="Sobre.Creditos">Créditos e inspirações</s:String>
+    <s:String x:Key="Sobre.Creditos.Desc">Projetos livres que estudamos e que inspiraram o Layerfold. Nenhum código GPL foi copiado; detalhes e licenças no NOTICE.md.</s:String>
+    <s:String x:Key="Sobre.CreditosCompletos">Créditos completos</s:String>
+    <s:String x:Key="Sobre.Visitar">Abrir no GitHub</s:String>
+
+    <s:String x:Key="Cred.RoundedTB">Barra de tarefas com margens e cantos arredondados. Inspiração para a barra flutuante.</s:String>
+    <s:String x:Key="Cred.TranslucentTB">Barra transparente, desfocada e acrílica com estados dinâmicos.</s:String>
+    <s:String x:Key="Cred.TaskbarX">Centralização dos ícones da barra sem injeção.</s:String>
+    <s:String x:Key="Cred.FluentWpfCore">Efeitos de acrílico em janelas WPF.</s:String>
+    <s:String x:Key="Cred.Windhawk">Inspiração para a ideia de módulos de personalização.</s:String>
+    <s:String x:Key="Cred.ExplorerPatcher">Referência de estudo sobre o shell.</s:String>
+    <s:String x:Key="Cred.OpenShell">Referência de integração com o shell do Windows 10.</s:String>
+    <s:String x:Key="Cred.EarTrumpet">Referência de app de bandeja moderno em WPF.</s:String>
+    <s:String x:Key="Cred.Lively">Inspiração para ideias futuras de papel de parede animado.</s:String>
+    <s:String x:Key="Cred.FluentIcons">Estilo de ícones (Fluent UI System Icons).</s:String>
+
+    <s:String x:Key="Toast.PerfilAplicado">Perfil aplicado: {0}</s:String>
+    <s:String x:Key="Toast.Aplicado">Alterações aplicadas</s:String>
+    <s:String x:Key="Toast.Revertido">Tudo revertido ao visual original</s:String>
+    <s:String x:Key="Toast.Descartado">Alterações descartadas</s:String>
+    <s:String x:Key="Toast.PerfilDuplicado">Perfil duplicado</s:String>
+    <s:String x:Key="Toast.PerfilExcluido">Perfil excluído</s:String>
+    <s:String x:Key="Toast.PerfilExportado">Perfil exportado</s:String>
+    <s:String x:Key="Toast.PerfilImportado">Perfil importado: {0}</s:String>
+    <s:String x:Key="Toast.PerfilCriado">Perfil criado: {0}</s:String>
+    <s:String x:Key="Toast.BackupCriado">Backup criado</s:String>
+    <s:String x:Key="Toast.BackupRestaurado">Backup restaurado</s:String>
+    <s:String x:Key="Toast.Erro">Não deu certo: {0}</s:String>
+    <s:String x:Key="Toast.Recuperado">O Layerfold fechou de forma inesperada da última vez. O visual original foi restaurado; aplique de novo se quiser.</s:String>
+    <s:String x:Key="Toast.Experimentando">Pré-visualizando: {0}</s:String>
+    <s:String x:Key="Toast.Idioma">Idioma alterado</s:String>
+
+    <s:String x:Key="Bandeja.Perfis">Aplicar perfil</s:String>
+    <s:String x:Key="Bandeja.Dica">O Layerfold continua rodando na bandeja. Clique no ícone para abrir.</s:String>
+
+    <s:String x:Key="Filtro.Json">Perfil do Layerfold (*.json)|*.json</s:String>
+    <s:String x:Key="Filtro.Zip">Backup do Layerfold (*.zip)|*.zip</s:String>
+</ResourceDictionary>
