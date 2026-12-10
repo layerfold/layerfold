@@ -11,6 +11,9 @@ public sealed class Perfil
     public string Nome { get; set; } = "";
     public string Descricao { get; set; } = "";
     public bool Destaque { get; set; }
+
+    /// <summary>Se este perfil é um tema completo (id do tema), mostrado na página Temas.</summary>
+    public string? Tema { get; set; }
     public EstadoModulos Estado { get; set; } = new();
 
     /// <summary>Perfis embutidos não podem ser excluídos nem sobrescritos (podem ser duplicados).</summary>

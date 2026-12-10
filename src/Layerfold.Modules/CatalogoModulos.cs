@@ -14,13 +14,20 @@ public static class IdsModulo
     public const string Cursor = "cursor";
     public const string ItensBarra = Barra.ModuloItensBarra.Id;
     public const string Cores = ModuloCores.Id;
+    public const string Papel = Temas.ModuloPapelParede.Id;
+    public const string IconesSistema = Temas.ModuloIconesSistema.Id;
+    public const string Sons = Temas.ModuloSons.Id;
 }
 
 public static class CatalogoModulos
 {
     private static readonly bool W11 = SistemaOperacional.EhWindows11;
 
-    public static readonly DescritorModulo Cantos = new(IdsModulo.Cantos, "Mod.Cantos", "IcoCantos", "Tag.Mvp",
+    /// <summary>No Windows 11 o módulo de cantos serve para desativá-los (são nativos); no 10 fica bloqueado.</summary>
+    public static DescritorModulo Cantos => W11 ? ModuloCantos11.Desc : CantosRegiao;
+
+    /// <summary>Cantos por região (Windows 10). Bloqueado no app; usado só pela bancada de testes.</summary>
+    public static readonly DescritorModulo CantosRegiao = new(IdsModulo.Cantos, "Mod.Cantos", "IcoCantos", "Tag.Mvp",
     [
         new ConfigSlider("raio", "Mod.Cantos.Raio", 2, 16, 8),
         new ConfigSelecao("suavizacao", "Mod.Cantos.Suavizacao", ["suave", "nitida"], "suave"),
@@ -79,7 +86,7 @@ public static class CatalogoModulos
         ]);
     }
 
-    public static IReadOnlyList<DescritorModulo> Todos => [Cantos, BarraFlutuante, BarraTransparente, IconesCentralizados, ItensBarra, Cursor, Cores];
+    public static IReadOnlyList<DescritorModulo> Todos => [Temas.ModuloPapelParede.Desc, Temas.ModuloIconesSistema.Desc, Temas.ModuloSons.Desc, Cores, Cursor, Cantos, BarraFlutuante, BarraTransparente, IconesCentralizados, ItensBarra];
 
     /// <summary>
     /// "Em qual tela": só aparece com mais de um monitor. Os monitores são identificados pelo nome do
@@ -109,12 +116,17 @@ public static class CatalogoModulos
     /// </summary>
     public static IReadOnlyList<IModulo> Criar() =>
     [
-        new ModuloCantos(!W11),
+        // Aparência do sistema (Windows 10 e 11)
+        new Temas.ModuloPapelParede(),
+        new Temas.ModuloIconesSistema(),
+        new Temas.ModuloSons(),
+        new ModuloCores(),
+        new Cursor.ModuloCursor(),
+        // Janelas e barra
+        W11 ? new ModuloCantos11() : new ModuloCantos(suportado: false), // Windows 10: bloqueado (recurso nativo do 11)
         new Barra.ModuloBarraFlutuante(true),
         new Barra.ModuloBarraTransparente(!W11),
         new Barra.ModuloIconesCentralizados(true),
         new Barra.ModuloItensBarra(),
-        new Cursor.ModuloCursor(),
-        new ModuloCores(),
     ];
 }

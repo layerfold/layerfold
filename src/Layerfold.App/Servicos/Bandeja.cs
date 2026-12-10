@@ -66,7 +66,7 @@ public sealed class Bandeja : IDisposable
         var menu = new ContextMenu { Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint };
         menu.Items.Add(Item(Loc.T("Acao.Abrir"), "", () => _mostrar()));
         var perfis = Item(Loc.T("Bandeja.Perfis"), "", null);
-        foreach (var p in _vm.Perfis)
+        foreach (var p in _vm.Perfis.Where(x => x.Perfil.Tema is null))
         {
             var pp = p;
             var mi = Item(p.Nome, p.Aplicado ? "" : "", async () => await _vm.AplicarPerfil(pp));

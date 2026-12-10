@@ -173,3 +173,25 @@ public class GeometriaBarraTests
         Assert.Equal(0, Layerfold.Core.Geometria.GeometriaBarra.Invasao(8, 9));
     }
 }
+
+public class IdiomasTests
+{
+    private static string Recursos()
+    {
+        var d = new DirectoryInfo(AppContext.BaseDirectory);
+        while (d is not null && !File.Exists(Path.Combine(d.FullName, "Layerfold.sln"))) d = d.Parent;
+        return Path.Combine(d!.FullName, "src", "Layerfold.App", "Recursos");
+    }
+
+    private static SortedSet<string> Chaves(string arquivo) =>
+        new(System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(Path.Combine(Recursos(), arquivo)), "x:Key=\"([^\"]+)\"").Select(m => m.Groups[1].Value));
+
+    [Fact]
+    public void Ingles_tem_as_mesmas_chaves_do_portugues()
+    {
+        var pt = Chaves("Textos.pt-BR.xaml");
+        var en = Chaves("Textos.en-US.xaml");
+        Assert.Empty(pt.Except(en));
+        Assert.Empty(en.Except(pt));
+    }
+}

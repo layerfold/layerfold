@@ -55,11 +55,33 @@ Pronto. Não gostou? **`Ctrl+Shift+R`** e tudo volta ao original.
 
 ---
 
+## 🎭 Temas completos — o Windows inteiro de cara nova
+
+Um clique e **tudo** muda junto: papel de parede, ícones da área de trabalho, sons do sistema, cursor, cores e modo escuro/claro, janelas e barra. Seis temas criados para o Layerfold — todos desenhados e compostos em código, sem arquivos de terceiros — e funcionando **no Windows 10 e no 11**.
+
+<p align="center"><img src="docs/capturas/temas-amostra.png" width="760" alt="Os seis temas: Aurora, Cyber, Sakura, Floresta, Duna e Grafite"></p>
+
+| Tema | Clima |
+|---|---|
+| **Aurora** | Céu noturno com aurora boreal, sons cristalinos |
+| **Cyber** | Pôr do sol retrô sobre grade neon, sons de sintetizador |
+| **Sakura** | Cerejeiras em rosa claro, sons de sino |
+| **Floresta** | Montanhas verdes ao luar, sons de madeira |
+| **Duna** | Deserto ao entardecer, sons suaves |
+| **Grafite** | Escuro e minimalista, cliques discretos |
+
+<p align="center"><img src="docs/capturas/2-temas-escuro.png" width="760" alt="Página Temas"></p>
+
+---
+
 ## 🧩 O que ele faz
 
 | | Módulo | O que muda | Win 10 | Win 11 |
 |:-:|---|---|:-:|:-:|
-| ▢ | **Cantos arredondados** | Arredonda as janelas com suavização de verdade, sem "quinas" | ✅ | nativo |
+| 🖼 | **Papel de parede** | Papel de parede original do tema, na resolução da sua tela | ✅ | ✅ |
+| 🗂 | **Ícones da área de trabalho** | Este Computador, pasta do usuário, Rede e Lixeira com os ícones do tema | ✅ | ✅ |
+| 🔔 | **Sons do sistema** | Bipe, avisos, erro, notificações e dispositivos com os sons do tema | ✅ | ✅ |
+| ▢ | **Cantos das janelas** | No Windows 11, desativa os cantos arredondados nativos (retos) ou deixa-os menores | — | ✅ |
 | ▭ | **Barra flutuante** | Barra com pontas arredondadas, inteira ou **dividida em pílulas** (Iniciar · apps · relógio) | ✅ | ✅ inteira |
 | ◫ | **Barra transparente** | Transparente, desfocada ou acrílica, opaca quando há janela maximizada | ✅ | — |
 | ⋯ | **Ícones centralizados** | Ícones dos apps no meio da barra, com animação | ✅ | ✅ |
@@ -69,6 +91,8 @@ Pronto. Não gostou? **`Ctrl+Shift+R`** e tudo volta ao original.
 
 E ainda:
 
+- **🌐 Português e inglês** — troque o idioma do painel em Configurações, na hora.
+
 - **📦 Apps** — formatou o PC? Uma lista de downloads oficiais (navegadores, comunicação, jogos, drivers, ferramentas de desenvolvimento, componentes do Windows) que já marca o que você tem instalado. Alguns instalam com um clique pelo **winget**.
 - **💾 Perfis** — crie, duplique, importe e exporte suas combinações em JSON.
 - **⌨️ Atalhos globais** — `Ctrl+Alt+Shift+R` reverte tudo e `Ctrl+Alt+Shift+P` troca de perfil, de qualquer lugar.
@@ -76,12 +100,12 @@ E ainda:
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/capturas/2-modulos-escuro.png" alt="Módulos"><p align="center"><sub><b>Módulos</b> — ligue, ajuste e veja na hora</sub></p></td>
-    <td width="50%"><img src="docs/capturas/3-perfis-escuro.png" alt="Perfis"><p align="center"><sub><b>Perfis</b> — um clique e pronto</sub></p></td>
+    <td width="50%"><img src="docs/capturas/3-modulos-escuro.png" alt="Módulos"><p align="center"><sub><b>Módulos</b> — ligue, ajuste e veja na hora</sub></p></td>
+    <td width="50%"><img src="docs/capturas/4-perfis-escuro.png" alt="Perfis"><p align="center"><sub><b>Perfis</b> — um clique e pronto</sub></p></td>
   </tr>
   <tr>
-    <td><img src="docs/capturas/4-apps-escuro.png" alt="Apps"><p align="center"><sub><b>Apps</b> — reinstale tudo depois de formatar</sub></p></td>
-    <td><img src="docs/capturas/5-configuracoes-escuro.png" alt="Configurações"><p align="center"><sub><b>Configurações</b> — do seu jeito</sub></p></td>
+    <td><img src="docs/capturas/5-apps-escuro.png" alt="Apps"><p align="center"><sub><b>Apps</b> — reinstale tudo depois de formatar</sub></p></td>
+    <td><img src="docs/capturas/6-configuracoes-escuro.png" alt="Configurações"><p align="center"><sub><b>Configurações</b> — do seu jeito</sub></p></td>
   </tr>
 </table>
 
@@ -91,7 +115,7 @@ E ainda:
 <table>
   <tr>
     <td width="50%"><img src="docs/capturas/1-inicio-claro.png" alt="Início, tema claro"></td>
-    <td width="50%"><img src="docs/capturas/2-modulos-claro.png" alt="Módulos, tema claro"></td>
+    <td width="50%"><img src="docs/capturas/3-modulos-claro.png" alt="Módulos, tema claro"></td>
   </tr>
 </table>
 </details>
@@ -115,7 +139,7 @@ E ainda:
 
 ## 🧪 Estado do projeto: beta
 
-O Layerfold é **um aplicativo novo**, na sua primeira versão pública (**0.1.0 beta**). Ele foi testado no Windows 10 21H2 e 22H2 com vários monitores, mas o Windows roda em combinações infinitas de hardware, escala, temas e programas. Então, com sinceridade:
+O Layerfold é **um aplicativo novo**, na sua primeira versão pública (**0.2.0 beta**). Ele foi testado no Windows 10 21H2 e 22H2 com vários monitores, mas o Windows roda em combinações infinitas de hardware, escala, temas e programas. Então, com sinceridade:
 
 - **Pode ter bugs.** Alguma janela pode não arredondar direito, a barra pode piscar quando o Explorer se redesenha, um programa específico pode se comportar diferente.
 - **Nada disso é permanente.** No pior caso, `Ctrl+Shift+R`, sair do app ou reiniciar o PC devolve o visual original.
@@ -123,19 +147,20 @@ O Layerfold é **um aplicativo novo**, na sua primeira versão pública (**0.1.0
 
 ### Limitações conhecidas
 
-- **Cantos no Windows 10:** no Explorer, nos apps da Loja (como Configurações) e em programas clássicos, o próprio Windows desenha a barra de título e não deixa recortar em cima — ali só os **cantos de baixo** arredondam (opcional). Programas com barra própria (Chrome, Edge, VS Code, Discord, Spotify, Office…) arredondam nos quatro cantos. A sombra da janela continua retangular.
+- **Cantos das janelas:** os cantos arredondados são um recurso nativo do Windows 11. No Windows 10 o módulo fica bloqueado; no 11 ele serve para desativá-los ou deixá-los menores. Alguns programas definem os próprios cantos e podem ignorar.
 - **Barra flutuante:** fica encostada embaixo, porque é ali que o Windows 10 desenha o traço dos apps abertos. Vale só para a tela principal.
 - **Barra transparente:** o Explorer às vezes desfaz o efeito; o Layerfold reaplica em seguida (pode haver um piscar breve).
 - **Itens da barra:** algumas opções só valem reiniciando a barra; o app faz isso sozinho e as pastas abertas fecham.
 - **Cores:** o menu Iniciar pode só mudar de cor por completo depois de sair e entrar na conta.
-- **Windows 11:** cantos (já nativos) e transparência (exigiria injeção) ficam desligados, com aviso no painel.
-- **Idioma:** o painel está em português do Brasil por enquanto.
+- **Windows 11:** a barra transparente (exigiria injeção) e os itens da barra (ficam nas Configurações do 11) ficam desligados, com aviso no painel.
+- **Ícones:** o Layerfold troca os ícones da área de trabalho (Este Computador, Lixeira…). Trocar os ícones de todas as pastas exigiria administrador, então fica de fora.
 
 ### O que vem por aí
 
 - [ ] Perfis que trocam sozinhos por horário (dia/noite) ou por programa aberto (modo jogo, apresentação)
 - [ ] Efeito de vidro em janelas escolhidas
-- [ ] Painel em inglês e outros idiomas
+- [x] Painel em inglês
+- [ ] Mais idiomas e mais temas
 - [ ] Executável com assinatura digital
 - [ ] Mais temas de cursor e uma galeria da comunidade
 
@@ -229,13 +254,14 @@ Projeto independente, **sem relação com a Microsoft nem com o Windhawk**. Wind
 
 **Layerfold** gives Windows 10 a fresh, modern look — in a single `.exe`, without touching system files, and with a button to undo everything.
 
-- **Rounded window corners** with real anti-aliasing, a **floating taskbar** (whole or split into pills), **transparent / blur / acrylic** taskbar, **centered icons**, **taskbar items** (clock seconds, system icons, notifications), **cursor themes** (built-in or imported) and **system colors**.
+- **Complete themes** (Aurora, Cyber, Sakura, Forest, Dune, Graphite): wallpaper, desktop icons, system sounds, cursor and colors change together — all made in code, on Windows 10 and 11.
+- **Window corners** on Windows 11 (turn the native rounded corners off or make them smaller), a **floating taskbar** (whole or split into pills), **transparent / blur / acrylic** taskbar, **centered icons**, **taskbar items** (clock seconds, system icons, notifications), **cursor themes** (built-in or imported) and **system colors**.
 - One-click **profiles**, a **live preview** (nothing changes until you hit *Apply*) and **Revert all** (`Ctrl+Shift+R`).
 - An **Apps** page with official downloads for after a clean install, which detects what's already installed.
 - **Safe by design:** no code injection, no admin rights, per-user settings only; originals are backed up and restored on disable, on exit and even after a crash.
 
 **Download:** grab only **`Layerfold.exe`** from **[Releases](../../releases/latest)** and run it (.NET included). Windows may show a SmartScreen warning because the app isn't signed yet: *More info › Run anyway*.
 
-**Beta:** this is a brand-new app (0.1.0). Bugs are possible — nothing is permanent, and reports are very welcome in **[Issues](../../issues/new/choose)**. The interface is in Brazilian Portuguese for now.
+**Beta:** this is a brand-new app (0.2.0). Bugs are possible — nothing is permanent, and reports are very welcome in **[Issues](../../issues/new/choose)**. The interface is available in Portuguese and English.
 
 Independent open-source project, not affiliated with Microsoft or Windhawk. MIT license.

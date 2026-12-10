@@ -21,7 +21,9 @@ public sealed record PreviewEstado(
     bool Centralizado,
     string CursorTema,
     double CursorTamanho,
-    bool Dividida = false)
+    bool Dividida = false,
+    string? Papel = null,
+    string? Icones = null)
 {
     public static readonly PreviewEstado Original = new(0, false, 0, 0, "nenhum", 1, false, "padrao", 32);
 
@@ -32,7 +34,9 @@ public sealed record PreviewEstado(
         var trans = e.Obter(IdsModulo.BarraTransparente);
         var cur = e.Obter(IdsModulo.Cursor);
         return new PreviewEstado(
-            cantos.Ativo ? cantos.Numero("raio", 8) : 0,
+            // Windows 11: cantos nativos (8) que o módulo deixa retos ou menores. Windows 10: retos (módulo bloqueado).
+            !Layerfold.Interop.SistemaOperacional.EhWindows11 ? 0
+                : !cantos.Ativo ? 8 : cantos.Texto("estilo", "retos") == "pequenos" ? 4 : 0,
             flut.Ativo,
             flut.Ativo ? flut.Numero("margem", 8) : 0,
             flut.Ativo ? flut.Numero("raio", 12) : 0,
@@ -41,7 +45,9 @@ public sealed record PreviewEstado(
             e.Obter(IdsModulo.IconesCentralizados).Ativo,
             cur.Ativo ? cur.Texto("tema", "neon") : "padrao",
             cur.Ativo ? cur.Numero("tamanho", 32) : 32,
-            flut.Ativo && flut.Texto("estilo", "inteira") == "dividida");
+            flut.Ativo && flut.Texto("estilo", "inteira") == "dividida",
+            e.Obter(IdsModulo.Papel) is { Ativo: true } pp ? pp.Texto("tema", "aurora") : null,
+            e.Obter(IdsModulo.IconesSistema) is { Ativo: true } ii ? ii.Texto("tema", "aurora") : null);
     }
 }
 
@@ -171,6 +177,49 @@ public sealed class PreviewDesktop : Decorator
         Ir(RuidoProp, ruido);
         Ir(CursorProp, e.CursorTamanho / 32.0);
         AplicarTemaCursor(e.CursorTema, Animar, e.CursorTamanho / 32.0);
+        AplicarTema(e.Papel, e.Icones);
+    }
+
+    // ---------------- Temas (papel de parede e ícones gerados) ----------------
+
+    private static readonly Dictionary<string, ImageSource> CachePapel = new();
+    private readonly Image _imagemTema = new() { Width = L, Height = A, Stretch = Stretch.UniformToFill, Opacity = 0 };
+    private readonly List<Rectangle> _iconesPadrao = new();
+    private readonly List<Image> _iconesTema = new();
+    private string? _papelAtual, _iconesAtuais;
+
+    private void AplicarTema(string? papel, string? icones)
+    {
+        if (papel != _papelAtual)
+        {
+            _papelAtual = papel;
+            if (papel is not null)
+            {
+                if (!CachePapel.TryGetValue(papel, out var img))
+                    CachePapel[papel] = img = Layerfold.Modules.Temas.GeradorPapelParede.Desenhar(Layerfold.Modules.Temas.CatalogoTemas.Obter(papel), (int)L * 2, (int)A * 2);
+                _imagemTema.Source = img;
+            }
+            Fade(_imagemTema, papel is null ? 0 : 1);
+        }
+        if (icones != _iconesAtuais)
+        {
+            _iconesAtuais = icones;
+            if (icones is not null)
+            {
+                var t = Layerfold.Modules.Temas.CatalogoTemas.Obter(icones);
+                string[] nomes = ["computador", "usuario", "lixeira-vazia"];
+                for (int i = 0; i < _iconesTema.Count; i++)
+                    _iconesTema[i].Source = Layerfold.Modules.Temas.Arquivos.Rasterizar(Layerfold.Modules.Temas.GeradorIcones.Desenhar(t, nomes[i], 48), 48, 48);
+            }
+            foreach (var i in _iconesTema) Fade(i, icones is null ? 0 : 1);
+            foreach (var r in _iconesPadrao) Fade(r, icones is null ? 1 : 0);
+        }
+    }
+
+    private void Fade(UIElement el, double alvo)
+    {
+        if (!Animar) { el.BeginAnimation(OpacityProperty, null); el.Opacity = alvo; return; }
+        el.BeginAnimation(OpacityProperty, new DoubleAnimation(alvo, TimeSpan.FromMilliseconds(320)) { EasingFunction = Easing });
     }
 
     private void Ir(DependencyProperty p, double alvo)
@@ -270,6 +319,7 @@ public sealed class PreviewDesktop : Decorator
         _papel.Children.Add(Bolha(250, 430, 140, Color.FromRgb(0xFF, 0x4D, 0x8D), 0.42));
         _papel.Children.Add(Bolha(230, 250, -80, Color.FromRgb(0x7C, 0x3A, 0xED), 0.5));
         _papel.Children.Add(Bolha(200, 40, 220, Color.FromRgb(0x06, 0xB6, 0xD4), 0.3));
+        _papel.Children.Add(_imagemTema);
 
         // Ícones da área de trabalho.
         for (int i = 0; i < 3; i++)
@@ -280,6 +330,11 @@ public sealed class PreviewDesktop : Decorator
             Canvas.SetLeft(rot, 11); Canvas.SetTop(rot, 34 + i * 44);
             _papel.Children.Add(ic);
             _papel.Children.Add(rot);
+            _iconesPadrao.Add(ic);
+            var it = new Image { Width = 22, Height = 22, Opacity = 0 };
+            Canvas.SetLeft(it, 13); Canvas.SetTop(it, 11 + i * 44);
+            _papel.Children.Add(it);
+            _iconesTema.Add(it);
         }
     }
 

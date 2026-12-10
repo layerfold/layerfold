@@ -5,8 +5,9 @@ Tudo o que o painel faz, tela por tela. Se é a sua primeira vez, leia **[Primei
 - [Primeiros passos](#primeiros-passos)
 - [Como o painel pensa: rascunho × sistema](#como-o-painel-pensa-rascunho--sistema)
 - [Início](#início)
+- [Temas](#temas)
 - [Módulos](#módulos)
-  - [Cantos arredondados](#cantos-arredondados) · [Barra flutuante](#barra-flutuante) · [Barra transparente](#barra-transparente) · [Ícones centralizados](#ícones-centralizados) · [Itens da barra](#itens-da-barra) · [Tema de cursor](#tema-de-cursor) · [Cores do sistema](#cores-do-sistema)
+  - [Papel de parede, ícones e sons](#papel-de-parede-ícones-e-sons) · [Cantos das janelas](#cantos-das-janelas) · [Barra flutuante](#barra-flutuante) · [Barra transparente](#barra-transparente) · [Ícones centralizados](#ícones-centralizados) · [Itens da barra](#itens-da-barra) · [Tema de cursor](#tema-de-cursor) · [Cores do sistema](#cores-do-sistema)
 - [Perfis](#perfis)
 - [Apps](#apps)
 - [Configurações](#configurações)
@@ -55,24 +56,52 @@ Enquanto o rascunho for diferente do sistema, a barra **Alterações não aplica
 
 ---
 
+## Temas
+
+<img src="capturas/2-temas-escuro.png" width="760" alt="Temas">
+
+Um tema muda o Windows inteiro de uma vez: **papel de parede**, **ícones da área de trabalho**, **sons do sistema**, **cursor**, **cores** (modo escuro/claro e cor de destaque) e o visual das **janelas e da barra**. Tudo foi desenhado e composto em código para o Layerfold.
+
+| Tema | Estilo | Clima |
+|---|---|---|
+| Aurora | Escuro | Aurora boreal, ícones turquesa e violeta, sons cristalinos |
+| Cyber | Escuro | Pôr do sol retrô e grade neon, cursor neon, sintetizador |
+| Sakura | Claro | Cerejeiras em rosa, sons de sino |
+| Floresta | Escuro | Montanhas ao luar, ícones esmeralda, sons de madeira |
+| Duna | Claro | Deserto ao entardecer, sons suaves |
+| Grafite | Escuro | Minimalista com detalhes em azul, cliques discretos |
+
+- **👁** mostra o tema na pré-visualização (nada muda no sistema).
+- **Aplicar tema** aplica tudo. *Reverter tudo* devolve o papel de parede, os ícones, os sons e as cores originais.
+- Quer só uma parte? Em **Módulos**, ligue só *Papel de parede*, *Ícones da área de trabalho* ou *Sons do sistema* e escolha o tema de cada um.
+- No Windows 11, a parte de janelas e barra que não se aplica fica desligada sozinha; o resto funciona igual.
+
+---
+
 ## Módulos
 
-<img src="capturas/2-modulos-escuro.png" width="760" alt="Módulos">
+<img src="capturas/3-modulos-escuro.png" width="760" alt="Módulos">
 
 Cada cartão tem uma chave para ligar e, quando ligado, abre as opções. Embaixo de algumas opções aparece um aviso em cinza explicando limites do Windows. Use a busca no topo para achar um módulo pelo nome.
 
-### Cantos arredondados
+### Papel de parede, ícones e sons
 
-Arredonda as janelas dos programas.
+Três módulos com a mesma opção: **Tema**.
 
-| Opção | O que faz |
+| Módulo | O que muda |
 |---|---|
-| **Raio** | Tamanho da curva (2–16 px). 8 lembra o Windows 11. |
-| **Acabamento** | **Suave** (padrão) com bordas lisas; **Nítido** é mais leve, com um leve serrilhado. |
-| **Arredondar também janelas maximizadas** | Por padrão, janelas maximizadas ficam retas, como no Windows 11. |
-| **Janelas com barra de título clássica** | **Não mexer** ou **Só cantos de baixo** — veja abaixo. |
+| **Papel de parede** | Gera o papel de parede do tema na resolução da tela principal e aplica preenchendo a tela. |
+| **Ícones da área de trabalho** | Este Computador, pasta do usuário, Rede e Lixeira (vazia e cheia). Para ver esses ícones, ligue-os em Configurações do Windows › Personalização › Temas › Configurações de ícones da área de trabalho. |
+| **Sons do sistema** | Bipe, informação, aviso, erro, notificações, dispositivos conectados/desconectados e controle de conta. Ao aplicar, você ouve a notificação do tema. |
 
-**Por que algumas janelas só arredondam embaixo?** No Windows 10, quando o próprio sistema desenha a barra de título (Explorer, Configurações, Bloco de Notas, programas antigos), ele ignora o recorte nos cantos de cima. Programas que desenham a própria barra (Chrome, Edge, VS Code, Discord, Spotify, Office) arredondam nos quatro cantos. Detalhes técnicos em [tecnico/cantos-arredondados.md](tecnico/cantos-arredondados.md).
+Os originais ficam guardados e voltam ao desligar o módulo, ao reverter ou ao sair.
+
+### Cantos das janelas
+
+Os cantos arredondados são um **recurso nativo do Windows 11**.
+
+- **Windows 10:** o módulo fica bloqueado.
+- **Windows 11:** ligue para **desativar** o arredondamento (cantos retos) ou escolher **Arredondamento menor**. Vale para as janelas abertas e as que abrirem depois. Desligue o módulo para voltar ao padrão do Windows 11. Alguns programas definem os próprios cantos e podem ignorar.
 
 ### Barra flutuante
 
@@ -147,7 +176,7 @@ Como em Itens da barra, tudo começa com os valores atuais do seu Windows. O Ini
 
 ## Perfis
 
-<img src="capturas/3-perfis-escuro.png" width="760" alt="Perfis">
+<img src="capturas/4-perfis-escuro.png" width="760" alt="Perfis">
 
 Um perfil é uma combinação de módulos e opções.
 
@@ -164,7 +193,7 @@ Em cada cartão: **Aplicar**, **👁 Pré-visualizar**, **Duplicar** e **Exporta
 
 ## Apps
 
-<img src="capturas/4-apps-escuro.png" width="760" alt="Apps">
+<img src="capturas/5-apps-escuro.png" width="760" alt="Apps">
 
 Para quem acabou de formatar o PC: links **oficiais** de download, organizados por categoria.
 
@@ -177,14 +206,14 @@ Para quem acabou de formatar o PC: links **oficiais** de download, organizados p
 
 ## Configurações
 
-<img src="capturas/5-configuracoes-escuro.png" width="760" alt="Configurações">
+<img src="capturas/6-configuracoes-escuro.png" width="760" alt="Configurações">
 
 | Seção | Opções |
 |---|---|
 | **Aparência** | Tema escuro/claro do painel, cor de destaque (sugestões ou código hex) e fundo da janela: **Desfoque** (mais fluido), **Acrílico** (mais rico, pode deixar o arrasto lento no Windows 10) ou **Sólido**. |
 | **Inicialização** | Iniciar com o Windows, iniciar minimizado na bandeja e **atalhos globais**. |
 | **Backup e restauração** | Salva configurações, perfis e o estado aplicado num `.zip`; restaure em outro PC ou depois de formatar. |
-| **Idioma** | Idioma do painel. |
+| **Idioma** | Português ou inglês; troca na hora. |
 | **Remover** | **Remover do PC**: restaura o visual, desliga o início automático e apaga os dados; depois é só apagar o `.exe`. |
 
 ---
@@ -197,7 +226,7 @@ Fechar a janela **não** fecha o Layerfold: ele fica na bandeja (perto do relóg
 |---|---|---|
 | `Ctrl+Enter` | Painel | Aplicar |
 | `Ctrl+Shift+R` | Painel | Reverter tudo |
-| `Ctrl+1` … `Ctrl+6` | Painel | Ir para Início, Módulos, Perfis, Apps, Configurações, Sobre |
+| `Ctrl+1` … `Ctrl+7` | Painel | Ir para Início, Temas, Módulos, Perfis, Apps, Configurações, Sobre |
 | `Ctrl+Alt+Shift+R` | Qualquer lugar | Reverter tudo |
 | `Ctrl+Alt+Shift+P` | Qualquer lugar | Aplicar o próximo perfil em destaque |
 

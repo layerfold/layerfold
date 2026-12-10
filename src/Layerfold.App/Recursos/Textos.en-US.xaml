@@ -1,0 +1,385 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=mscorlib">
+    <!-- English texts. Same keys as Textos.pt-BR.xaml. -->
+    <s:String x:Key="App.Nome">Layerfold</s:String>
+    <s:String x:Key="App.Slogan">Your look, your way</s:String>
+
+    <s:String x:Key="Nav.Inicio">Home</s:String>
+    <s:String x:Key="Nav.Modulos">Modules</s:String>
+    <s:String x:Key="Nav.Perfis">Profiles</s:String>
+    <s:String x:Key="Nav.Configuracoes">Settings</s:String>
+    <s:String x:Key="Nav.Sobre">About</s:String>
+    <s:String x:Key="Nav.Apps">Apps</s:String>
+
+    <s:String x:Key="Acao.ReverterTudo">Revert all</s:String>
+    <s:String x:Key="Acao.ReverterTudo.Dica">Brings everything back to the system's original look (Ctrl+Shift+R)</s:String>
+    <s:String x:Key="Acao.Aplicar">Apply</s:String>
+    <s:String x:Key="Acao.Descartar">Discard</s:String>
+    <s:String x:Key="Acao.Duplicar">Duplicate</s:String>
+    <s:String x:Key="Acao.Exportar">Export JSON</s:String>
+    <s:String x:Key="Acao.Importar">Import</s:String>
+    <s:String x:Key="Acao.Excluir">Delete</s:String>
+    <s:String x:Key="Acao.Experimentar">Preview</s:String>
+    <s:String x:Key="Acao.CriarDoAtual">Create from current</s:String>
+    <s:String x:Key="Acao.Abrir">Open Layerfold</s:String>
+    <s:String x:Key="Acao.Sair">Quit</s:String>
+    <s:String x:Key="Acao.Minimizar">Minimize</s:String>
+    <s:String x:Key="Acao.Maximizar">Maximize</s:String>
+    <s:String x:Key="Acao.Fechar">Close to tray</s:String>
+    <s:String x:Key="Acao.Renomear">Click to rename</s:String>
+
+    <s:String x:Key="Pendente.Titulo">Changes not applied</s:String>
+    <s:String x:Key="Pendente.Desc">The preview shows how it will look. Nothing changes on your system until you apply.</s:String>
+
+    <s:String x:Key="Inicio.Titulo">Home</s:String>
+    <s:String x:Key="Inicio.Original">Your system has its original look.</s:String>
+    <s:String x:Key="Inicio.Perfil">Profile “{0}” active · {1} modules on</s:String>
+    <s:String x:Key="Inicio.Personalizado">Custom look · {0} modules on</s:String>
+    <s:String x:Key="Inicio.Preview">Preview</s:String>
+    <s:String x:Key="Inicio.PreviewDica">Simulation: nothing changes until you apply</s:String>
+    <s:String x:Key="Inicio.Estado">Current state</s:String>
+    <s:String x:Key="Inicio.Destaques">Featured profiles</s:String>
+    <s:String x:Key="Inicio.DestaquesDica">Pick a profile to see how it looks. Then just apply.</s:String>
+    <s:String x:Key="Inicio.Sistema">System</s:String>
+    <s:String x:Key="Inicio.Compativel">Compatible</s:String>
+    <s:String x:Key="Inicio.Parcial">Partially compatible</s:String>
+    <s:String x:Key="Inicio.VerModulos">See modules</s:String>
+    <s:String x:Key="Inicio.Dica">Tip: Ctrl+Shift+R reverts everything at any time, and quitting Layerfold also restores the original look.</s:String>
+
+    <s:String x:Key="Estado.Ligado">On</s:String>
+    <s:String x:Key="Estado.Desligado">Off</s:String>
+    <s:String x:Key="Estado.Indisponivel">Unavailable</s:String>
+    <s:String x:Key="Estado.Pendente">Pending</s:String>
+
+    <s:String x:Key="Modulos.Titulo">Modules</s:String>
+    <s:String x:Key="Modulos.Subtitulo">Turn on what you like and tweak the details. The preview follows every change.</s:String>
+    <s:String x:Key="Modulos.Busca">Search modules</s:String>
+    <s:String x:Key="Modulos.PreviewTitulo">Live preview</s:String>
+    <s:String x:Key="Modulos.Nenhum">No modules found.</s:String>
+    <s:String x:Key="Modulos.Indisponivel">Doesn't apply to this system. The module stays off so nothing breaks.</s:String>
+
+    <s:String x:Key="Tag.Mvp">Windows</s:String>
+    <s:String x:Key="Tag.Barra">Taskbar</s:String>
+    <s:String x:Key="Tag.Cursor">Cursor</s:String>
+    <s:String x:Key="Tag.Sistema">System</s:String>
+
+    <s:String x:Key="Mod.Cantos.Nome">Rounded corners</s:String>
+    <s:String x:Key="Mod.Cantos.Desc">Rounds window corners, with smoothing.</s:String>
+    <s:String x:Key="Mod.Cantos.Raio">Radius</s:String>
+    <s:String x:Key="Mod.Cantos.Suavizacao">Finish</s:String>
+    <s:String x:Key="Mod.Cantos.Suavizacao.suave">Smooth</s:String>
+    <s:String x:Key="Mod.Cantos.Suavizacao.nitida">Sharp</s:String>
+    <s:String x:Key="Mod.Cantos.Maximizadas">Round maximized windows too</s:String>
+    <s:String x:Key="Mod.Cantos.Classicas">Windows with a classic title bar</s:String>
+    <s:String x:Key="Mod.Cantos.Classicas.ignorar">Leave as is</s:String>
+    <s:String x:Key="Mod.Cantos.Classicas.inferiores">Bottom corners only</s:String>
+
+    <s:String x:Key="Mod.Flutuante.Nome">Floating taskbar</s:String>
+    <s:String x:Key="Mod.Flutuante.Desc">Detaches the taskbar from the screen edges, with rounded corners.</s:String>
+    <s:String x:Key="Mod.Flutuante.Margem">Margin</s:String>
+    <s:String x:Key="Mod.Flutuante.Raio">Radius</s:String>
+
+    <s:String x:Key="Mod.Transparente.Nome">Transparent taskbar</s:String>
+    <s:String x:Key="Mod.Transparente.Desc">Makes the taskbar transparent, blurred or acrylic.</s:String>
+    <s:String x:Key="Mod.Transparente.Efeito">Effect</s:String>
+    <s:String x:Key="Mod.Transparente.Efeito.transparente">Transparent</s:String>
+    <s:String x:Key="Mod.Transparente.Efeito.desfoque">Blur</s:String>
+    <s:String x:Key="Mod.Transparente.Efeito.acrilico">Acrylic</s:String>
+    <s:String x:Key="Mod.Transparente.Opacidade">Tint</s:String>
+    <s:String x:Key="Mod.Transparente.OpacaMaximizada">Turn opaque with a maximized window</s:String>
+
+    <s:String x:Key="Mod.Centro.Nome">Centered icons</s:String>
+    <s:String x:Key="Mod.Centro.Desc">Centers the app icons on the taskbar.</s:String>
+    <s:String x:Key="Mod.Centro.Animar">Animate when icons change</s:String>
+
+    <s:String x:Key="Mod.Cursor.Nome">Cursor theme</s:String>
+    <s:String x:Key="Mod.Cursor.Desc">Swaps the mouse pointer for a ready-made theme.</s:String>
+    <s:String x:Key="Mod.Cursor.Tema">Theme</s:String>
+    <s:String x:Key="Mod.Cursor.Tema.neon">Neon</s:String>
+    <s:String x:Key="Mod.Cursor.Tema.oceano">Ocean</s:String>
+    <s:String x:Key="Mod.Cursor.Tema.grafite">Graphite</s:String>
+    <s:String x:Key="Mod.Cursor.Tema.por-do-sol">Sunset</s:String>
+    <s:String x:Key="Mod.Cursor.Tamanho">Size</s:String>
+
+    <!-- Apps page -->
+    <s:String x:Key="Apps.Titulo">Apps</s:String>
+    <s:String x:Key="Apps.Desc">Just reinstalled Windows? Download your programs straight from the official sites. What's already installed is marked.</s:String>
+    <s:String x:Key="Apps.Busca">Search apps</s:String>
+    <s:String x:Key="Apps.Filtro.Todos">All</s:String>
+    <s:String x:Key="Apps.Filtro.Favoritos">★ Favorites</s:String>
+    <s:String x:Key="Apps.Filtro.Faltando">Not installed</s:String>
+    <s:String x:Key="Apps.Resumo">{0} of {1} already installed · {2} visited</s:String>
+    <s:String x:Key="Apps.Verificar">Check again</s:String>
+    <s:String x:Key="Apps.LimparVisitados">Clear visited</s:String>
+    <s:String x:Key="Apps.Vazio">Nothing here. Try another search or mark a favorite with the ☆.</s:String>
+    <s:String x:Key="Apps.Baixar">Download</s:String>
+    <s:String x:Key="Apps.Abrir">Open</s:String>
+    <s:String x:Key="Apps.Instalar">Install with winget</s:String>
+    <s:String x:Key="Apps.Instalar.Dica">Opens a winget window (Microsoft's official installer) so you can follow along</s:String>
+    <s:String x:Key="Apps.Instalado">✓ Installed</s:String>
+    <s:String x:Key="Apps.Visitado">Visited</s:String>
+    <s:String x:Key="Apps.Favoritar">Favorite</s:String>
+    <s:String x:Key="Apps.Cat.apps">Apps</s:String>
+    <s:String x:Key="Apps.Cat.perifericos">Drivers &amp; peripherals</s:String>
+    <s:String x:Key="Apps.Cat.dev">Development</s:String>
+    <s:String x:Key="Apps.Cat.sistema">Windows components</s:String>
+    <s:String x:Key="Apps.Nota.Web">Web version</s:String>
+    <s:String x:Key="Apps.Nota.Portatil">Portable</s:String>
+    <s:String x:Key="Apps.Nota.Loja">Microsoft Store</s:String>
+    <s:String x:Key="Apps.Nota.X64X86">Get both x64 and x86</s:String>
+    <s:String x:Key="Apps.Nota.DotNet">Required by Layerfold · pick x64</s:String>
+
+    <!-- Taskbar items -->
+    <s:String x:Key="Mod.Itens.Nome">Taskbar items</s:String>
+    <s:String x:Key="Mod.Itens.Desc">Clock, system icons, notifications and taskbar buttons.</s:String>
+    <s:String x:Key="Mod.Itens.Indisponivel">On Windows 11 these options are in Settings › Personalization › Taskbar.</s:String>
+    <s:String x:Key="Mod.Itens.FormatoHora">Time format</s:String>
+    <s:String x:Key="Mod.Itens.FormatoHora.24h">24-hour (14:30)</s:String>
+    <s:String x:Key="Mod.Itens.FormatoHora.12h">12-hour (2:30 PM)</s:String>
+    <s:String x:Key="Mod.Itens.Segundos">Show seconds on the clock</s:String>
+    <s:String x:Key="Mod.Itens.Relogio">Show the clock</s:String>
+    <s:String x:Key="Mod.Itens.Volume">Volume icon</s:String>
+    <s:String x:Key="Mod.Itens.Rede">Network icon</s:String>
+    <s:String x:Key="Mod.Itens.Energia">Battery icon</s:String>
+    <s:String x:Key="Mod.Itens.TodosIcones">Show all notification area icons</s:String>
+    <s:String x:Key="Mod.Itens.Central">Action center</s:String>
+    <s:String x:Key="Mod.Itens.Notificacoes">Pop-up notifications</s:String>
+    <s:String x:Key="Mod.Itens.Pesquisa">Search</s:String>
+    <s:String x:Key="Mod.Itens.Pesquisa.caixa">Search box</s:String>
+    <s:String x:Key="Mod.Itens.Pesquisa.icone">Icon only</s:String>
+    <s:String x:Key="Mod.Itens.Pesquisa.oculta">Hidden</s:String>
+    <s:String x:Key="Mod.Itens.VisaoTarefas">Task View button</s:String>
+    <s:String x:Key="Mod.Itens.Pessoas">People button</s:String>
+    <s:String x:Key="Mod.Itens.MeetNow">Meet Now icon</s:String>
+    <s:String x:Key="Mod.Itens.IconesPequenos">Small taskbar icons</s:String>
+    <s:String x:Key="Mod.Itens.Noticias">News and interests</s:String>
+    <s:String x:Key="Mod.Itens.Noticias.completo">Icon and text</s:String>
+    <s:String x:Key="Mod.Itens.Noticias.icone">Icon only</s:String>
+    <s:String x:Key="Mod.Itens.Noticias.oculto">Hidden</s:String>
+    <s:String x:Key="Aviso.Itens.Reinicia">This option and the clock, volume, network, battery, action center and Meet Now ones only take effect after restarting the taskbar: when applying, Layerfold restarts it (it disappears for ~2 s and open folders close).</s:String>
+    <s:String x:Key="Aviso.Itens.Energia">Only shows on laptops.</s:String>
+
+    <!-- System colors -->
+    <s:String x:Key="Mod.Cores.Nome">System colors</s:String>
+    <s:String x:Key="Mod.Cores.Desc">Light or dark mode, transparency and the Windows accent color.</s:String>
+    <s:String x:Key="Mod.Cores.ModoApps">App mode</s:String>
+    <s:String x:Key="Mod.Cores.ModoApps.escuro">Dark</s:String>
+    <s:String x:Key="Mod.Cores.ModoApps.claro">Light</s:String>
+    <s:String x:Key="Mod.Cores.ModoSistema">Windows mode (taskbar, Start)</s:String>
+    <s:String x:Key="Mod.Cores.ModoSistema.escuro">Dark</s:String>
+    <s:String x:Key="Mod.Cores.ModoSistema.claro">Light</s:String>
+    <s:String x:Key="Mod.Cores.Destaque">Accent color</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.atual">Keep current</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.automatica">Automatic (from wallpaper)</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.layerfold">Same as Layerfold</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.azul">Blue</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.azul-ceu">Sky blue</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.ciano">Cyan</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.verde">Green</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.menta">Mint</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.amarelo">Yellow</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.laranja">Orange</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.vermelho">Red</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.rosa">Pink</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.roxo">Purple</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.lilas">Lilac</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.grafite">Graphite</s:String>
+    <s:String x:Key="Mod.Cores.Transparencia">Transparency effects</s:String>
+    <s:String x:Key="Mod.Cores.CorNaBarra">Accent color on Start, taskbar and action center</s:String>
+    <s:String x:Key="Mod.Cores.CorNosTitulos">Accent color on title bars</s:String>
+    <s:String x:Key="Aviso.Cores.Destaque">Some parts of Windows (like Start) only fully change color after you sign out and back in.</s:String>
+
+    <!-- Screens (multiple monitors) -->
+    <s:String x:Key="Mod.Telas">Which screen</s:String>
+    <s:String x:Key="Mod.Telas.todas">All screens</s:String>
+    <s:String x:Key="Mod.Telas.principal">Main screen only</s:String>
+    <s:String x:Key="Telas.Rotulo">Screen {0} · {1}×{2} ({3})</s:String>
+    <s:String x:Key="Telas.Principal">main</s:String>
+    <s:String x:Key="Telas.Esquerda">left</s:String>
+    <s:String x:Key="Telas.Direita">right</s:String>
+    <s:String x:Key="Telas.Outra">above/below</s:String>
+
+    <!-- Floating taskbar: style -->
+    <s:String x:Key="Mod.Flutuante.Estilo">Style</s:String>
+    <s:String x:Key="Mod.Flutuante.Estilo.inteira">Whole</s:String>
+    <s:String x:Key="Mod.Flutuante.Estilo.dividida">Split into pills</s:String>
+
+    <!-- Cursor: import -->
+    <s:String x:Key="Cursor.Importar">Import theme…</s:String>
+    <s:String x:Key="Cursor.Importar.Dica">A .zip, install.inf or .cur/.ani cursors downloaded from the internet</s:String>
+    <s:String x:Key="Cursor.Biblioteca">Find themes online</s:String>
+    <s:String x:Key="Cursor.Remover">Remove imported theme</s:String>
+    <s:String x:Key="Cursor.Filtro">Cursor themes (*.zip;*.inf;*.cur;*.ani)|*.zip;*.inf;*.cur;*.ani</s:String>
+    <s:String x:Key="Toast.CursorImportado">Theme "{0}" imported with {1} cursors. Pick it under Theme and apply.</s:String>
+    <s:String x:Key="Toast.CursorRemovido">Theme "{0}" removed.</s:String>
+    <s:String x:Key="Toast.CursorErro">Couldn't import: {0}</s:String>
+
+    <!-- Limitation notes (under each option) -->
+    <s:String x:Key="Aviso.Cantos.Classicas">On Windows 10, File Explorer, Store apps (like Settings) and classic apps have a system-drawn title bar: only the bottom corners can be rounded. All four corners only on Windows 11.</s:String>
+    <s:String x:Key="Aviso.Flutuante.Margem">Applies to the main screen's taskbar only. The margin moves the sides in. The bottom stays attached: Windows 10 draws the open-app indicators there, and they would disappear.</s:String>
+    <s:String x:Key="Aviso.Flutuante.Dividida">Split: Start, apps and clock in separate pills, like Windows 11. Looks best with "Centered icons".</s:String>
+    <s:String x:Key="Aviso.Flutuante.Dividida11">On Windows 11 only the whole style is supported.</s:String>
+    <s:String x:Key="Aviso.Transparente.Maximizada">With this on, the taskbar is only transparent when there's no maximized window on that screen.</s:String>
+    <s:String x:Key="Aviso.Centro.Nativo11">On Windows 11 centering is the system's native option and applies to all screens.</s:String>
+    <s:String x:Key="Aviso.Cursor.Tamanho">Imported themes keep their own size; Windows only scales them.</s:String>
+
+    <!-- Why a module doesn't apply to this system -->
+    <s:String x:Key="Mod.Cantos.Indisponivel">Blocked on Windows 10: rounded corners are a native Windows 11 feature.</s:String>
+    <s:String x:Key="Mod.Cantos11.Nome">Window corners</s:String>
+    <s:String x:Key="Mod.Cantos11.Desc">Windows 11 already rounds windows. Turn this on to disable rounded corners or make them smaller.</s:String>
+    <s:String x:Key="Mod.Cantos11.Estilo">Corners</s:String>
+    <s:String x:Key="Mod.Cantos11.Estilo.retos">Square (disable rounding)</s:String>
+    <s:String x:Key="Mod.Cantos11.Estilo.pequenos">Smaller rounding</s:String>
+    <s:String x:Key="Aviso.Cantos11">Applies to open windows and the ones you open later. Some apps set their own corners and may ignore it. Turn the module off to go back to the Windows 11 default.</s:String>
+    <s:String x:Key="Mod.Transparente.Indisponivel">On Windows 11 the taskbar is drawn differently and only accepts transparency through code injection (as TranslucentTB does). Layerfold doesn't inject code.</s:String>
+
+    <!-- Complete themes -->
+    <s:String x:Key="Nav.Temas">Themes</s:String>
+    <s:String x:Key="Temas.Titulo">Themes</s:String>
+    <s:String x:Key="Temas.Subtitulo">Change all of Windows with one click. Every theme was made for Layerfold: wallpaper, icons, sounds, cursor and colors that match — on Windows 10 and 11.</s:String>
+    <s:String x:Key="Temas.Inclui.Papel">🖼 Wallpaper</s:String>
+    <s:String x:Key="Temas.Inclui.Icones">🗂 Desktop icons</s:String>
+    <s:String x:Key="Temas.Inclui.Sons">🔔 System sounds</s:String>
+    <s:String x:Key="Temas.Inclui.Cursor">➚ Cursor</s:String>
+    <s:String x:Key="Temas.Inclui.Cores">🎨 Colors and dark/light mode</s:String>
+    <s:String x:Key="Temas.Inclui.Barra">▭ Windows and taskbar</s:String>
+    <s:String x:Key="Temas.Aplicar">Apply theme</s:String>
+    <s:String x:Key="Temas.Escuro">Dark</s:String>
+    <s:String x:Key="Temas.Claro">Light</s:String>
+    <s:String x:Key="Tag.Tema">Theme</s:String>
+    <s:String x:Key="Tema.aurora">Aurora</s:String>
+    <s:String x:Key="Tema.aurora.Desc">Night sky with northern lights, turquoise and violet icons and crystal sounds.</s:String>
+    <s:String x:Key="Tema.cyber">Cyber</s:String>
+    <s:String x:Key="Tema.cyber.Desc">Retro sunset over a neon grid, glowing cursor and synth sounds.</s:String>
+    <s:String x:Key="Tema.sakura">Sakura</s:String>
+    <s:String x:Key="Tema.sakura.Desc">Cherry blossoms in soft pink tones and gentle bell sounds.</s:String>
+    <s:String x:Key="Tema.floresta">Forest</s:String>
+    <s:String x:Key="Tema.floresta.Desc">Green mountains in the moonlight, emerald icons and wooden sounds.</s:String>
+    <s:String x:Key="Tema.duna">Dune</s:String>
+    <s:String x:Key="Tema.duna.Desc">Desert at dusk in warm sand tones, with soft sounds.</s:String>
+    <s:String x:Key="Tema.grafite">Graphite</s:String>
+    <s:String x:Key="Tema.grafite.Desc">Dark and minimal, with blue accents and subtle clicks.</s:String>
+    <s:String x:Key="Mod.Tema.Escolha">Theme</s:String>
+    <s:String x:Key="Mod.Tema.Escolha.aurora">Aurora</s:String>
+    <s:String x:Key="Mod.Tema.Escolha.cyber">Cyber</s:String>
+    <s:String x:Key="Mod.Tema.Escolha.sakura">Sakura</s:String>
+    <s:String x:Key="Mod.Tema.Escolha.floresta">Forest</s:String>
+    <s:String x:Key="Mod.Tema.Escolha.duna">Dune</s:String>
+    <s:String x:Key="Mod.Tema.Escolha.grafite">Graphite</s:String>
+    <s:String x:Key="Mod.Papel.Nome">Wallpaper</s:String>
+    <s:String x:Key="Mod.Papel.Desc">An original wallpaper for each theme, generated at your screen's resolution.</s:String>
+    <s:String x:Key="Mod.Icones.Nome">Desktop icons</s:String>
+    <s:String x:Key="Mod.Icones.Desc">This PC, user folder, Network and Recycle Bin with the theme's icons.</s:String>
+    <s:String x:Key="Mod.Sons.Nome">System sounds</s:String>
+    <s:String x:Key="Mod.Sons.Desc">Beep, warnings, error, notifications and devices with the theme's sounds.</s:String>
+    <s:String x:Key="Aviso.Sons">When applying, you'll hear the theme's notification. Each app's own sounds (e.g. messengers) stay as they are.</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.tema-aurora">From the Aurora theme</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.tema-cyber">From the Cyber theme</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.tema-sakura">From the Sakura theme</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.tema-floresta">From the Forest theme</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.tema-duna">From the Dune theme</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.tema-grafite">From the Graphite theme</s:String>
+
+    <s:String x:Key="Perfil.Moderno">Modern style</s:String>
+    <s:String x:Key="Perfil.Moderno.Desc">Floating acrylic taskbar and centered icons.</s:String>
+    <s:String x:Key="Perfil.Minimalista">Minimalist</s:String>
+    <s:String x:Key="Perfil.Minimalista.Desc">Transparent taskbar and centered icons. Just the essentials.</s:String>
+    <s:String x:Key="Perfil.Noturno">Neon night</s:String>
+    <s:String x:Key="Perfil.Noturno.Desc">Blurred floating taskbar, centered icons and neon cursor.</s:String>
+    <s:String x:Key="Perfil.Original">Original</s:String>
+    <s:String x:Key="Perfil.Original.Desc">The system's default look, untouched.</s:String>
+
+    <s:String x:Key="Perfis.Titulo">Profiles</s:String>
+    <s:String x:Key="Perfis.Subtitulo">Ready-made module combinations. Apply with one click or create your own.</s:String>
+    <s:String x:Key="Perfis.Modulos">{0} modules on</s:String>
+    <s:String x:Key="Perfis.Nenhum">No modules on</s:String>
+    <s:String x:Key="Perfis.Embutido">Built-in</s:String>
+    <s:String x:Key="Perfis.Aplicado">Applied</s:String>
+    <s:String x:Key="Perfis.NovoNome">My profile {0}</s:String>
+    <s:String x:Key="Perfis.NovoDesc">Created from the preview.</s:String>
+    <s:String x:Key="Perfis.Copia">{0} (copy)</s:String>
+
+    <s:String x:Key="Config.Titulo">Settings</s:String>
+    <s:String x:Key="Config.Subtitulo">Layerfold's appearance, startup and backups.</s:String>
+    <s:String x:Key="Config.Aparencia">Appearance</s:String>
+    <s:String x:Key="Config.Tema">Theme</s:String>
+    <s:String x:Key="Config.Tema.Escuro">Dark</s:String>
+    <s:String x:Key="Config.Tema.Claro">Light</s:String>
+    <s:String x:Key="Config.Destaque">Accent color</s:String>
+    <s:String x:Key="Config.Destaque.Desc">Used on buttons, switches, sliders and highlights.</s:String>
+    <s:String x:Key="Config.Fundo">Window background</s:String>
+    <s:String x:Key="Config.Fundo.Desc">Blur is the smoothest. Acrylic is richer, but can make dragging the window slow on Windows 10.</s:String>
+    <s:String x:Key="Config.Fundo.Desfoque">Blur</s:String>
+    <s:String x:Key="Config.Fundo.Acrilico">Acrylic</s:String>
+    <s:String x:Key="Config.Fundo.Solido">Solid</s:String>
+    <s:String x:Key="Config.Fundo.SemTransparencia">Transparency effects are off in the system color settings; the background stays solid.</s:String>
+    <s:String x:Key="Config.Inicializacao">Startup</s:String>
+    <s:String x:Key="Config.IniciarComSistema">Start with Windows</s:String>
+    <s:String x:Key="Config.IniciarComSistema.Desc">Reapplies your look automatically when you sign in.</s:String>
+    <s:String x:Key="Config.IniciarNaBandeja">Start minimized to tray</s:String>
+    <s:String x:Key="Config.IniciarNaBandeja.Desc">When starting with Windows, don't open the window.</s:String>
+    <s:String x:Key="Config.Backup">Backup and restore</s:String>
+    <s:String x:Key="Config.Backup.Desc">Saves settings, profiles and the applied state into a .zip file.</s:String>
+    <s:String x:Key="Config.Backup.Criar">Create backup</s:String>
+    <s:String x:Key="Config.Backup.Restaurar">Restore backup</s:String>
+    <s:String x:Key="Config.Backup.AbrirPasta">Open data folder</s:String>
+    <s:String x:Key="Config.Idioma">Language</s:String>
+    <s:String x:Key="Config.Idioma.Desc">Changes the language of the panel.</s:String>
+    <s:String x:Key="Config.Seguranca">Safety</s:String>
+    <s:String x:Key="Config.Seguranca.Desc">Before changing anything, Layerfold keeps a copy of the original state. When you quit, use “Revert all”, or if the app closes unexpectedly, the original look is restored.</s:String>
+
+    <s:String x:Key="Config.Remover">Remove</s:String>
+    <s:String x:Key="Config.Remover.Titulo">Remove Layerfold from this PC</s:String>
+    <s:String x:Key="Config.Remover.Desc">Restores the original look, turns off startup and deletes Layerfold's data. Then just delete Layerfold.exe.</s:String>
+    <s:String x:Key="Config.Remover.Botao">Remove from PC</s:String>
+    <s:String x:Key="Config.Remover.Confirmar">Remove Layerfold from this PC?
+
+The original Windows look will be restored, startup will be turned off and Layerfold's settings and profiles will be deleted.
+
+Afterwards, the folder with Layerfold.exe will open so you can delete the file.</s:String>
+    <s:String x:Key="Config.Atalhos">Global shortcuts</s:String>
+    <s:String x:Key="Config.Atalhos.Desc">Ctrl+Alt+Shift+R reverts everything and Ctrl+Alt+Shift+P switches to the next featured profile, even with Layerfold in the tray.</s:String>
+    <s:String x:Key="Sobre.Titulo">About</s:String>
+    <s:String x:Key="Sobre.Tagline">Simple, beautiful and reversible customization for Windows 10 and 11.</s:String>
+    <s:String x:Key="Sobre.Versao">Version {0} · beta</s:String>
+    <s:String x:Key="Sobre.Aviso">Independent open-source project, not affiliated with Microsoft or Windhawk.</s:String>
+    <s:String x:Key="Sobre.Licenca">MIT License</s:String>
+    <s:String x:Key="Sobre.Creditos">Credits and inspirations</s:String>
+    <s:String x:Key="Sobre.Creditos.Desc">Open projects we studied that inspired Layerfold. No GPL code was copied; details and licenses in NOTICE.md.</s:String>
+    <s:String x:Key="Sobre.CreditosCompletos">Full credits</s:String>
+    <s:String x:Key="Sobre.Visitar">Open on GitHub</s:String>
+
+    <s:String x:Key="Cred.RoundedTB">Taskbar with margins and rounded corners. Inspiration for the floating taskbar.</s:String>
+    <s:String x:Key="Cred.TranslucentTB">Transparent, blurred and acrylic taskbar with dynamic states.</s:String>
+    <s:String x:Key="Cred.TaskbarX">Centering taskbar icons without injection.</s:String>
+    <s:String x:Key="Cred.FluentWpfCore">Acrylic effects on WPF windows.</s:String>
+    <s:String x:Key="Cred.Windhawk">Inspiration for the idea of customization modules.</s:String>
+    <s:String x:Key="Cred.ExplorerPatcher">Study reference on the shell.</s:String>
+    <s:String x:Key="Cred.OpenShell">Reference for Windows 10 shell integration.</s:String>
+    <s:String x:Key="Cred.EarTrumpet">Reference for a modern WPF tray app.</s:String>
+    <s:String x:Key="Cred.Lively">Inspiration for future animated wallpaper ideas.</s:String>
+    <s:String x:Key="Cred.FluentIcons">Icon style (Fluent UI System Icons).</s:String>
+
+    <s:String x:Key="Toast.PerfilAplicado">Profile applied: {0}</s:String>
+    <s:String x:Key="Toast.Aplicado">Changes applied</s:String>
+    <s:String x:Key="Toast.Revertido">Everything reverted to the original look</s:String>
+    <s:String x:Key="Toast.Descartado">Changes discarded</s:String>
+    <s:String x:Key="Toast.PerfilDuplicado">Profile duplicated</s:String>
+    <s:String x:Key="Toast.PerfilExcluido">Profile deleted</s:String>
+    <s:String x:Key="Toast.PerfilExportado">Profile exported</s:String>
+    <s:String x:Key="Toast.PerfilImportado">Profile imported: {0}</s:String>
+    <s:String x:Key="Toast.PerfilCriado">Profile created: {0}</s:String>
+    <s:String x:Key="Toast.BackupCriado">Backup created</s:String>
+    <s:String x:Key="Toast.BackupRestaurado">Backup restored</s:String>
+    <s:String x:Key="Toast.Erro">That didn't work: {0}</s:String>
+    <s:String x:Key="Toast.Recuperado">Layerfold closed unexpectedly last time. The original look was restored; apply again if you want.</s:String>
+    <s:String x:Key="Toast.Experimentando">Previewing: {0}</s:String>
+    <s:String x:Key="Toast.Idioma">Language changed</s:String>
+
+    <s:String x:Key="Bandeja.Perfis">Apply profile</s:String>
+    <s:String x:Key="Bandeja.Dica">Layerfold keeps running in the tray. Click the icon to open it.</s:String>
+
+    <s:String x:Key="Filtro.Json">Layerfold profile (*.json)|*.json</s:String>
+    <s:String x:Key="Filtro.Zip">Layerfold backup (*.zip)|*.zip</s:String>
+</ResourceDictionary>

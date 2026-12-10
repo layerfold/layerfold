@@ -35,6 +35,12 @@ public static class Caminhos
     /// <summary>Valores originais do registro alterados pelo módulo "Cores do sistema".</summary>
     public static string BackupCores => Path.Combine(Raiz, "cores-originais.json");
 
+    /// <summary>Arquivos gerados pelos temas (papéis de parede, ícones, sons).</summary>
+    public static string Temas => Path.Combine(Raiz, "temas");
+    public static string BackupPapel => Path.Combine(Raiz, "papel-original.json");
+    public static string BackupIcones => Path.Combine(Raiz, "icones-originais.json");
+    public static string BackupSons => Path.Combine(Raiz, "sons-originais.json");
+
     /// <summary>Cursores gerados pelo app.</summary>
     public static string Cursores => Path.Combine(Raiz, "cursores");
 }

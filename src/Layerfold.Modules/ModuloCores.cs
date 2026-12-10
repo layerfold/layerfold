@@ -53,7 +53,7 @@ public sealed class ModuloCores : IModulo
         [
             new ConfigSelecao("modoApps", P("ModoApps"), ["escuro", "claro"], N(AppsClaros) == 0 ? "escuro" : "claro"),
             new ConfigSelecao("modoSistema", P("ModoSistema"), ["escuro", "claro"], N(SistemaClaro) == 1 ? "claro" : "escuro"),
-            new ConfigSelecao("destaque", P("Destaque"), ["atual", "automatica", "layerfold", .. Paleta.Select(p => p.Id)], "atual")
+            new ConfigSelecao("destaque", P("Destaque"), ["atual", "automatica", "layerfold", .. Paleta.Select(p => p.Id), .. Temas.CatalogoTemas.Ids.Select(t => "tema-" + t)], "atual")
                 { ChaveAviso = "Aviso.Cores.Destaque" },
             new ConfigAlternar("transparencia", P("Transparencia"), N(Transparencia) != 0),
             new ConfigAlternar("corNaBarra", P("CorNaBarra"), N(CorNaBarra) == 1),
@@ -104,6 +104,7 @@ public sealed class ModuloCores : IModulo
             "atual" => null,
             "automatica" => null,
             "layerfold" => CorDoApp,
+            var tt when tt.StartsWith("tema-") => Temas.CatalogoTemas.Obter(tt[5..]).Destaque,
             var id => Paleta.FirstOrDefault(p => p.Id == id).Rgb is var rgb && rgb != 0 ? rgb : null,
         };
         string destaque = _valores.Texto("destaque", "atual");

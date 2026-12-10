@@ -2,6 +2,16 @@
 
 Todas as mudanças importantes do Layerfold ficam aqui. Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.2.0] - 2026-12-10
+
+### Novo
+- **Temas completos** (página Temas): Aurora, Cyber, Sakura, Floresta, Duna e Grafite. Um clique muda papel de parede, ícones da área de trabalho, sons do sistema, cursor, cores e modo escuro/claro, janelas e barra. Tudo desenhado e composto em código, sem arquivos de terceiros. Funciona no Windows 10 e no 11.
+- Módulos **Papel de parede**, **Ícones da área de trabalho** e **Sons do sistema**, cada um com escolha de tema, com os originais guardados e restaurados (inclusive após queda).
+- **Painel em inglês**: troque em Configurações › Idioma, na hora.
+- Pré-visualização mostra o papel de parede e os ícones do tema.
+- **Cantos das janelas:** no Windows 10 o módulo foi bloqueado (os cantos arredondados são nativos do Windows 11). No Windows 11 ele passa a desativar os cantos nativos (retos) ou deixá-los menores.
+- Atalhos de página agora vão de `Ctrl+1` a `Ctrl+7` (nova página Temas).
+
 ## [0.1.0] - 2026-12-09
 
 Primeira versão pública. Distribuída como **um único arquivo, `Layerfold.exe`** (portátil, com o .NET embutido, sem instalador e sem administrador).

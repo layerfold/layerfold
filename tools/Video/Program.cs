@@ -6,6 +6,8 @@ public static class Program
     public static int Main(string[] args)
     {
         if (args.Length > 0 && args[0] == "teste-codificador") return TesteCodificador(args[1]);
+        if (args.Length > 0 && args[0] == "amostras-temas") { AmostrasTemas.Gerar(args[1]); return 0; }
+        if (args.Length > 0 && args[0] == "capa") { Capa.Gerar(args[1], args[2], args[3]); return 0; }
         if (args.Length > 0 && args[0] == "musica") return ComMusica(args[1], args[2], args.Length > 3 ? args[3] : null);
         return Diretor.Rodar(args);
     }

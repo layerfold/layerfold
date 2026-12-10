@@ -50,7 +50,7 @@ public sealed class ModuloCantos : IModulo
         _caminhoRegistro = caminhoRegistro ?? Caminhos.Regioes;
     }
 
-    public DescritorModulo Descritor => CatalogoModulos.Cantos;
+    public DescritorModulo Descritor => CatalogoModulos.CantosRegiao;
     public bool SuportadoNesteSistema { get; }
     public bool Ativo { get; private set; }
 

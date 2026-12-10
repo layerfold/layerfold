@@ -511,3 +511,48 @@ static class TesteCoresItens
         Directory.Delete(Caminhos.Raiz, true);
     }
 }
+
+static class TesteTemas
+{
+    static Dictionary<string, JsonElement> V(params (string K, object V)[] kv) => kv.ToDictionary(x => x.K, x => JsonSerializer.SerializeToElement(x.V));
+    static string Foto()
+    {
+        var linhas = new List<string>();
+        void Chave(string c, bool sub)
+        {
+            using var k = Registry.CurrentUser.OpenSubKey(c);
+            if (k is null) { linhas.Add("(sem) " + c); return; }
+            foreach (var n in k.GetValueNames().OrderBy(n => n)) linhas.Add(c + "\\" + n + "=" + k.GetValue(n, null, RegistryValueOptions.DoNotExpandEnvironmentNames));
+            if (sub) foreach (var s in k.GetSubKeyNames()) Chave(c + "\\" + s, true);
+        }
+        Chave(@"Control Panel\Desktop", false);
+        Chave(@"Software\Microsoft\Windows\CurrentVersion\Explorer\CLSID", true);
+        Chave(@"AppEvents\Schemes", true);
+        return string.Join("\n", linhas);
+    }
+
+    public static async Task Rodar()
+    {
+        Caminhos.Raiz = Path.Combine(Path.GetTempPath(), "layerfold-teste-temas");
+        var antes = Foto();
+        var mods = new Layerfold.Core.Modulos.IModulo[] { new Layerfold.Modules.Temas.ModuloPapelParede(), new Layerfold.Modules.Temas.ModuloIconesSistema(), new Layerfold.Modules.Temas.ModuloSons() };
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        foreach (var m in mods) { await m.Configurar(V(("tema", "aurora"))); await m.Ativar(); }
+        Console.WriteLine($"aplicar 3 módulos: {sw.ElapsedMilliseconds} ms");
+        using (var d = Registry.CurrentUser.OpenSubKey(@"Control Panel\Desktop")) Console.WriteLine("WallPaper = " + d!.GetValue("WallPaper"));
+        using (var c = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\CLSID\{20D04FE0-3AEA-1069-A2D8-08002B30309D}\DefaultIcon")) Console.WriteLine("Este Computador = " + c?.GetValue(""));
+        using (var s = Registry.CurrentUser.OpenSubKey(@"AppEvents\Schemes\Apps\.Default\SystemAsterisk\.Current")) Console.WriteLine("Asterisco = " + s?.GetValue(""));
+        Console.WriteLine("arquivos gerados: " + Directory.GetFiles(Caminhos.Temas).Length);
+        await Task.Delay(5000);
+        foreach (var m in mods.Reverse()) await m.Reverter();
+        var depois = Foto();
+        if (antes == depois) Console.WriteLine("restaurado exatamente: sim");
+        else
+        {
+            Console.WriteLine("DIFERENÇAS:");
+            foreach (var l in depois.Split('\n').Except(antes.Split('\n'))) Console.WriteLine("  + " + l);
+            foreach (var l in antes.Split('\n').Except(depois.Split('\n'))) Console.WriteLine("  - " + l);
+        }
+        Directory.Delete(Caminhos.Raiz, true);
+    }
+}

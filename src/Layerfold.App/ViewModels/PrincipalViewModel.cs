@@ -17,7 +17,7 @@ using Microsoft.Win32;
 
 namespace Layerfold.App.ViewModels;
 
-public enum Pagina { Inicio, Modulos, Perfis, Apps, Configuracoes, Sobre }
+public enum Pagina { Inicio, Temas, Modulos, Perfis, Apps, Configuracoes, Sobre }
 
 public enum TipoAviso { Sucesso, Info, Erro }
 
@@ -59,6 +59,11 @@ public sealed partial class PrincipalViewModel : ObservableObject
     public ICollectionView ModulosFiltrados { get; }
     public ObservableCollection<PerfilViewModel> Perfis { get; } = new();
     public IEnumerable<PerfilViewModel> PerfisDestaque => Perfis.Where(p => p.Perfil.Destaque);
+    /// <summary>Perfis comuns (a página Perfis); os temas completos ficam na página Temas.</summary>
+    public System.ComponentModel.ICollectionView PerfisComuns => _perfisComuns ??= new System.Windows.Data.ListCollectionView(Perfis) { Filter = o => o is PerfilViewModel p && p.Perfil.Tema is null };
+    private System.ComponentModel.ICollectionView? _perfisComuns;
+    public IReadOnlyList<TemaViewModel> Temas => Perfis.Where(p => p.Perfil.Tema is not null)
+        .Select(p => new TemaViewModel(p, Layerfold.Modules.Temas.CatalogoTemas.Obter(p.Perfil.Tema!))).ToList();
 
     // ---------------- Navegação ----------------
 
@@ -277,9 +282,10 @@ public sealed partial class PrincipalViewModel : ObservableObject
     private void CarregarPerfis()
     {
         Perfis.Clear();
-        foreach (var p in PerfisEmbutidos.Criar().Concat(_repositorio.CarregarDoUsuario()))
+        foreach (var p in PerfisEmbutidos.Criar().Concat(PerfisEmbutidos.CriarTemas()).Concat(_repositorio.CarregarDoUsuario()))
             Adicionar(new PerfilViewModel(p));
         OnPropertyChanged(nameof(PerfisDestaque));
+        OnPropertyChanged(nameof(Temas));
     }
 
     private void Adicionar(PerfilViewModel vm, int? indice = null)

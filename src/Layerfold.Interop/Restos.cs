@@ -22,6 +22,9 @@ public static class Restos
         Tentar("regiões de janelas", () => RegistroRegioes.Restaurar(Caminhos.Regioes) > 0);
         Tentar("regiões da barra", () => RegistroRegioes.Restaurar(Caminhos.RegioesBarra) > 0);
         Tentar("cursores", () => Cursores.Restaurar(Caminhos.BackupCursores));
+        Tentar("papel de parede", () => AparenciaSistema.RestaurarPapel(Caminhos.BackupPapel));
+        Tentar("ícones da área de trabalho", () => AparenciaSistema.RestaurarIcones(Caminhos.BackupIcones));
+        Tentar("sons do sistema", () => AparenciaSistema.RestaurarSons(Caminhos.BackupSons));
         Tentar("itens da barra", () => ValoresRegistro.Restaurar(Caminhos.BackupItensBarra) is not null);
         Tentar("cores do sistema", () => ValoresRegistro.Restaurar(Caminhos.BackupCores) is not null);
         Tentar("alinhamento da barra (Windows 11)", () => Alinhamento11.Restaurar(Caminhos.BackupAlinhamento));

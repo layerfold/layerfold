@@ -30,7 +30,7 @@
         </DockPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0">
-            <ItemsControl ItemsSource="{Binding Perfis}" Margin="0,0,0,120" Focusable="False">
+            <ItemsControl ItemsSource="{Binding PerfisComuns}" Margin="0,0,0,120" Focusable="False">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <UniformGrid Columns="3" VerticalAlignment="Top"/>

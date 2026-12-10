@@ -225,15 +225,68 @@
     <s:String x:Key="Aviso.Cursor.Tamanho">Temas importados usam o tamanho que vieram; o Windows só amplia ou reduz.</s:String>
 
     <!-- Motivo quando o módulo não se aplica ao sistema -->
-    <s:String x:Key="Mod.Cantos.Indisponivel">O Windows 11 já arredonda as janelas nativamente.</s:String>
+    <s:String x:Key="Mod.Cantos.Indisponivel">Bloqueado no Windows 10: os cantos arredondados são um recurso nativo do Windows 11.</s:String>
+    <s:String x:Key="Mod.Cantos11.Nome">Cantos das janelas</s:String>
+    <s:String x:Key="Mod.Cantos11.Desc">O Windows 11 já arredonda as janelas. Ligue para desativar os cantos arredondados ou deixá-los menores.</s:String>
+    <s:String x:Key="Mod.Cantos11.Estilo">Cantos</s:String>
+    <s:String x:Key="Mod.Cantos11.Estilo.retos">Retos (desativar arredondamento)</s:String>
+    <s:String x:Key="Mod.Cantos11.Estilo.pequenos">Arredondamento menor</s:String>
+    <s:String x:Key="Aviso.Cantos11">Vale para as janelas abertas e as que abrirem depois. Alguns programas definem os próprios cantos e podem ignorar. Desligue o módulo para voltar ao padrão do Windows 11.</s:String>
     <s:String x:Key="Mod.Transparente.Indisponivel">No Windows 11 a barra é desenhada de outro jeito e só aceita transparência com injeção (como o TranslucentTB faz). O Layerfold não injeta código.</s:String>
 
+    <!-- Temas completos -->
+    <s:String x:Key="Nav.Temas">Temas</s:String>
+    <s:String x:Key="Temas.Titulo">Temas</s:String>
+    <s:String x:Key="Temas.Subtitulo">Mude o Windows inteiro com um clique. Cada tema foi criado para o Layerfold: papel de parede, ícones, sons, cursor e cores combinando — no Windows 10 e no 11.</s:String>
+    <s:String x:Key="Temas.Inclui.Papel">🖼 Papel de parede</s:String>
+    <s:String x:Key="Temas.Inclui.Icones">🗂 Ícones da área de trabalho</s:String>
+    <s:String x:Key="Temas.Inclui.Sons">🔔 Sons do sistema</s:String>
+    <s:String x:Key="Temas.Inclui.Cursor">➚ Cursor</s:String>
+    <s:String x:Key="Temas.Inclui.Cores">🎨 Cores e modo escuro/claro</s:String>
+    <s:String x:Key="Temas.Inclui.Barra">▭ Janelas e barra</s:String>
+    <s:String x:Key="Temas.Aplicar">Aplicar tema</s:String>
+    <s:String x:Key="Temas.Escuro">Escuro</s:String>
+    <s:String x:Key="Temas.Claro">Claro</s:String>
+    <s:String x:Key="Tag.Tema">Tema</s:String>
+    <s:String x:Key="Tema.aurora">Aurora</s:String>
+    <s:String x:Key="Tema.aurora.Desc">Céu noturno com aurora boreal, ícones em turquesa e violeta e sons cristalinos.</s:String>
+    <s:String x:Key="Tema.cyber">Cyber</s:String>
+    <s:String x:Key="Tema.cyber.Desc">Pôr do sol retrô sobre uma grade neon, cursor brilhante e sons de sintetizador.</s:String>
+    <s:String x:Key="Tema.sakura">Sakura</s:String>
+    <s:String x:Key="Tema.sakura.Desc">Flores de cerejeira em tons claros de rosa e sons de sino delicados.</s:String>
+    <s:String x:Key="Tema.floresta">Floresta</s:String>
+    <s:String x:Key="Tema.floresta.Desc">Montanhas verdes ao luar, ícones esmeralda e sons de madeira.</s:String>
+    <s:String x:Key="Tema.duna">Duna</s:String>
+    <s:String x:Key="Tema.duna.Desc">Deserto ao entardecer em tons quentes e areia, com sons suaves.</s:String>
+    <s:String x:Key="Tema.grafite">Grafite</s:String>
+    <s:String x:Key="Tema.grafite.Desc">Escuro e minimalista, com detalhes em azul e cliques discretos.</s:String>
+    <s:String x:Key="Mod.Tema.Escolha">Tema</s:String>
+    <s:String x:Key="Mod.Tema.Escolha.aurora">Aurora</s:String>
+    <s:String x:Key="Mod.Tema.Escolha.cyber">Cyber</s:String>
+    <s:String x:Key="Mod.Tema.Escolha.sakura">Sakura</s:String>
+    <s:String x:Key="Mod.Tema.Escolha.floresta">Floresta</s:String>
+    <s:String x:Key="Mod.Tema.Escolha.duna">Duna</s:String>
+    <s:String x:Key="Mod.Tema.Escolha.grafite">Grafite</s:String>
+    <s:String x:Key="Mod.Papel.Nome">Papel de parede</s:String>
+    <s:String x:Key="Mod.Papel.Desc">Um papel de parede original de cada tema, gerado na resolução da sua tela.</s:String>
+    <s:String x:Key="Mod.Icones.Nome">Ícones da área de trabalho</s:String>
+    <s:String x:Key="Mod.Icones.Desc">Este Computador, pasta do usuário, Rede e Lixeira com os ícones do tema.</s:String>
+    <s:String x:Key="Mod.Sons.Nome">Sons do sistema</s:String>
+    <s:String x:Key="Mod.Sons.Desc">Bipe, avisos, erro, notificações e dispositivos com os sons do tema.</s:String>
+    <s:String x:Key="Aviso.Sons">Ao aplicar, você ouve a notificação do tema. Os sons de cada programa (ex.: mensageiros) continuam os deles.</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.tema-aurora">Do tema Aurora</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.tema-cyber">Do tema Cyber</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.tema-sakura">Do tema Sakura</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.tema-floresta">Do tema Floresta</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.tema-duna">Do tema Duna</s:String>
+    <s:String x:Key="Mod.Cores.Destaque.tema-grafite">Do tema Grafite</s:String>
+
     <s:String x:Key="Perfil.Moderno">Estilo moderno</s:String>
-    <s:String x:Key="Perfil.Moderno.Desc">Cantos arredondados, barra flutuante em acrílico e ícones no centro.</s:String>
+    <s:String x:Key="Perfil.Moderno.Desc">Barra flutuante em acrílico e ícones no centro.</s:String>
     <s:String x:Key="Perfil.Minimalista">Minimalista</s:String>
     <s:String x:Key="Perfil.Minimalista.Desc">Barra transparente e ícones centralizados. Só o essencial.</s:String>
     <s:String x:Key="Perfil.Noturno">Neon noturno</s:String>
-    <s:String x:Key="Perfil.Noturno.Desc">Cantos generosos, barra flutuante desfocada e cursor neon.</s:String>
+    <s:String x:Key="Perfil.Noturno.Desc">Barra flutuante desfocada, ícones no centro e cursor neon.</s:String>
     <s:String x:Key="Perfil.Original">Original</s:String>
     <s:String x:Key="Perfil.Original.Desc">O visual padrão do sistema, sem nenhuma alteração.</s:String>
 

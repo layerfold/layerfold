@@ -71,6 +71,7 @@ public partial class MainWindow : Window
             view = p switch
             {
                 Pagina.Inicio => new InicioView(),
+                Pagina.Temas => new TemasView(),
                 Pagina.Modulos => new ModulosView(),
                 Pagina.Perfis => new PerfisView(),
                 Pagina.Apps => new AppsView(),

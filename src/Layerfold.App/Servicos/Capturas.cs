@@ -31,6 +31,7 @@ public static class Capturas
             {
                 vm.PaginaAtual = pagina;
                 if (pagina == Pagina.Modulos) vm.Experimentar(perfil.Perfil.Estado);
+                else if (pagina == Pagina.Temas) vm.Experimentar(vm.Perfis.First(p => p.Perfil.Id == "tema-aurora").Perfil.Estado);
                 else vm.Experimentar(original);
                 await Task.Delay(900);
                 var nome = $"{(int)pagina + 1}-{pagina}-{tema}".ToLowerInvariant();
