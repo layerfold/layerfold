@@ -44,8 +44,35 @@ public static class Capturas
                 }
             }
         }
+        // Extra: cartão do cursor ligado, com um pacote incluído escolhido (galeria + ponteiros).
+        ServicoTema.Aplicar(TemaApp.Escuro, config.CorDestaque);
+        var comCursor = original.Clonar();
+        var cur = comCursor.Obter(Layerfold.Modules.IdsModulo.Cursor);
+        cur.Ativo = true;
+        cur.Valores["tema"] = System.Text.Json.JsonSerializer.SerializeToElement("pacote:mechtafork-gradient-light");
+        comCursor.Modulos[Layerfold.Modules.IdsModulo.Cursor] = cur;
+        vm.PaginaAtual = Pagina.Modulos;
+        vm.Experimentar(comCursor);
+        await Task.Delay(1200);
+        if (Descendentes(janela).OfType<FrameworkElement>().FirstOrDefault(e => e.DataContext is ModuloViewModel m && m.EhCursor && e is System.Windows.Controls.ContentPresenter) is { } cartao)
+        {
+            cartao.BringIntoView(new Rect(0, Math.Max(0, cartao.ActualHeight - 520), cartao.ActualWidth, 520)); // galeria e ponteiros
+            await Task.Delay(700);
+        }
+        RenderizarEscala(janela, Path.Combine(pasta, "8-cursor-escuro.png"), 1.0);
+
         vm.Experimentar(original);
         ServicoTema.Aplicar(config.Tema, config.CorDestaque);
+    }
+
+    private static IEnumerable<DependencyObject> Descendentes(DependencyObject d)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(d); i++)
+        {
+            var f = VisualTreeHelper.GetChild(d, i);
+            yield return f;
+            foreach (var x in Descendentes(f)) yield return x;
+        }
     }
 
     /// <summary>Renderiza o conteúdo em outra escala (simula DPI 125%/150%) sobre fundo sólido.</summary>

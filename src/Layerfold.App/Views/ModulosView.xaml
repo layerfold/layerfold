@@ -97,6 +97,71 @@
                         <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Borda}" Padding="72,10,18,14">
                             <StackPanel>
                                 <ItemsControl ItemsSource="{Binding Itens}" Focusable="False"/>
+                                <!-- Cursor: prévia visual (galeria de temas + ponteiros do tema escolhido) -->
+                                <StackPanel DataContext="{Binding PreviaCursores}" Margin="0,8,0,0"
+                                            Visibility="{Binding Converter={StaticResource NuloVis}}">
+                                    <TextBlock Text="{DynamicResource Cursor.Galeria}" Style="{StaticResource TxtSecundario}" Margin="0,0,0,8"/>
+                                    <ItemsControl ItemsSource="{Binding Temas}" Focusable="False">
+                                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate DataType="{x:Type vm:TemaCursorItem}">
+                                                <Button Margin="0,0,8,8" Cursor="Hand" ToolTip="{Binding Dica}" AutomationProperties.Name="{Binding Dica}"
+                                                        Command="{Binding DataContext.EscolherCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                        CommandParameter="{Binding}">
+                                                    <Button.Template>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <StackPanel Width="84" Background="Transparent">
+                                                                <Grid Height="54">
+                                                                    <Border x:Name="fundo" CornerRadius="10">
+                                                                        <Border.Background>
+                                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                                                <GradientStop Color="#56679F" Offset="0"/>
+                                                                                <GradientStop Color="#A86F96" Offset="1"/>
+                                                                            </LinearGradientBrush>
+                                                                        </Border.Background>
+                                                                    </Border>
+                                                                    <Image Source="{Binding Seta}" Width="32" Height="32" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                                                    <Border x:Name="sel" CornerRadius="10" BorderThickness="2" BorderBrush="{DynamicResource Destaque}" Opacity="0"/>
+                                                                    <Border x:Name="hover" CornerRadius="10" Background="White" Opacity="0"/>
+                                                                </Grid>
+                                                                <TextBlock Text="{Binding Nome}" FontSize="10.5" Margin="0,4,0,0" TextAlignment="Center" TextWrapping="Wrap" MaxHeight="30" TextTrimming="CharacterEllipsis" LineHeight="14"
+                                                                           Foreground="{DynamicResource TextoSecundario}"/>
+                                                            </StackPanel>
+                                                            <ControlTemplate.Triggers>
+                                                                <DataTrigger Binding="{Binding Selecionado}" Value="True">
+                                                                    <Setter TargetName="sel" Property="Opacity" Value="1"/>
+                                                                </DataTrigger>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="hover" Property="Opacity" Value="0.08"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Button.Template>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Text="{DynamicResource Cursor.Previa}" Style="{StaticResource TxtSecundario}" Margin="0,6,0,8"/>
+                                    <Border CornerRadius="10" Padding="8,10">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#4B5A92" Offset="0"/>
+                                                <GradientStop Color="#9C6A8F" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <ItemsControl ItemsSource="{Binding Ponteiros}" Focusable="False">
+                                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate DataType="{x:Type vm:PonteiroCursor}">
+                                                    <StackPanel>
+                                                        <Image Source="{Binding Imagem}" Width="32" Height="32" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                                        <TextBlock Text="{Binding Rotulo}" FontSize="10.5" Foreground="White" TextAlignment="Center" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </Border>
+                                </StackPanel>
                                 <!-- Cursor: temas baixados da internet -->
                                 <Border Visibility="{Binding EhCursor, Converter={StaticResource BoolVis}}" Margin="0,10,0,0" Padding="12,10"
                                         CornerRadius="10" Background="{DynamicResource SuperficieForte}">

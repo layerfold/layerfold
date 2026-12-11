@@ -36,6 +36,8 @@ public sealed partial class ModuloViewModel : ObservableObject
         var atual = Exportar();
         CriarItens();
         Carregar(atual);
+        _previa = null;
+        OnPropertyChanged(nameof(PreviaCursores));
         OnPropertyChanged(nameof(Expandido));
     }
 
@@ -45,6 +47,11 @@ public sealed partial class ModuloViewModel : ObservableObject
 
     /// <summary>Só o cartão de cursor tem a área de importar temas.</summary>
     public bool EhCursor => Id == "cursor";
+
+    /// <summary>Galeria e ponteiros do tema de cursor (só no cartão do cursor).</summary>
+    public PreviaCursoresViewModel? PreviaCursores => !EhCursor ? null
+        : _previa ??= Itens.OfType<SelecaoViewModel>().FirstOrDefault(i => i.Chave == "tema") is { } s ? new PreviaCursoresViewModel(s) : null;
+    private PreviaCursoresViewModel? _previa;
 
     public event Action? Alterado;
 

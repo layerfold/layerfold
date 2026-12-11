@@ -147,7 +147,9 @@ Algumas opções (relógio, segundos, volume, rede, bateria, central, Reunir Ago
 
 ### Tema de cursor
 
-<img src="capturas/cursores-incluidos.png" width="600" alt="Ponteiros dos pacotes incluídos">
+<img src="capturas/8-cursor-escuro.png" width="760" alt="Galeria e prévia dos cursores">
+
+Com o módulo ligado aparecem a **galeria** (o ponteiro de cada tema; um clique escolhe) e a faixa **Ponteiros deste tema**, com os 8 ponteiros principais do tema escolhido. A pré-visualização ao vivo também usa o ponteiro de verdade.
 
 | Opção | O que faz |
 |---|---|

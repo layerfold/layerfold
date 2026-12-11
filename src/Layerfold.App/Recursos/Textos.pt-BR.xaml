@@ -208,6 +208,16 @@
     <s:String x:Key="Mod.Flutuante.Estilo.dividida">Dividida em pílulas</s:String>
 
     <!-- Cursor: importação -->
+    <s:String x:Key="Cursor.Galeria">Escolha um tema (clique para pré-visualizar)</s:String>
+    <s:String x:Key="Cursor.Previa">Ponteiros deste tema</s:String>
+    <s:String x:Key="Cursor.Papel.Arrow">Normal</s:String>
+    <s:String x:Key="Cursor.Papel.Help">Ajuda</s:String>
+    <s:String x:Key="Cursor.Papel.AppStarting">Em segundo plano</s:String>
+    <s:String x:Key="Cursor.Papel.Wait">Ocupado</s:String>
+    <s:String x:Key="Cursor.Papel.IBeam">Texto</s:String>
+    <s:String x:Key="Cursor.Papel.Hand">Link</s:String>
+    <s:String x:Key="Cursor.Papel.No">Indisponível</s:String>
+    <s:String x:Key="Cursor.Papel.SizeAll">Mover</s:String>
     <s:String x:Key="Cursor.Importar">Importar tema…</s:String>
     <s:String x:Key="Cursor.Importar.Dica">Arquivo .zip, install.inf ou cursores .cur/.ani baixados da internet</s:String>
     <s:String x:Key="Cursor.Biblioteca">Procurar temas na web</s:String>

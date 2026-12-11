@@ -208,6 +208,16 @@
     <s:String x:Key="Mod.Flutuante.Estilo.dividida">Split into pills</s:String>
 
     <!-- Cursor: import -->
+    <s:String x:Key="Cursor.Galeria">Pick a theme (click to preview)</s:String>
+    <s:String x:Key="Cursor.Previa">Pointers in this theme</s:String>
+    <s:String x:Key="Cursor.Papel.Arrow">Normal</s:String>
+    <s:String x:Key="Cursor.Papel.Help">Help</s:String>
+    <s:String x:Key="Cursor.Papel.AppStarting">Working</s:String>
+    <s:String x:Key="Cursor.Papel.Wait">Busy</s:String>
+    <s:String x:Key="Cursor.Papel.IBeam">Text</s:String>
+    <s:String x:Key="Cursor.Papel.Hand">Link</s:String>
+    <s:String x:Key="Cursor.Papel.No">Unavailable</s:String>
+    <s:String x:Key="Cursor.Papel.SizeAll">Move</s:String>
     <s:String x:Key="Cursor.Importar">Import theme…</s:String>
     <s:String x:Key="Cursor.Importar.Dica">A .zip, install.inf or .cur/.ani cursors downloaded from the internet</s:String>
     <s:String x:Key="Cursor.Biblioteca">Find themes online</s:String>

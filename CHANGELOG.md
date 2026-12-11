@@ -2,6 +2,11 @@
 
 Todas as mudanças importantes do Layerfold ficam aqui. Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.3.1] - 2026-12-10
+
+### Novo
+- **Prévia dos cursores** no módulo Tema de cursor: galeria com o ponteiro de cada tema (os 4 do Layerfold, os 7 pacotes incluídos e os importados) — um clique escolhe — e a faixa com os 8 ponteiros principais do tema escolhido (normal, ajuda, em segundo plano, ocupado, texto, link, indisponível e mover).
+
 ## [0.3.0] - 2026-12-10
 
 ### Novo
