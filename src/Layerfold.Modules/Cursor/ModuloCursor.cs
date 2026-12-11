@@ -23,7 +23,7 @@ public sealed class ModuloCursor : IModulo
     {
         var e = new EstadoModulo { Valores = valores.ToDictionary(k => k.Key, k => k.Value.Clone()) };
         _tema = e.Texto("tema", "neon");
-        if (!GeradorCursores.Temas.Contains(_tema) && ImportadorCursores.Obter(_tema) is null) _tema = "neon";
+        if (!GeradorCursores.Temas.Contains(_tema) && PacotesCursor.DoValor(_tema) is null && ImportadorCursores.Obter(_tema) is null) _tema = "neon";
         _tamanho = Math.Clamp((int)Math.Round(e.Numero("tamanho", 32) / 16) * 16, 32, 64);
         return Ativo ? Aplicar() : Task.CompletedTask;
     }
@@ -36,6 +36,11 @@ public sealed class ModuloCursor : IModulo
 
     private Task Aplicar() => Task.Run(() =>
     {
+        if (PacotesCursor.DoValor(_tema) is { } pacote)
+        {
+            Cursores.Aplicar(Caminhos.BackupCursores, pacote.Nome, PacotesCursor.Arquivos(pacote), _tamanho);
+            return;
+        }
         if (ImportadorCursores.Obter(_tema) is { } importado)
         {
             Cursores.Aplicar(Caminhos.BackupCursores, importado.Nome, ImportadorCursores.CaminhosAbsolutos(importado), _tamanho);

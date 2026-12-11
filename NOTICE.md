@@ -33,3 +33,19 @@ O Layerfold é distribuído sob a licença MIT (veja `LICENSE`). É um projeto i
 - Temas de cursor do Layerfold (Neon, Oceano, Grafite, Pôr do sol): desenhados pelo próprio app, em código.
 - Temas de cursor importados pelo usuário pertencem aos seus autores; o Layerfold só copia os arquivos `.cur`/`.ani` para a pasta do usuário. O botão "Procurar temas na web" abre a biblioteca pública do [RW Designer](https://www.rw-designer.com/cursor-library), sem vínculo com o Layerfold.
 - Trilha de fundo do vídeo de apresentação: composta e sintetizada em código para este projeto (tools/Video/Musica.cs), sem samples de terceiros. Livre para qualquer uso (CC0).
+
+## Pacotes de cursores incluídos
+
+O Layerfold traz, embutidos no executável, pacotes de cursores de outros autores cujas licenças permitem redistribuição. Cada pacote vai com o `readme.txt` original do autor.
+
+| Pacote | Autor | Licença | Origem |
+|---|---|---|---|
+| MechtaFork Clear Light | MechtaFork | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [rw-designer.com](https://www.rw-designer.com/cursor-set/mechtafork-clear-light) |
+| MechtaFork Clear Light Plain | MechtaFork | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [rw-designer.com](https://www.rw-designer.com/cursor-set/mechtafork-clear-light-plain) |
+| MechtaFork Gradient Light | MechtaFork | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [rw-designer.com](https://www.rw-designer.com/cursor-set/mechtafork-gradient-light) |
+| Star | The Sword of the Heart | CC BY | [rw-designer.com](http://www.rw-designer.com/cursor-set/star) |
+| Dove | The Sword of the Heart | CC BY | [rw-designer.com](http://www.rw-designer.com/cursor-set/dove) |
+| Red Transparent | †_ujeumer_† | Domínio público | [rw-designer.com](http://www.rw-designer.com/cursor-set/red-transparent-1) |
+| Accessibility (para canhotos) | Mr. Zidgel | CC BY | [rw-designer.com](http://www.rw-designer.com/cursor-set/accessability-lh) |
+
+Os arquivos não foram alterados; o Layerfold só os copia para `%APPDATA%\Layerfold\cursores\pacotes` e aponta o esquema de cursores do usuário para eles. Pacotes com licença "só uso pessoal", "não comercial" ou com arte de marcas de terceiros não são incluídos — esses podem ser usados por cada pessoa com o botão **Importar tema…**.

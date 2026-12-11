@@ -45,6 +45,8 @@
     <s:String x:Key="Inicio.Compativel">Compatible</s:String>
     <s:String x:Key="Inicio.Parcial">Partially compatible</s:String>
     <s:String x:Key="Inicio.VerModulos">See modules</s:String>
+    <s:String x:Key="Inicio.Temas">Try a theme</s:String>
+    <s:String x:Key="Inicio.Temas.Ver">See all</s:String>
     <s:String x:Key="Inicio.Dica">Tip: Ctrl+Shift+R reverts everything at any time, and quitting Layerfold also restores the original look.</s:String>
 
     <s:String x:Key="Estado.Ligado">On</s:String>
@@ -245,6 +247,7 @@
     <s:String x:Key="Temas.Inclui.Cores">🎨 Colors and dark/light mode</s:String>
     <s:String x:Key="Temas.Inclui.Barra">▭ Windows and taskbar</s:String>
     <s:String x:Key="Temas.Aplicar">Apply theme</s:String>
+    <s:String x:Key="Temas.Aplicado">✓ Applied</s:String>
     <s:String x:Key="Temas.Escuro">Dark</s:String>
     <s:String x:Key="Temas.Claro">Light</s:String>
     <s:String x:Key="Tag.Tema">Theme</s:String>

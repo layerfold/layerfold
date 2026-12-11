@@ -108,6 +108,7 @@ public sealed class PreviewDesktop : Decorator
     private readonly Canvas _apps = new();
     private readonly Border _bandeja = new();
     private readonly Path _cursor = new();
+    private readonly Image _cursorImagem = new() { Width = 22, Height = 22 };
     private readonly ScaleTransform _cursorEscala = new();
     private string _temaCursor = "";
 
@@ -147,6 +148,11 @@ public sealed class PreviewDesktop : Decorator
         _cursor.RenderTransform = _cursorEscala;
         Canvas.SetLeft(_cursor, 318); Canvas.SetTop(_cursor, 178);
         raiz.Children.Add(_cursor);
+        // Ponteiro real de pacotes e temas importados (imagem do próprio .cur/.ani).
+        _cursorImagem.RenderTransform = _cursorEscala;
+        _cursorImagem.Visibility = Visibility.Collapsed;
+        RenderOptions.SetBitmapScalingMode(_cursorImagem, BitmapScalingMode.HighQuality);
+        raiz.Children.Add(_cursorImagem);
 
         _viewbox = new Viewbox { Stretch = Stretch.Uniform, Child = raiz };
         Child = _viewbox;
@@ -505,6 +511,33 @@ public sealed class PreviewDesktop : Decorator
         _barra.Children.Add(_bandeja);
     }
 
+    /// <summary>Pacotes incluídos e temas importados: mostra a imagem do ponteiro "Arrow" de verdade.</summary>
+    private void MostrarPonteiroReal(string tema)
+    {
+        string? arquivo = null;
+        try
+        {
+            if (Layerfold.Modules.Cursor.PacotesCursor.DoValor(tema) is { } p) Layerfold.Modules.Cursor.PacotesCursor.Arquivos(p).TryGetValue("Arrow", out arquivo);
+            else if (Layerfold.Modules.Cursor.ImportadorCursores.Obter(tema) is { } t) Layerfold.Modules.Cursor.ImportadorCursores.CaminhosAbsolutos(t).TryGetValue("Arrow", out arquivo);
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or System.IO.InvalidDataException or UnauthorizedAccessException) { }
+        var img = arquivo is null ? null : Layerfold.App.Servicos.ImagemCursor.Carregar(arquivo);
+        if (img is { } i)
+        {
+            _cursorImagem.Source = i.Imagem;
+            _cursorEscala.CenterX = 0; _cursorEscala.CenterY = 0;
+            Canvas.SetLeft(_cursorImagem, 318 - i.PontaX * _cursorImagem.Width);
+            Canvas.SetTop(_cursorImagem, 178 - i.PontaY * _cursorImagem.Height);
+            _cursorImagem.Visibility = Visibility.Visible;
+            _cursor.Visibility = Visibility.Collapsed;
+        }
+        else
+        {
+            _cursorImagem.Visibility = Visibility.Collapsed;
+            _cursor.Visibility = Visibility.Visible;
+        }
+    }
+
     private void AplicarTemaCursor(string tema, bool animar, double alvo)
     {
         if (tema == _temaCursor) return;
@@ -537,6 +570,7 @@ public sealed class PreviewDesktop : Decorator
         }
         _cursor.Fill = preenchimento;
         _cursor.Stroke = contorno;
+        MostrarPonteiroReal(tema);
         _cursor.Effect = efeito ?? new DropShadowEffect { BlurRadius = 3, ShadowDepth = 1, Opacity = 0.4, Color = Colors.Black };
         if (animar)
         {

@@ -21,6 +21,8 @@ return modo switch
     "queda" => await Queda(args),
     "sonda" => SondaMain(),
     "barra" => Barra(),
+    "teste-pacote" => await TPA(),
+    "teste-pacotes" => TP(args[1]),
     "teste-temas" => await TT(),
     "teste-cores" => await TC(),
     "teste-uwp" => TU(),
@@ -78,6 +80,10 @@ static async Task<int> TC() { await TesteCoresItens.Rodar(); return 0; }
 static int Desconhecido(string m) { Console.Error.WriteLine($"modo desconhecido: {m}"); return 64; }
 
 static async Task<int> TT() { await TesteTemas.Rodar(); return 0; }
+
+static int TP(string p) { TestePacotes.Rodar(p); return 0; }
+
+static async Task<int> TPA() { await TestePacoteAplicar.Rodar(); return 0; }
 
 static int Barra() { SondaBarra.Rodar(); return 0; }
 

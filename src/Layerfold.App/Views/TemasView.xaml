@@ -59,10 +59,10 @@
                                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                                         <Button Style="{StaticResource BtnIcone}" Content="&#xE7B3;" Margin="0,0,6,0" ToolTip="{DynamicResource Acao.Experimentar}"
                                                 AutomationProperties.Name="{DynamicResource Acao.Experimentar}"
-                                                Command="{Binding DataContext.PreVisualizarPerfilCommand, RelativeSource={RelativeSource AncestorType=ItemsControl, AncestorLevel=2}}"
+                                                Command="{Binding DataContext.PreVisualizarPerfilCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                 CommandParameter="{Binding Perfil}"/>
-                                        <Button Style="{StaticResource BtnPrimario}" Content="{DynamicResource Temas.Aplicar}" Padding="16,7"
-                                                Command="{Binding DataContext.AplicarPerfilCommand, RelativeSource={RelativeSource AncestorType=ItemsControl, AncestorLevel=2}}"
+                                        <Button x:Name="aplicar" Style="{StaticResource BtnPrimario}" Content="{DynamicResource Temas.Aplicar}" Padding="16,7"
+                                                Command="{Binding DataContext.AplicarPerfilCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                 CommandParameter="{Binding Perfil}"/>
                                     </StackPanel>
                                     <StackPanel Margin="0,0,10,0">
@@ -73,6 +73,16 @@
                             </StackPanel>
                         </Grid>
                         <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Perfil.NoRascunho}" Value="True">
+                                <Setter TargetName="contorno" Property="Opacity" Value="0.7"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Perfil.Aplicado}" Value="True">
+                                <Setter TargetName="contorno" Property="Opacity" Value="1"/>
+                                <Setter TargetName="contorno" Property="BorderThickness" Value="2"/>
+                                <Setter TargetName="aplicar" Property="Content" Value="{DynamicResource Temas.Aplicado}"/>
+                                <Setter TargetName="aplicar" Property="Style" Value="{StaticResource BtnSecundario}"/>
+                                <Setter TargetName="aplicar" Property="IsHitTestVisible" Value="False"/>
+                            </DataTrigger>
                             <Trigger SourceName="cartao" Property="IsMouseOver" Value="True">
                                 <Trigger.EnterActions>
                                     <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="contorno" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18"/></Storyboard></BeginStoryboard>

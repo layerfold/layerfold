@@ -9,4 +9,8 @@
     <ProjectReference Include="..\Layerfold.Core\Layerfold.Core.csproj" />
     <ProjectReference Include="..\Layerfold.Interop\Layerfold.Interop.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- Pacotes de cursores livres (CC BY / domínio público) que acompanham o app; créditos no NOTICE.md. -->
+    <EmbeddedResource Include="Cursor\Pacotes\*.zip" LogicalName="Pacote.%(Filename).zip" />
+  </ItemGroup>
 </Project>

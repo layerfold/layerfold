@@ -2,6 +2,21 @@
 
 Todas as mudanças importantes do Layerfold ficam aqui. Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.3.0] - 2026-12-10
+
+### Novo
+- **7 pacotes de cursores incluídos** no app (licenças livres, com crédito no NOTICE.md): MechtaFork Clear Light, Clear Light Plain e Gradient Light, Star, Dove, Red Transparent e Accessibility (para canhotos). Aparecem junto dos temas do Layerfold no módulo Tema de cursor; **Procurar temas na web** e **Importar tema…** continuam lá.
+- A pré-visualização mostra o ponteiro real dos pacotes e dos temas importados (lido do `.cur`/`.ani`).
+- O importador de cursores entende o esquema `.crs` do RW Designer, tolera arquivos repetidos no `.zip` e escolhe um ponteiro principal quando o pacote não diz qual é.
+
+### Corrigido
+- **"Aplicar tema" não fazia nada**: os botões dos cartões de tema não alcançavam o comando. Agora o tema é aplicado na hora.
+
+### Melhorado
+- Os arquivos de todos os temas são preparados em segundo plano ao abrir a página Temas: o papel de parede muda em menos de 0,1 s depois do clique.
+- Início: faixa **Experimente um tema** com os seis temas (um clique pré-visualiza) no lugar do espaço vazio; lista de estado mais compacta.
+- Temas: o tema aplicado ganha contorno na cor dele e o botão vira "✓ Aplicado"; o tema em pré-visualização fica destacado.
+
 ## [0.2.0] - 2026-12-10
 
 ### Novo

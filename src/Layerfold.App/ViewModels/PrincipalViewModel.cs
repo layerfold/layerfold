@@ -62,8 +62,11 @@ public sealed partial class PrincipalViewModel : ObservableObject
     /// <summary>Perfis comuns (a página Perfis); os temas completos ficam na página Temas.</summary>
     public System.ComponentModel.ICollectionView PerfisComuns => _perfisComuns ??= new System.Windows.Data.ListCollectionView(Perfis) { Filter = o => o is PerfilViewModel p && p.Perfil.Tema is null };
     private System.ComponentModel.ICollectionView? _perfisComuns;
-    public IReadOnlyList<TemaViewModel> Temas => Perfis.Where(p => p.Perfil.Tema is not null)
-        .Select(p => new TemaViewModel(p, Layerfold.Modules.Temas.CatalogoTemas.Obter(p.Perfil.Tema!))).ToList();
+    public IReadOnlyList<TemaViewModel> Temas => PrepararTemas()
+        ? _temas ??= Perfis.Where(p => p.Perfil.Tema is not null).Select(p => new TemaViewModel(p, Layerfold.Modules.Temas.CatalogoTemas.Obter(p.Perfil.Tema!))).ToList()
+        : [];
+    private IReadOnlyList<TemaViewModel>? _temas;
+    private static bool PrepararTemas() { _ = Layerfold.Modules.Temas.PreparoTemas.Preparar(); return true; }
 
     // ---------------- Navegação ----------------
 
@@ -285,6 +288,7 @@ public sealed partial class PrincipalViewModel : ObservableObject
         foreach (var p in PerfisEmbutidos.Criar().Concat(PerfisEmbutidos.CriarTemas()).Concat(_repositorio.CarregarDoUsuario()))
             Adicionar(new PerfilViewModel(p));
         OnPropertyChanged(nameof(PerfisDestaque));
+        _temas = null;
         OnPropertyChanged(nameof(Temas));
     }
 
@@ -315,6 +319,7 @@ public sealed partial class PrincipalViewModel : ObservableObject
     public async Task AplicarPerfil(PerfilViewModel p)
     {
         Atividade.Registrar($"Aplicar perfil {p.Perfil.Id}");
+        if (Ocupado) return; // um clique repetido não dispara outra aplicação
         CarregarRascunho(p.Perfil.Estado);
         Ocupado = true;
         try

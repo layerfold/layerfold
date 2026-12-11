@@ -75,7 +75,9 @@ public static partial class ImportadorCursores
 
     /// <summary>Importa a partir de um .zip, um .inf, ou um conjunto de arquivos .cur/.ani.</summary>
     /// <exception cref="InvalidDataException">Nada aproveitável no que foi escolhido.</exception>
-    public static TemaImportado Importar(IReadOnlyList<string> caminhos)
+    /// <param name="pastaBase">Onde guardar (padrão: importados). Pacotes embutidos usam outra pasta.</param>
+    /// <param name="idFixo">Id fixo (pacotes embutidos); sem ele, o id vem do nome e não sobrescreve.</param>
+    public static TemaImportado Importar(IReadOnlyList<string> caminhos, string? pastaBase = null, string? idFixo = null, string? nomeFixo = null)
     {
         string? temp = null;
         try
@@ -88,7 +90,7 @@ public static partial class ImportadorCursores
                 using (var arq = ZipFile.OpenRead(zip.FullName))
                     if (arq.Entries.Sum(e => e.Length) > LimiteZip) throw new InvalidDataException("O arquivo .zip é grande demais para um tema de cursor.");
                 temp = Path.Combine(Path.GetTempPath(), "layerfold-import-" + Guid.NewGuid().ToString("N")[..8]);
-                ZipFile.ExtractToDirectory(zip.FullName, temp); // bloqueia caminhos que escapam da pasta
+                ZipFile.ExtractToDirectory(zip.FullName, temp, overwriteFiles: true); // bloqueia caminhos que escapam da pasta; tolera nomes repetidos
                 origem = temp;
                 nome = Path.GetFileNameWithoutExtension(zip.Name);
             }
@@ -105,9 +107,13 @@ public static partial class ImportadorCursores
             if (origem != "")
             {
                 var inf = Directory.EnumerateFiles(origem, "*.inf", SearchOption.AllDirectories).FirstOrDefault();
+                var crs = Directory.EnumerateFiles(origem, "*.crs", SearchOption.AllDirectories).FirstOrDefault();
                 var cursores = Directory.EnumerateFiles(origem, "*.*", SearchOption.AllDirectories).Where(EhCursor).ToList();
-                mapa = inf is not null ? LerInf(inf, cursores, ref nome) : PorNome(cursores);
-                if (mapa.Count == 0 && cursores.Count > 0) mapa = PorNome(cursores);
+                // Ordem de confiança: install.inf > esquema .crs (RW Designer) > nomes dos arquivos.
+                mapa = inf is not null ? LerInf(inf, cursores, ref nome) : crs is not null ? LerCrs(crs, cursores) : new();
+                foreach (var (k, v) in PorNome(cursores)) mapa.TryAdd(k, v); // completa o que faltar
+                // Sem ponteiro principal: usa o primeiro cursor que sobrou sem papel.
+                if (!mapa.ContainsKey("Arrow") && cursores.FirstOrDefault(c => !mapa.ContainsValue(c)) is { } livre) mapa["Arrow"] = livre;
             }
             else
             {
@@ -117,10 +123,12 @@ public static partial class ImportadorCursores
             }
             if (mapa.Count == 0) throw new InvalidDataException("Nenhum arquivo de cursor (.cur ou .ani) válido foi encontrado.");
 
-            nome = string.IsNullOrWhiteSpace(nome) ? "Tema importado" : nome.Trim();
-            var id = Slug(nome);
-            var destino = Path.Combine(Pasta, id);
-            for (int i = 2; Directory.Exists(destino); i++) destino = Path.Combine(Pasta, id = Slug(nome) + "-" + i);
+            nome = nomeFixo ?? (string.IsNullOrWhiteSpace(nome) ? "Tema importado" : nome.Trim());
+            var baseDir = pastaBase ?? Pasta;
+            var id = idFixo ?? Slug(nome);
+            var destino = Path.Combine(baseDir, id);
+            if (idFixo is not null) { if (Directory.Exists(destino)) Directory.Delete(destino, true); }
+            else for (int i = 2; Directory.Exists(destino); i++) destino = Path.Combine(baseDir, id = Slug(nome) + "-" + i);
             Directory.CreateDirectory(destino);
             var arquivos = new Dictionary<string, string>();
             foreach (var (cursor, caminho) in mapa)
@@ -140,8 +148,26 @@ public static partial class ImportadorCursores
     }
 
     /// <summary>Caminhos absolutos dos arquivos de um tema importado (cursor → arquivo).</summary>
-    public static Dictionary<string, string> CaminhosAbsolutos(TemaImportado t) =>
-        t.Arquivos.ToDictionary(kv => kv.Key, kv => Path.Combine(Pasta, t.Id, kv.Value));
+    public static Dictionary<string, string> CaminhosAbsolutos(TemaImportado t, string? pastaBase = null) =>
+        t.Arquivos.ToDictionary(kv => kv.Key, kv => Path.Combine(pastaBase ?? Pasta, t.Id, kv.Value));
+
+    /// <summary>Esquema .crs do RW Designer: seções [Papel] com Path=arquivo.</summary>
+    private static Dictionary<string, string> LerCrs(string crs, List<string> cursores)
+    {
+        var mapa = new Dictionary<string, string>();
+        var porNome = cursores.GroupBy(c => Path.GetFileName(c), StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+        string? papel = null;
+        foreach (var linha in File.ReadAllLines(crs).Select(l => l.Trim()))
+        {
+            if (linha.StartsWith('[') && linha.EndsWith(']')) { papel = linha[1..^1]; continue; }
+            if (papel is null || !linha.StartsWith("Path=", StringComparison.OrdinalIgnoreCase)) continue;
+            var arq = Path.GetFileName(linha[5..].Trim().Replace('/', '\\'));
+            var oficial = OrdemInf.FirstOrDefault(o => o.Equals(papel, StringComparison.OrdinalIgnoreCase));
+            if (oficial is not null && porNome.TryGetValue(arq, out var c)) mapa[oficial] = c;
+        }
+        return mapa;
+    }
 
     /// <summary>Confere o cabeçalho: .cur = 00 00 02 00; .ani = "RIFF" .... "ACON".</summary>
     private static bool EhCursor(string caminho)

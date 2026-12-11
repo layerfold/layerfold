@@ -86,7 +86,7 @@ Um clique e **tudo** muda junto: papel de parede, ícones da área de trabalho, 
 | ◫ | **Barra transparente** | Transparente, desfocada ou acrílica, opaca quando há janela maximizada | ✅ | — |
 | ⋯ | **Ícones centralizados** | Ícones dos apps no meio da barra, com animação | ✅ | ✅ |
 | 🕑 | **Itens da barra** | Relógio com segundos e 24h/12h, ícones do sistema, notificações, pesquisa, botões | ✅ | — |
-| ➚ | **Tema de cursor** | 4 temas próprios ou **importe** os que você baixar (`.zip`, `.inf`, `.cur`, `.ani`) | ✅ | ✅ |
+| ➚ | **Tema de cursor** | 4 temas próprios, **7 pacotes incluídos** (MechtaFork, Star, Dove…) ou **importe** os que baixar (`.zip`, `.inf`, `.crs`, `.cur`, `.ani`) | ✅ | ✅ |
 | 🎨 | **Cores do sistema** | Modo claro/escuro, transparência e cor de destaque do Windows | ✅ | ✅ |
 
 E ainda:
@@ -139,7 +139,7 @@ E ainda:
 
 ## 🧪 Estado do projeto: beta
 
-O Layerfold é **um aplicativo novo**, na sua primeira versão pública (**0.2.0 beta**). Ele foi testado no Windows 10 21H2 e 22H2 com vários monitores, mas o Windows roda em combinações infinitas de hardware, escala, temas e programas. Então, com sinceridade:
+O Layerfold é **um aplicativo novo**, na sua primeira versão pública (**0.3.0 beta**). Ele foi testado no Windows 10 21H2 e 22H2 com vários monitores, mas o Windows roda em combinações infinitas de hardware, escala, temas e programas. Então, com sinceridade:
 
 - **Pode ter bugs.** Alguma janela pode não arredondar direito, a barra pode piscar quando o Explorer se redesenha, um programa específico pode se comportar diferente.
 - **Nada disso é permanente.** No pior caso, `Ctrl+Shift+R`, sair do app ou reiniciar o PC devolve o visual original.
@@ -262,6 +262,6 @@ Projeto independente, **sem relação com a Microsoft nem com o Windhawk**. Wind
 
 **Download:** grab only **`Layerfold.exe`** from **[Releases](../../releases/latest)** and run it (.NET included). Windows may show a SmartScreen warning because the app isn't signed yet: *More info › Run anyway*.
 
-**Beta:** this is a brand-new app (0.2.0). Bugs are possible — nothing is permanent, and reports are very welcome in **[Issues](../../issues/new/choose)**. The interface is available in Portuguese and English.
+**Beta:** this is a brand-new app (0.3.0). Bugs are possible — nothing is permanent, and reports are very welcome in **[Issues](../../issues/new/choose)**. The interface is available in Portuguese and English.
 
 Independent open-source project, not affiliated with Microsoft or Windhawk. MIT license.

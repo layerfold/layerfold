@@ -78,3 +78,25 @@ public sealed class ModuloSons : ModuloTemaBase
 
     protected override void Restaurar() => AparenciaSistema.RestaurarSons(Caminhos.BackupSons);
 }
+
+/// <summary>Gera antes (em segundo plano) os arquivos de todos os temas, para "Aplicar tema" ser imediato.</summary>
+public static class PreparoTemas
+{
+    private static Task? _tarefa;
+
+    public static Task Preparar() => _tarefa ??= Task.Run(() =>
+    {
+        var tela = Telas.Listar().FirstOrDefault(t => t.Principal);
+        int w = Math.Clamp(tela?.Area.Largura ?? 1920, 800, 3840), h = Math.Clamp(tela?.Area.Altura ?? 1080, 600, 2160);
+        foreach (var t in CatalogoTemas.Todos)
+        {
+            try
+            {
+                GeradorPapelParede.Gerar(t, w, h, Caminhos.Temas);
+                GeradorIcones.Gerar(t, Caminhos.Temas);
+                GeradorSons.Gerar(t, Caminhos.Temas);
+            }
+            catch (Exception) { /* sem problema: o módulo gera na hora de aplicar */ }
+        }
+    });
+}

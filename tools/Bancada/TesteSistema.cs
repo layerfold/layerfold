@@ -556,3 +556,46 @@ static class TesteTemas
         Directory.Delete(Caminhos.Raiz, true);
     }
 }
+
+static class TestePacotes
+{
+    public static void Rodar(string pasta)
+    {
+        Caminhos.Raiz = Path.Combine(Path.GetTempPath(), "layerfold-teste-pacotes");
+        if (Directory.Exists(Caminhos.Raiz)) Directory.Delete(Caminhos.Raiz, true);
+        foreach (var z in Directory.GetFiles(pasta, "*.zip").OrderBy(x => x))
+        {
+            try
+            {
+                var t = ImportadorCursores.Importar([z]);
+                Console.WriteLine($"{Path.GetFileName(z),-40} {t.Arquivos.Count,2} cursores  nome='{t.Nome}'  faltam: {string.Join(",", Cursores.Nomes.Except(t.Arquivos.Keys))}");
+            }
+            catch (Exception e) { Console.WriteLine($"{Path.GetFileName(z),-40} ERRO {e.Message}"); }
+        }
+        Directory.Delete(Caminhos.Raiz, true);
+    }
+}
+
+static class TestePacoteAplicar
+{
+    static Dictionary<string, JsonElement> V(params (string K, object V)[] kv) => kv.ToDictionary(x => x.K, x => JsonSerializer.SerializeToElement(x.V));
+    static string Foto()
+    {
+        using var k = Registry.CurrentUser.OpenSubKey(@"Control Panel\Cursors")!;
+        return string.Join("\n", k.GetValueNames().OrderBy(n => n).Select(n => n + "=" + k.GetValue(n, null, RegistryValueOptions.DoNotExpandEnvironmentNames)));
+    }
+    public static async Task Rodar()
+    {
+        Caminhos.Raiz = Path.Combine(Path.GetTempPath(), "layerfold-teste-pacote");
+        var antes = Foto();
+        var m = new Layerfold.Modules.Cursor.ModuloCursor();
+        foreach (var p in Layerfold.Modules.Cursor.PacotesCursor.Todos)
+            Console.WriteLine($"{p.Id,-30} {Layerfold.Modules.Cursor.PacotesCursor.Arquivos(p).Count} cursores extraídos");
+        await m.Configurar(V(("tema", "pacote:mechtafork-clear-light"), ("tamanho", 32))); await m.Ativar();
+        using (var k = Registry.CurrentUser.OpenSubKey(@"Control Panel\Cursors")!) Console.WriteLine("esquema: " + k.GetValue("") + " | Arrow = " + Path.GetFileName(k.GetValue("Arrow") as string ?? ""));
+        await Task.Delay(3000);
+        await m.Reverter();
+        Console.WriteLine(antes == Foto() ? "cursores restaurados exatamente: sim" : "DIFERENÇAS nos cursores");
+        Directory.Delete(Caminhos.Raiz, true);
+    }
+}

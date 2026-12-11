@@ -147,12 +147,14 @@ Algumas opções (relógio, segundos, volume, rede, bateria, central, Reunir Ago
 
 ### Tema de cursor
 
+<img src="capturas/cursores-incluidos.png" width="600" alt="Ponteiros dos pacotes incluídos">
+
 | Opção | O que faz |
 |---|---|
-| **Tema** | Neon, Oceano, Grafite, Pôr do sol, ou um tema importado (marcado com ⇣). |
+| **Tema** | Os 4 do Layerfold (Neon, Oceano, Grafite, Pôr do sol), os **7 pacotes incluídos** (MechtaFork Clear Light, Clear Light Plain, Gradient Light, Star, Dove, Red Transparent, Accessibility para canhotos — com o nome do autor) ou um tema importado (marcado com ⇣). A pré-visualização mostra o ponteiro de verdade de cada pacote. |
 | **Tamanho** | 32, 48 ou 64 px. |
 
-**Importar tema…** aceita o que você baixar da internet:
+**Importar tema…** aceita o que você baixar da internet (o Layerfold descobre qual arquivo é cada cursor pelo `install.inf`, pelo esquema `.crs` do RW Designer ou pelos nomes):
 
 - um **`.zip`** com o tema;
 - o **`install.inf`** de um tema já extraído (o Layerfold lê qual arquivo é cada cursor);

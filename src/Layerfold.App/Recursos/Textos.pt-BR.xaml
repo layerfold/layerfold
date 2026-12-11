@@ -45,6 +45,8 @@
     <s:String x:Key="Inicio.Compativel">Compatível</s:String>
     <s:String x:Key="Inicio.Parcial">Compatibilidade parcial</s:String>
     <s:String x:Key="Inicio.VerModulos">Ver módulos</s:String>
+    <s:String x:Key="Inicio.Temas">Experimente um tema</s:String>
+    <s:String x:Key="Inicio.Temas.Ver">Ver todos</s:String>
     <s:String x:Key="Inicio.Dica">Dica: Ctrl+Shift+R reverte tudo a qualquer momento, e sair do Layerfold também restaura o visual original.</s:String>
 
     <s:String x:Key="Estado.Ligado">Ligado</s:String>
@@ -245,6 +247,7 @@
     <s:String x:Key="Temas.Inclui.Cores">🎨 Cores e modo escuro/claro</s:String>
     <s:String x:Key="Temas.Inclui.Barra">▭ Janelas e barra</s:String>
     <s:String x:Key="Temas.Aplicar">Aplicar tema</s:String>
+    <s:String x:Key="Temas.Aplicado">✓ Aplicado</s:String>
     <s:String x:Key="Temas.Escuro">Escuro</s:String>
     <s:String x:Key="Temas.Claro">Claro</s:String>
     <s:String x:Key="Tag.Tema">Tema</s:String>

@@ -75,12 +75,14 @@ public static class CatalogoModulos
     private static DescritorModulo CriarCursor()
     {
         var importados = ImportadorCursores.Listar();
-        var opcoes = GeradorCursores.Temas.Concat(importados.Select(t => t.Valor)).ToList();
+        // Ordem: temas do Layerfold, pacotes incluídos (livres) e os importados pela pessoa.
+        var opcoes = GeradorCursores.Temas.Concat(PacotesCursor.Todos.Select(p => p.Valor)).Concat(importados.Select(t => t.Valor)).ToList();
         return new(IdsModulo.Cursor, "Mod.Cursor", "IcoCursor", "Tag.Cursor",
         [
             new ConfigSelecao("tema", "Mod.Cursor.Tema", opcoes, "neon")
             {
-                Rotulos = importados.ToDictionary(t => t.Valor, t => t.Nome + " ⇣"),
+                Rotulos = PacotesCursor.Todos.ToDictionary(p => p.Valor, p => p.Nome + " · " + p.Autor)
+                    .Concat(importados.ToDictionary(t => t.Valor, t => t.Nome + " ⇣")).ToDictionary(kv => kv.Key, kv => kv.Value),
             },
             new ConfigSlider("tamanho", "Mod.Cursor.Tamanho", 32, 64, 32, 16, "px") { ChaveAviso = "Aviso.Cursor.Tamanho" },
         ]);
