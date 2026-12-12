@@ -71,9 +71,9 @@ public static class BibliotecaOnline
                 // A URL da miniatura tem "/480px-": a de 3840 px é a mesma com outro número.
                 var download = Regex.Replace(thumb, @"/\d+px-", "/3840px-");
                 string Meta(string k) => info.TryGetProperty("extmetadata", out var em) && em.TryGetProperty(k, out var v) ? SemHtml(v.GetProperty("value").GetString()) : "";
-                var titulo = Meta("ObjectName");
+                var titulo = Curto(Meta("ObjectName"), 90, false);
                 if (titulo.Length == 0) titulo = Path.GetFileNameWithoutExtension(p.Value.GetProperty("title").GetString()!.Replace("File:", ""));
-                itens.Add(new ItemOnline("commons-" + p.Name, titulo, thumb, download, Meta("Artist"), Meta("LicenseShortName"),
+                itens.Add(new ItemOnline("commons-" + p.Name, titulo, thumb, download, Curto(Meta("Artist"), 60), Curto(Meta("LicenseShortName"), 40, false),
                     info.GetProperty("descriptionurl").GetString() ?? "", w, h, false));
             }
         string? prox = doc.RootElement.TryGetProperty("continue", out var c) && c.TryGetProperty("gsroffset", out var off) ? off.ToString() : null;
@@ -168,4 +168,15 @@ public static class BibliotecaOnline
     }
 
     private static string SemHtml(string? s) => Regex.Replace(Regex.Replace(s ?? "", "<[^>]+>", ""), @"\s+", " ").Trim();
+
+    /// <summary>
+    /// Alguns autores da Commons põem um parágrafo inteiro no campo de autor (pedidos de contato, regras de uso).
+    /// Fica só o começo (até o primeiro ponto, vírgula longa ou o limite), com reticências.
+    /// </summary>
+    private static string Curto(string s, int max, bool cortarFrase = true)
+    {
+        int corte = !cortarFrase || s.Length <= 3 ? -1 : s.IndexOfAny(['.', ';', '('], 3);
+        if (corte > 0 && corte < max) s = s[..corte].TrimEnd();
+        return s.Length <= max ? s : s[..max].TrimEnd() + "…";
+    }
 }

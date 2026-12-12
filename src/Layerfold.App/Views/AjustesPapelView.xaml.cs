@@ -15,12 +15,14 @@ public partial class AjustesPapelView : UserControl
     {
         InitializeComponent();
         Organizar();
+        SizeChanged += (_, e) => { if (e.WidthChanged) Organizar(); };
     }
 
     private void Organizar()
     {
         if (blocoB is null) return;
-        if (Compacto)
+        // Uma coluna no painel da bandeja ou quando a janela está estreita.
+        if (Compacto || ActualWidth is > 0 and < 640)
         {
             col2.Width = new GridLength(0); espaco.Width = new GridLength(0);
             Grid.SetColumn(blocoB, 0); Grid.SetRow(blocoB, 1);

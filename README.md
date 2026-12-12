@@ -158,7 +158,7 @@ E ainda:
 
 ## 🧪 Estado do projeto: beta
 
-O Layerfold é **um aplicativo novo**, na sua primeira versão pública (**0.5.0 beta**). Ele foi testado no Windows 10 21H2 e 22H2 com vários monitores, mas o Windows roda em combinações infinitas de hardware, escala, temas e programas. Então, com sinceridade:
+O Layerfold é **um aplicativo novo**, na sua primeira versão pública (**0.5.1 beta**). Ele foi testado no Windows 10 21H2 e 22H2 com vários monitores, mas o Windows roda em combinações infinitas de hardware, escala, temas e programas. Então, com sinceridade:
 
 - **Pode ter bugs.** Alguma janela pode não arredondar direito, a barra pode piscar quando o Explorer se redesenha, um programa específico pode se comportar diferente.
 - **Nada disso é permanente.** No pior caso, `Ctrl+Shift+R`, sair do app ou reiniciar o PC devolve o visual original.
@@ -284,6 +284,6 @@ Projeto independente, **sem relação com a Microsoft nem com o Windhawk**. Wind
 
 **Download:** grab only **`Layerfold.exe`** from **[Releases](../../releases/latest)** and run it (.NET included). Windows may show a SmartScreen warning because the app isn't signed yet: *More info › Run anyway*.
 
-**Beta:** this is a brand-new app (0.5.0). Bugs are possible — nothing is permanent, and reports are very welcome in **[Issues](../../issues/new/choose)**. The interface is available in Portuguese and English.
+**Beta:** this is a brand-new app (0.5.1). Bugs are possible — nothing is permanent, and reports are very welcome in **[Issues](../../issues/new/choose)**. The interface is available in Portuguese and English.
 
 Independent open-source project, not affiliated with Microsoft or Windhawk. MIT license.

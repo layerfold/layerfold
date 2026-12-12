@@ -102,11 +102,11 @@
                     <TextBlock Text="{DynamicResource Papeis.Animados.Desc}" Style="{StaticResource TxtLegenda}" TextWrapping="Wrap" Margin="2,0,0,12"/>
                     <TextBlock Text="{DynamicResource Papeis.Secao.Temas}" Style="{StaticResource TxtSecao}" Margin="2,0,0,8"/>
                     <ItemsControl ItemsSource="{Binding TemasAnimados}" ItemTemplate="{StaticResource CartaoAnimacao}" Focusable="False">
-                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource Colunas}, ConverterParameter=215}"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                     </ItemsControl>
                     <TextBlock Text="{DynamicResource Papeis.Secao.Cenas}" Style="{StaticResource TxtSecao}" Margin="2,12,0,8"/>
                     <ItemsControl ItemsSource="{Binding Cenas}" ItemTemplate="{StaticResource CartaoAnimacao}" Focusable="False">
-                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource Colunas}, ConverterParameter=215}"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                     </ItemsControl>
                 </StackPanel>
 
@@ -115,7 +115,7 @@
                     <TextBlock Text="{DynamicResource Papeis.Online.Desc}" Style="{StaticResource TxtLegenda}" TextWrapping="Wrap" Margin="2,0,0,12"/>
                     <TextBlock Text="{Binding Erro}" Foreground="{DynamicResource Aviso}" Margin="2,0,0,10" Visibility="{Binding Erro, Converter={StaticResource NuloVis}}"/>
                     <ItemsControl ItemsSource="{Binding Online}" Focusable="False">
-                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource Colunas}, ConverterParameter=270}"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type vm:ItemOnlineViewModel}">
                                 <Grid Margin="0,0,12,12">
@@ -141,8 +141,8 @@
                                                     ToolTip="{DynamicResource Papeis.Origem}" AutomationProperties.Name="{DynamicResource Papeis.Origem}"
                                                     Command="{Binding DataContext.AbrirPaginaCommand, RelativeSource={RelativeSource AncestorType=ScrollViewer}}" CommandParameter="{Binding}"/>
                                             <StackPanel Margin="0,0,8,0">
-                                                <TextBlock Text="{Binding Titulo}" FontWeight="SemiBold" FontSize="12.5" TextTrimming="CharacterEllipsis" ToolTip="{Binding Titulo}"/>
-                                                <TextBlock Text="{Binding Credito}" Style="{StaticResource TxtLegenda}" FontSize="11" TextTrimming="CharacterEllipsis" ToolTip="{Binding Credito}"/>
+                                                <TextBlock Text="{Binding Titulo}" FontWeight="SemiBold" FontSize="12.5" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" ToolTip="{Binding Titulo}"/>
+                                                <TextBlock Text="{Binding Credito}" Style="{StaticResource TxtLegenda}" FontSize="11" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" ToolTip="{Binding Credito}"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </StackPanel>
@@ -175,7 +175,7 @@
                                         </Border>
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Text="{Binding Nome}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                                            <TextBlock Text="{Binding Credito}" Style="{StaticResource TxtLegenda}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Credito}" Style="{StaticResource TxtLegenda}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                         </StackPanel>
                                     </DockPanel>
                                 </Border>

@@ -58,6 +58,7 @@ public static class GeradorCursores
                     Cursores.SalvarCur(arquivos[nome], tamanhos.Select(s => Desenhar(forma, tema, s)).ToList());
             }
             catch (Exception ex) { erro = ex; }
+            finally { System.Windows.Threading.Dispatcher.FromThread(Thread.CurrentThread)?.InvokeShutdown(); }
         });
         t.SetApartmentState(ApartmentState.STA); // o desenho do WPF exige STA
         t.Start();
@@ -70,7 +71,18 @@ public static class GeradorCursores
     public static List<(string Nome, ImagemCursor Imagem)> DesenharTema(string tema, int tam)
     {
         var lista = new List<(string, ImagemCursor)>();
-        var t = new Thread(() => { foreach (var (n, f) in Formas) lista.Add((n, Desenhar(f, tema, tam))); });
+        // Já numa thread STA (a da interface): desenha aqui mesmo. Esperar outra thread de desenho com Join
+        // bloqueia a interface e pode travá-la se outra geração estiver em andamento.
+        if (Thread.CurrentThread.GetApartmentState() == ApartmentState.STA)
+        {
+            foreach (var (n, f) in Formas) lista.Add((n, Desenhar(f, tema, tam)));
+            return lista;
+        }
+        var t = new Thread(() =>
+        {
+            try { foreach (var (n, f) in Formas) lista.Add((n, Desenhar(f, tema, tam))); }
+            finally { System.Windows.Threading.Dispatcher.FromThread(Thread.CurrentThread)?.InvokeShutdown(); }
+        });
         t.SetApartmentState(ApartmentState.STA); t.Start(); t.Join();
         return lista;
     }

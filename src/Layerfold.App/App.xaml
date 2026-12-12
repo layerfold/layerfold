@@ -17,6 +17,7 @@
             <c:NuloVisibilidade x:Key="NuloVis"/>
             <c:IgualA x:Key="IgualA"/>
             <c:RecursoPorChave x:Key="Recurso"/>
+            <c:ColunasPorLargura x:Key="Colunas"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

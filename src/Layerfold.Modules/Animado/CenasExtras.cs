@@ -499,16 +499,15 @@ public static class FotoCena
     /// <summary>Desenha o primeiro quadro da cena (thread STA).</summary>
     public static System.Windows.Media.Imaging.BitmapSource Desenhar(Cena c, int w, int h)
     {
-        // Avança os relógios alguns segundos: o quadro zero tem partículas fora da tela ou ainda não lançadas.
-        var relogios = new List<System.Windows.Media.Animation.AnimationClock>();
-        CenasAnimadas.Relogios = relogios;
+        // A cena congelada em 6,6 s: o quadro zero tem partículas fora da tela ou ainda não lançadas.
+        CenasAnimadas.TempoFoto = 6.6;
         Canvas raiz;
-        try { raiz = c.Criar(w, h); } finally { CenasAnimadas.Relogios = null; }
-        foreach (var r in relogios) r.Controller?.SeekAlignedToLastTick(TimeSpan.FromSeconds(Math.Max(0, 6.6 - (r.Timeline.BeginTime?.TotalSeconds ?? 0))), System.Windows.Media.Animation.TimeSeekOrigin.BeginTime);
+        try { raiz = c.Criar(w, h); } finally { CenasAnimadas.TempoFoto = null; }
         raiz.Measure(new Size(w, h));
         raiz.Arrange(new Rect(0, 0, w, h));
         raiz.UpdateLayout();
-        return Temas.Arquivos.Rasterizar(raiz, w, h);
+        var imagem = Temas.Arquivos.Rasterizar(raiz, w, h);
+        return imagem;
     }
 
     /// <summary>PNG da cena no tamanho da tela (com cache em disco).</summary>

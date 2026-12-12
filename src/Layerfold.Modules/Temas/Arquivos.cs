@@ -10,8 +10,20 @@ public static class Arquivos
     /// <summary>O desenho do WPF exige uma thread STA; os módulos rodam em threads comuns.</summary>
     public static T EmSta<T>(Func<T> f)
     {
+        if (Thread.CurrentThread.GetApartmentState() == ApartmentState.STA) return f(); // já é STA: sem thread extra nem espera
         T r = default!; Exception? erro = null;
-        var t = new Thread(() => { try { r = f(); } catch (Exception ex) { erro = ex; } });
+        var t = new Thread(() =>
+        {
+            try { r = f(); }
+            catch (Exception ex) { erro = ex; }
+            finally
+            {
+                // Desenho, RenderTargetBitmap e relógios de animação criam um Dispatcher (e o contexto de
+                // renderização) nesta thread. Sem encerrá-lo, o sistema de renderização do WPF pode travar a
+                // thread da interface depois.
+                System.Windows.Threading.Dispatcher.FromThread(Thread.CurrentThread)?.InvokeShutdown();
+            }
+        });
         t.SetApartmentState(ApartmentState.STA);
         t.Start(); t.Join();
         if (erro is not null) throw new InvalidOperationException("Falha ao gerar o tema.", erro);

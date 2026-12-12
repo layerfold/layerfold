@@ -38,9 +38,52 @@ public static class CenasAnimadas
     /// <summary>Relógios das animações da cena sendo montada (o motor ajusta a velocidade de todos ao vivo).</summary>
     [ThreadStatic] internal static List<AnimationClock>? Relogios;
 
+    /// <summary>Quando definido, <see cref="Animar"/> fixa o valor da animação neste segundo (miniaturas e reserva).</summary>
+    [ThreadStatic] internal static double? TempoFoto;
+
+    /// <summary>Valor de uma animação de número no segundo <paramref name="t"/> (com atraso, ida e volta, easing e quadros-chave).</summary>
+    internal static double ValorEm(AnimationTimeline a, double t)
+    {
+        double local = t - (a.BeginTime?.TotalSeconds ?? 0);
+        double dur = a.Duration.HasTimeSpan ? a.Duration.TimeSpan.TotalSeconds : 1;
+        if (dur <= 0) dur = 1;
+        if (a is DoubleAnimation d)
+        {
+            double de = d.From ?? 0, para = d.To ?? de;
+            if (local <= 0) return de;
+            double ciclo = d.AutoReverse ? 2 * dur : dur;
+            double pos = local % ciclo / dur;
+            if (pos > 1) pos = 2 - pos;
+            double prog = d.EasingFunction?.Ease(pos) ?? pos;
+            return de + (para - de) * prog;
+        }
+        var k = (DoubleAnimationUsingKeyFrames)a;
+        if (k.KeyFrames.Count == 0) return 0;
+        double s = local <= 0 ? 0 : local % dur;
+        double anterior = k.KeyFrames[0].Value, inicio = 0;
+        foreach (DoubleKeyFrame kf in k.KeyFrames)
+        {
+            double fim = kf.KeyTime.Type == KeyTimeType.TimeSpan ? kf.KeyTime.TimeSpan.TotalSeconds : dur;
+            if (s <= fim)
+            {
+                double prog = fim > inicio ? (s - inicio) / (fim - inicio) : 1;
+                return kf.InterpolateValue(anterior, Math.Clamp(prog, 0, 1));
+            }
+            anterior = kf.Value; inicio = fim;
+        }
+        return anterior;
+    }
+
     /// <summary>Aplica a animação por um relógio próprio (em vez de BeginAnimation) e guarda o relógio.</summary>
     internal static void Animar(IAnimatable alvo, DependencyProperty p, AnimationTimeline a)
     {
+        if (TempoFoto is { } t && a is DoubleAnimation or DoubleAnimationUsingKeyFrames)
+        {
+            // Modo foto: só o valor naquele instante, sem relógio (relógios em threads de desenho em
+            // segundo plano podem travar o sistema de renderização do WPF).
+            ((DependencyObject)alvo).SetValue(p, ValorEm(a, t));
+            return;
+        }
         var c = a.CreateClock();
         alvo.ApplyAnimationClock(p, c);
         Relogios?.Add(c);

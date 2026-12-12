@@ -2,6 +2,13 @@
 
 Todas as mudanças importantes do Layerfold ficam aqui. Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.5.1] - 2026-12-11
+
+### Corrigido
+- O painel podia **travar** ao abrir Módulos (ou outra página com prévias) enquanto as miniaturas das cenas animadas ainda eram geradas pela primeira vez. As miniaturas agora são desenhadas sem relógios de animação, e os desenhos feitos a partir da interface não esperam mais por outra thread.
+- Na biblioteca online, alguns autores da Wikimedia Commons trazem um parágrafo inteiro no campo de autor: o cartão ficava enorme e sobrava espaço vazio com a janela pequena. O crédito agora é encurtado e fica numa linha só.
+- As grades de cartões (animações, fotos, vídeos e perfis) ajustam o número de colunas à largura da janela, e o cartão de ajustes vira uma coluna só quando a janela é estreita.
+
 ## [0.5.0] - 2026-12-11
 
 ### Novo

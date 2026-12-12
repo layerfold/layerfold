@@ -33,7 +33,7 @@
             <ItemsControl ItemsSource="{Binding PerfisComuns}" Margin="0,0,0,120" Focusable="False">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <UniformGrid Columns="3" VerticalAlignment="Top"/>
+                        <UniformGrid Columns="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource Colunas}, ConverterParameter=270}" VerticalAlignment="Top"/>
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
