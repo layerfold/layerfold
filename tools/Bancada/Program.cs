@@ -21,6 +21,13 @@ return modo switch
     "queda" => await Queda(args),
     "sonda" => SondaMain(),
     "barra" => Barra(),
+    "folha-cenas" => FC(args[1]),
+    "teste-cenas" => await TCe(args.Skip(1).ToArray()),
+    "monitores" => MN(),
+    "restaurar" => RS(args[1]),
+    "teste-ajustes" => await TAj(),
+    "gerar-gif" => GG(args[1]),
+    "teste-animado" => await TAn(args.Length > 1 ? args[1] : "anim:aurora", args.Length > 2 ? args[2] : null),
     "teste-pacote" => await TPA(),
     "teste-pacotes" => TP(args[1]),
     "teste-temas" => await TT(),
@@ -84,6 +91,20 @@ static async Task<int> TT() { await TesteTemas.Rodar(); return 0; }
 static int TP(string p) { TestePacotes.Rodar(p); return 0; }
 
 static async Task<int> TPA() { await TestePacoteAplicar.Rodar(); return 0; }
+
+static async Task<int> TAn(string c, string? m) { await TesteAnimado.Rodar(c, m); return 0; }
+
+static int GG(string a) { GerarGif.Rodar(a); return 0; }
+
+static async Task<int> TAj() { await TesteAjustes.Rodar(); return 0; }
+
+static int RS(string raiz) { Caminhos.Raiz = raiz; foreach (var x in Restos.Desfazer()) Console.WriteLine("desfeito: " + x); return 0; }
+
+static int MN() { Console.WriteLine(TesteAjustes.Monitores()); return 0; }
+
+static async Task<int> TCe(string[] a) { await TesteCenas.Rodar(a); return 0; }
+
+static int FC(string s) { FolhaCenas.Gerar(s); return 0; }
 
 static int Barra() { SondaBarra.Rodar(); return 0; }
 

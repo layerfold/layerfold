@@ -116,6 +116,46 @@
                 </StackPanel>
             </Border>
 
+            <!-- Atualizações -->
+            <TextBlock Text="{DynamicResource Atualizacao.Secao}" Style="{StaticResource TxtSecao}" Margin="2,26,0,10"/>
+            <Border Style="{StaticResource Cartao}">
+                <StackPanel>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource BtnSecundario}" c:Ui.Icone="&#xE895;" VerticalAlignment="Center"
+                                Content="{DynamicResource Atualizacao.Verificar}" Command="{Binding VerificarAgoraCommand}"/>
+                        <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource DestaqueSuave}" Margin="0,0,12,0" VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource Glifo}" Text="&#xE895;" FontSize="16" Foreground="{DynamicResource Destaque}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding StatusAtualizacao}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{DynamicResource Atualizacao.Desc}" Style="{StaticResource TxtSecundario}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <!-- Versão nova: notas e botão para a página de download -->
+                    <Border CornerRadius="10" Background="{DynamicResource DestaqueSuave}" BorderBrush="{DynamicResource DestaqueBorda}" BorderThickness="1"
+                            Padding="14,12" Margin="0,12,0,0" Visibility="{Binding TemNovaVersao, Converter={StaticResource BoolVis}}">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Style="{StaticResource BtnPrimario}" c:Ui.Icone="&#xE896;" VerticalAlignment="Center" Margin="12,0,0,0"
+                                    Content="{DynamicResource Atualizacao.Baixar}" Command="{Binding AbrirLancamentoCommand}"/>
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Atualizacao.Novidades}" FontWeight="SemiBold" Foreground="{DynamicResource DestaqueTexto}"/>
+                                <TextBlock Text="{Binding NotasNovaVersao}" Style="{StaticResource TxtSecundario}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Linha}">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Alternador}" IsChecked="{Binding VerificarAtualizacoes}"
+                                      AutomationProperties.Name="{DynamicResource Atualizacao.Auto}"/>
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Atualizacao.Auto}" FontWeight="SemiBold"/>
+                                <TextBlock Text="{DynamicResource Atualizacao.Auto.Desc}" Style="{StaticResource TxtSecundario}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
             <!-- Backup -->
             <TextBlock Text="{DynamicResource Config.Backup}" Style="{StaticResource TxtSecao}" Margin="2,26,0,10"/>
             <Border Style="{StaticResource Cartao}">

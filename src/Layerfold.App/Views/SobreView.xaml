@@ -22,6 +22,15 @@
                             </Border>
                             <TextBlock Text="{Binding Versao}" Style="{StaticResource TxtLegenda}" VerticalAlignment="Center"/>
                         </WrapPanel>
+                        <!-- Atualizações: estado e verificação na hora -->
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0"
+                                    DataContext="{Binding DataContext.Configuracoes, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                            <Button Style="{StaticResource BtnSecundario}" Padding="12,5" c:Ui.Icone="&#xE895;" Content="{DynamicResource Atualizacao.Verificar}"
+                                    Command="{Binding VerificarAgoraCommand}"/>
+                            <Button Style="{StaticResource BtnPrimario}" Padding="12,5" Margin="8,0,0,0" c:Ui.Icone="&#xE896;" Content="{DynamicResource Atualizacao.Baixar}"
+                                    Command="{Binding AbrirLancamentoCommand}" Visibility="{Binding TemNovaVersao, Converter={StaticResource BoolVis}}"/>
+                            <TextBlock Text="{Binding StatusAtualizacao}" Style="{StaticResource TxtLegenda}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        </StackPanel>
                     </StackPanel>
                 </DockPanel>
             </Border>

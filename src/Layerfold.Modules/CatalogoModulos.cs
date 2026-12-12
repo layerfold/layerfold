@@ -15,6 +15,7 @@ public static class IdsModulo
     public const string ItensBarra = Barra.ModuloItensBarra.Id;
     public const string Cores = ModuloCores.Id;
     public const string Papel = Temas.ModuloPapelParede.Id;
+    public const string PapelAnimado = Animado.ModuloPapelAnimado.Id;
     public const string IconesSistema = Temas.ModuloIconesSistema.Id;
     public const string Sons = Temas.ModuloSons.Id;
 }
@@ -88,13 +89,23 @@ public static class CatalogoModulos
         ]);
     }
 
-    public static IReadOnlyList<DescritorModulo> Todos => [Temas.ModuloPapelParede.Desc, Temas.ModuloIconesSistema.Desc, Temas.ModuloSons.Desc, Cores, Cursor, Cantos, BarraFlutuante, BarraTransparente, IconesCentralizados, ItensBarra];
+    /// <summary>Papel de parede (temas + fotos guardadas) e animado (temas animados + GIFs/vídeos): mudam ao baixar ou importar.</summary>
+    public static DescritorModulo PapelParede { get; private set; } = Temas.ModuloPapelParede.CriarDescritor();
+    public static DescritorModulo PapelAnimado { get; private set; } = Animado.ModuloPapelAnimado.CriarDescritor();
+
+    public static void AtualizarPapeis()
+    {
+        PapelParede = Temas.ModuloPapelParede.CriarDescritor();
+        PapelAnimado = Animado.ModuloPapelAnimado.CriarDescritor();
+    }
+
+    public static IReadOnlyList<DescritorModulo> Todos => [PapelParede, PapelAnimado, Temas.ModuloIconesSistema.Desc, Temas.ModuloSons.Desc, Cores, Cursor, Cantos, BarraFlutuante, BarraTransparente, IconesCentralizados, ItensBarra];
 
     /// <summary>
     /// "Em qual tela": só aparece com mais de um monitor. Os monitores são identificados pelo nome do
     /// dispositivo (\\.\DISPLAYn), que se mantém entre execuções.
     /// </summary>
-    private static ConfigSelecao? OpcaoTelas(string chaveTexto)
+    public static ConfigSelecao? OpcaoTelas(string chaveTexto)
     {
         List<InfoTela> telas;
         try { telas = Telas.Listar(); } catch { return null; }
@@ -120,6 +131,7 @@ public static class CatalogoModulos
     [
         // Aparência do sistema (Windows 10 e 11)
         new Temas.ModuloPapelParede(),
+        new Animado.ModuloPapelAnimado(),
         new Temas.ModuloIconesSistema(),
         new Temas.ModuloSons(),
         new ModuloCores(),

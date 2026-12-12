@@ -18,6 +18,11 @@ public sealed class ConfigApp
     public bool AtalhosGlobais { get; set; } = true;
     public string Idioma { get; set; } = "pt-BR";
     public bool AvisoBandejaMostrado { get; set; }
+    /// <summary>Procurar versão nova ao abrir (no máximo uma vez por dia).</summary>
+    public bool VerificarAtualizacoes { get; set; } = true;
+    public DateTime UltimaVerificacao { get; set; }
+    /// <summary>Versão nova que a pessoa já foi avisada (não avisa de novo a mesma).</summary>
+    public string? VersaoAvisada { get; set; }
 
     public static ConfigApp Carregar(string caminho)
     {

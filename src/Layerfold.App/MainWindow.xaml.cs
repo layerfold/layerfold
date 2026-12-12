@@ -68,10 +68,12 @@ public partial class MainWindow : Window
         var p = _vm.PaginaAtual;
         if (!_paginas.TryGetValue(p, out var view))
         {
+            var relogio = System.Diagnostics.Stopwatch.StartNew();
             view = p switch
             {
                 Pagina.Inicio => new InicioView(),
                 Pagina.Temas => new TemasView(),
+                Pagina.Papeis => new PapeisView(),
                 Pagina.Modulos => new ModulosView(),
                 Pagina.Perfis => new PerfisView(),
                 Pagina.Apps => new AppsView(),
@@ -79,6 +81,8 @@ public partial class MainWindow : Window
                 _ => new SobreView(),
             };
             _paginas[p] = view;
+            var montada = relogio.ElapsedMilliseconds;
+            view.Dispatcher.BeginInvoke(() => Atividade.Registrar($"Página {p}: montada em {montada} ms, desenhada em {relogio.ElapsedMilliseconds} ms"), System.Windows.Threading.DispatcherPriority.Loaded);
         }
         conteudo.Content = view;
     }

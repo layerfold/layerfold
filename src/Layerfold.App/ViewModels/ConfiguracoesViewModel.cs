@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Net.Http;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Layerfold.App.Servicos;
@@ -38,6 +39,8 @@ public sealed partial class ConfiguracoesViewModel : ObservableObject
         _iniciarComSistema = InicioAutomatico.Ativo;
         _iniciarNaBandeja = config.IniciarNaBandeja;
         _atalhosGlobais = config.AtalhosGlobais;
+        _verificarAtualizacoes = config.VerificarAtualizacoes;
+        _statusAtualizacao = Loc.F("Atualizacao.Versao", Atualizacoes.AtualTexto);
         Amostras = ServicoTema.CoresSugeridas.Select(h => new AmostraCor(this, h)).ToList();
         MarcarAmostra();
     }
@@ -126,6 +129,68 @@ public sealed partial class ConfiguracoesViewModel : ObservableObject
     }
 
     partial void OnIniciarNaBandejaChanged(bool value) { _config.IniciarNaBandeja = value; Salvar(); }
+
+    // ------------------------------------------------------------------ atualizações
+
+    [ObservableProperty] private bool _verificarAtualizacoes;
+    [ObservableProperty] private string _statusAtualizacao;
+    [ObservableProperty] private bool _verificando;
+    [ObservableProperty] private Lancamento? _novaVersao;
+    public bool TemNovaVersao => NovaVersao is not null;
+    public string NotasNovaVersao => NovaVersao is null ? "" : Atualizacoes.Resumo(NovaVersao.Notas);
+    partial void OnNovaVersaoChanged(Lancamento? value) { OnPropertyChanged(nameof(TemNovaVersao)); OnPropertyChanged(nameof(NotasNovaVersao)); }
+    partial void OnVerificarAtualizacoesChanged(bool value) { _config.VerificarAtualizacoes = value; Salvar(); }
+
+    /// <summary>Disparado quando acha uma versão nova numa verificação automática (a bandeja avisa).</summary>
+    public event Action<Lancamento>? VersaoNovaEncontrada;
+
+    [RelayCommand]
+    private Task VerificarAgora() => Verificar(manual: true);
+
+    /// <summary>Verificação ao abrir: só se ligada e se a última foi há mais de um dia.</summary>
+    public async Task VerificarAoIniciar()
+    {
+        if (!_config.VerificarAtualizacoes || DateTime.UtcNow - _config.UltimaVerificacao < TimeSpan.FromHours(20)) return;
+        await Task.Delay(TimeSpan.FromSeconds(8)); // não disputa com a abertura
+        await Verificar(manual: false);
+    }
+
+    private async Task Verificar(bool manual)
+    {
+        if (Verificando) return;
+        Verificando = true;
+        StatusAtualizacao = Loc.T("Atualizacao.Procurando");
+        try
+        {
+            var l = await Atualizacoes.Ultima();
+            _config.UltimaVerificacao = DateTime.UtcNow; Salvar();
+            if (l is not null && Atualizacoes.EhNova(l))
+            {
+                NovaVersao = l;
+                StatusAtualizacao = Loc.F("Atualizacao.Disponivel", l.Tag.TrimStart('v'));
+                if (!manual && _config.VersaoAvisada != l.Tag)
+                {
+                    _config.VersaoAvisada = l.Tag; Salvar();
+                    VersaoNovaEncontrada?.Invoke(l);
+                }
+            }
+            else
+            {
+                NovaVersao = null;
+                StatusAtualizacao = Loc.F("Atualizacao.EmDia", Atualizacoes.AtualTexto);
+            }
+            Atividade.Registrar($"Atualizações verificadas: {(l?.Tag ?? "nenhuma")}");
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException or KeyNotFoundException or InvalidOperationException)
+        {
+            StatusAtualizacao = Loc.T("Atualizacao.Falhou");
+        }
+        finally { Verificando = false; }
+    }
+
+    [RelayCommand]
+    private void AbrirLancamento() =>
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(NovaVersao?.Pagina ?? Atualizacoes.PaginaLancamentos) { UseShellExecute = true });
 
     private void MarcarAmostra()
     {

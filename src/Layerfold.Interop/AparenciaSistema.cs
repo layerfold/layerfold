@@ -27,6 +27,7 @@ public static class AparenciaSistema
     /// <summary>Aplica uma imagem como papel de parede, preenchendo a tela.</summary>
     public static void DefinirPapel(string backup, string imagem)
     {
+        ProtegerCache(backup);
         ValoresRegistro.Escrever(backup, [(EstiloPapel, "10"), (LadoALado, "0"), (TipoFundo, 0)]);
         // O WallPaper em si é gravado pelo SystemParametersInfo; guardamos só o original antes.
         ValoresRegistro.Escrever(backup, [(Papel, ValoresRegistro.Ler(Papel))]);
@@ -41,6 +42,26 @@ public static class AparenciaSistema
         SystemParametersInfo(SPI_SETDESKWALLPAPER, 0, original, SPIF_UPDATEINIFILE | SPIF_SENDCHANGE);
         return true;
     }
+
+    /// <summary>
+    /// Se o papel de parede atual é o cache do próprio sistema (…\Themes\TranscodedWallpaper), guardar só o caminho
+    /// não adianta: o sistema regrava esse arquivo a cada troca. Então copiamos a imagem para junto do backup e
+    /// passamos a apontar para a cópia (mesma imagem), antes de guardar o original.
+    /// </summary>
+    public static void ProtegerCache(string backup)
+    {
+        if (ValoresRegistro.Ler(Papel) is not string atual || atual.Length == 0 || !File.Exists(atual)) return;
+        if (!atual.Contains(@"\Microsoft\Windows\Themes\", StringComparison.OrdinalIgnoreCase)) return;
+        var copia = Path.Combine(Path.GetDirectoryName(backup)!, Path.GetFileNameWithoutExtension(backup) + "-imagem.jpg");
+        Directory.CreateDirectory(Path.GetDirectoryName(copia)!);
+        File.Copy(atual, copia, true);
+        using var k = Registry.CurrentUser.CreateSubKey(Papel.Chave, true);
+        k.SetValue(Papel.Nome, copia, RegistryValueKind.String);
+    }
+
+    /// <summary>Reaplica o papel de parede atual (redesenha o fundo depois de tirar a animação).</summary>
+    public static void RepintarPapel() =>
+        SystemParametersInfo(SPI_SETDESKWALLPAPER, 0, ValoresRegistro.Ler(Papel) as string ?? "", SPIF_UPDATEINIFILE | SPIF_SENDCHANGE);
 
     // ---------------- ícones da área de trabalho
 

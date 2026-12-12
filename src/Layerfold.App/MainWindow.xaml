@@ -14,11 +14,12 @@
     <Window.InputBindings>
         <KeyBinding Modifiers="Ctrl" Key="D1" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Inicio}"/>
         <KeyBinding Modifiers="Ctrl" Key="D2" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Temas}"/>
-        <KeyBinding Modifiers="Ctrl" Key="D3" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Modulos}"/>
-        <KeyBinding Modifiers="Ctrl" Key="D4" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Perfis}"/>
-        <KeyBinding Modifiers="Ctrl" Key="D5" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Apps}"/>
-        <KeyBinding Modifiers="Ctrl" Key="D6" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Configuracoes}"/>
-        <KeyBinding Modifiers="Ctrl" Key="D7" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Sobre}"/>
+        <KeyBinding Modifiers="Ctrl" Key="D3" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Papeis}"/>
+        <KeyBinding Modifiers="Ctrl" Key="D4" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Modulos}"/>
+        <KeyBinding Modifiers="Ctrl" Key="D5" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Perfis}"/>
+        <KeyBinding Modifiers="Ctrl" Key="D6" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Apps}"/>
+        <KeyBinding Modifiers="Ctrl" Key="D7" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Configuracoes}"/>
+        <KeyBinding Modifiers="Ctrl" Key="D8" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Sobre}"/>
         <KeyBinding Modifiers="Ctrl+Shift" Key="R" Command="{Binding ReverterTudoCommand}"/>
         <KeyBinding Modifiers="Ctrl" Key="Enter" Command="{Binding AplicarCommand}"/>
     </Window.InputBindings>
@@ -55,6 +56,28 @@
 
                     <!-- Rodapé sempre visível: estado e "Reverter tudo". -->
                     <StackPanel DockPanel.Dock="Bottom">
+                        <!-- Versão nova disponível: leva às Configurações (notas e link de download) -->
+                        <Button Margin="0,0,0,10" Padding="0" Cursor="Hand" Focusable="True" Background="Transparent" BorderThickness="0"
+                                Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Configuracoes}"
+                                Visibility="{Binding Configuracoes.TemNovaVersao, Converter={StaticResource BoolVis}}"
+                                AutomationProperties.Name="{Binding Configuracoes.StatusAtualizacao}">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="b" CornerRadius="10" Padding="12,9" Background="{DynamicResource DestaqueSuave}"
+                                            BorderBrush="{DynamicResource DestaqueBorda}" BorderThickness="1">
+                                        <DockPanel>
+                                            <TextBlock Style="{StaticResource Glifo}" Text="&#xE896;" FontSize="14" Foreground="{DynamicResource Destaque}"
+                                                       VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <TextBlock Text="{Binding Configuracoes.StatusAtualizacao}" FontWeight="SemiBold" FontSize="12"
+                                                       Foreground="{DynamicResource DestaqueTexto}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                        </DockPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource SuperficieRealce}"/></Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
                         <Border Style="{StaticResource Cartao}" Padding="12,10" Margin="0,0,0,10">
                             <DockPanel>
                                 <Grid Width="10" Height="10" Margin="0,4,10,0" VerticalAlignment="Top">
@@ -88,16 +111,18 @@
                                      IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Inicio}" ToolTip="Ctrl+1"/>
                         <RadioButton Style="{StaticResource ItemNavegacao}" GroupName="nav" c:Ui.Icone="&#xE790;" Content="{DynamicResource Nav.Temas}"
                                      IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Temas}" ToolTip="Ctrl+2"/>
+                        <RadioButton Style="{StaticResource ItemNavegacao}" GroupName="nav" c:Ui.Icone="&#xEB9F;" Content="{DynamicResource Nav.Papeis}"
+                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Papeis}" ToolTip="Ctrl+3"/>
                         <RadioButton Style="{StaticResource ItemNavegacao}" GroupName="nav" c:Ui.Icone="&#xECA5;" Content="{DynamicResource Nav.Modulos}"
-                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Modulos}" ToolTip="Ctrl+3"/>
+                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Modulos}" ToolTip="Ctrl+4"/>
                         <RadioButton Style="{StaticResource ItemNavegacao}" GroupName="nav" c:Ui.Icone="&#xE728;" Content="{DynamicResource Nav.Perfis}"
-                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Perfis}" ToolTip="Ctrl+4"/>
+                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Perfis}" ToolTip="Ctrl+5"/>
                         <RadioButton Style="{StaticResource ItemNavegacao}" GroupName="nav" c:Ui.Icone="&#xE71D;" Content="{DynamicResource Nav.Apps}"
-                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Apps}" ToolTip="Ctrl+5"/>
+                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Apps}" ToolTip="Ctrl+6"/>
                         <RadioButton Style="{StaticResource ItemNavegacao}" GroupName="nav" c:Ui.Icone="&#xE713;" Content="{DynamicResource Nav.Configuracoes}"
-                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Configuracoes}" ToolTip="Ctrl+6"/>
+                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Configuracoes}" ToolTip="Ctrl+7"/>
                         <RadioButton Style="{StaticResource ItemNavegacao}" GroupName="nav" c:Ui.Icone="&#xE946;" Content="{DynamicResource Nav.Sobre}"
-                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Sobre}" ToolTip="Ctrl+7"/>
+                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Sobre}" ToolTip="Ctrl+8"/>
                     </StackPanel>
                 </DockPanel>
             </Border>

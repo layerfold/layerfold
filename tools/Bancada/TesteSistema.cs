@@ -599,3 +599,181 @@ static class TestePacoteAplicar
         Directory.Delete(Caminhos.Raiz, true);
     }
 }
+
+static class TesteAnimado
+{
+    [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)] static extern IntPtr FindWindowEx(IntPtr p, IntPtr a, string? c, string? t);
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern IntPtr GetParent(IntPtr h);
+    static Dictionary<string, JsonElement> V(params (string K, object V)[] kv) => kv.ToDictionary(x => x.K, x => JsonSerializer.SerializeToElement(x.V));
+
+    public static async Task Rodar(string conteudo, string? midia)
+    {
+        Caminhos.Raiz = Path.Combine(Path.GetTempPath(), "layerfold-teste-animado");
+        if (Directory.Exists(Caminhos.Raiz)) Directory.Delete(Caminhos.Raiz, true);
+        string papelAntes;
+        using (var d = Registry.CurrentUser.OpenSubKey(@"Control Panel\Desktop")) papelAntes = d!.GetValue("WallPaper") as string ?? "";
+        if (midia is not null)
+        {
+            var item = Layerfold.Modules.Animado.BibliotecaPapeis.Importar(Layerfold.Modules.Animado.TipoPapel.Animado, midia, "teste");
+            Layerfold.Modules.CatalogoModulos.AtualizarPapeis();
+            conteudo = "midia:" + item.Id;
+        }
+        var m = new Layerfold.Modules.Animado.ModuloPapelAnimado();
+        var proc = System.Diagnostics.Process.GetCurrentProcess();
+        await m.Configurar(V(("conteudo", conteudo), ("pausar", true), ("bateria", true)));
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        await m.Ativar();
+        Console.WriteLine($"ativar: {sw.ElapsedMilliseconds} ms");
+        await Task.Delay(1500);
+        var janelas = Janelas.TodasDeNivelSuperior().Count; // as nossas não são de nível superior: são filhas do fundo
+        IntPtr nossa = IntPtr.Zero;
+        foreach (var p in new[] { FindWindowEx(IntPtr.Zero, IntPtr.Zero, "Progman", null) })
+        {
+            var w = FindWindowEx(IntPtr.Zero, IntPtr.Zero, "WorkerW", null);
+            while (w != IntPtr.Zero && nossa == IntPtr.Zero) { nossa = FindWindowEx(w, IntPtr.Zero, null, "Layerfold.PapelAnimado"); w = FindWindowEx(IntPtr.Zero, w, "WorkerW", null); }
+            if (nossa == IntPtr.Zero) nossa = FindWindowEx(p, IntPtr.Zero, null, "Layerfold.PapelAnimado");
+        }
+        Console.WriteLine($"janela atrás dos ícones: {(nossa != IntPtr.Zero ? "sim, pai = " + Janelas.Classe(GetParent(nossa)) : "NÃO encontrada")}");
+        Console.WriteLine($"telas animando: {Layerfold.Modules.Animado.MotorAnimado.Instancia.Animando}");
+        proc.Refresh(); var cpu0 = proc.TotalProcessorTime; var t0 = DateTime.UtcNow;
+        await Task.Delay(6000);
+        proc.Refresh();
+        double pct = (proc.TotalProcessorTime - cpu0).TotalMilliseconds / (DateTime.UtcNow - t0).TotalMilliseconds / Environment.ProcessorCount * 100;
+        Console.WriteLine($"trocas de quadro de GIF: {Layerfold.Modules.Animado.Midias.TrocasGif}");
+        Console.WriteLine($"CPU durante a animação: {pct:N2}% da máquina | memória {proc.WorkingSet64 / 1048576} MB");
+        await m.Reverter();
+        await Task.Delay(800);
+        using (var d = Registry.CurrentUser.OpenSubKey(@"Control Panel\Desktop")) Console.WriteLine("papel de parede restaurado: " + ((d!.GetValue("WallPaper") as string ?? "") == papelAntes));
+        Console.WriteLine($"telas animando depois: {Layerfold.Modules.Animado.MotorAnimado.Instancia.Animando}");
+        Directory.Delete(Caminhos.Raiz, true);
+    }
+}
+
+static class GerarGif
+{
+    public static void Rodar(string arquivo)
+    {
+        var t = new Thread(() =>
+        {
+            var enc = new System.Windows.Media.Imaging.GifBitmapEncoder();
+            for (int i = 0; i < 12; i++)
+            {
+                var dv = new System.Windows.Media.DrawingVisual();
+                using (var dc = dv.RenderOpen())
+                {
+                    dc.DrawRectangle(new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb((byte)(i * 20), 40, 120)), null, new System.Windows.Rect(0, 0, 320, 180));
+                    dc.DrawEllipse(System.Windows.Media.Brushes.White, null, new System.Windows.Point(20 + i * 25, 90), 15, 15);
+                }
+                var rtb = new System.Windows.Media.Imaging.RenderTargetBitmap(320, 180, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+                rtb.Render(dv);
+                enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(rtb));
+            }
+            using var fs = File.Create(arquivo); enc.Save(fs);
+        });
+        t.SetApartmentState(ApartmentState.STA); t.Start(); t.Join();
+    }
+}
+
+static class TesteAjustes
+{
+    static Dictionary<string, JsonElement> V(params (string K, object V)[] kv) => kv.ToDictionary(x => x.K, x => JsonSerializer.SerializeToElement(x.V));
+    [System.Runtime.InteropServices.ComImport, System.Runtime.InteropServices.Guid("B92B56A9-8B55-4E14-9A89-0199BBB6F93B"), System.Runtime.InteropServices.InterfaceType(System.Runtime.InteropServices.ComInterfaceType.InterfaceIsIUnknown)]
+    interface IDW { void SetWallpaper([System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.LPWStr)] string? m, [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.LPWStr)] string w);
+        [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.LPWStr)] string GetWallpaper([System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.LPWStr)] string? m);
+        [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.LPWStr)] string GetMonitorDevicePathAt(uint i); uint GetMonitorDevicePathCount(); }
+    [System.Runtime.InteropServices.ComImport, System.Runtime.InteropServices.Guid("C2CF3110-460E-4fc1-B9D0-8A1C0C9CC4BD")] class DW { }
+    public static string Monitores()
+    {
+        var d = (IDW)new DW();
+        var r = string.Join(" | ", Enumerable.Range(0, (int)d.GetMonitorDevicePathCount()).Select(i => Path.GetFileName(d.GetWallpaper(d.GetMonitorDevicePathAt((uint)i))) is { Length: > 0 } n ? n : "(sem imagem)"));
+        return r;
+    }
+
+    public static async Task Rodar()
+    {
+        Caminhos.Raiz = Path.Combine(Path.GetTempPath(), "layerfold-teste-ajustes");
+        if (Directory.Exists(Caminhos.Raiz)) Directory.Delete(Caminhos.Raiz, true);
+        var antes = Monitores();
+        Console.WriteLine("antes:   " + antes);
+        var direita = Telas.Listar().OrderBy(t => t.Area.Esquerda).Last();
+        var p = new Layerfold.Modules.Temas.ModuloPapelParede();
+        await p.Configurar(V(("tema", "aurora"), ("telas", direita.Dispositivo), ("proporcao", "ajustar"), ("saturacao", 160), ("matiz", 40)));
+        await p.Ativar();
+        Console.WriteLine("aplicado: " + Monitores() + $"  (só {direita.Dispositivo})");
+        await Task.Delay(3000);
+        await p.Reverter();
+        var depois = Monitores();
+        Console.WriteLine("revertido: " + depois);
+        Console.WriteLine("papel de cada monitor restaurado exatamente: " + (antes == depois));
+
+        bool shader = false;
+        var t = new Thread(() => shader = Layerfold.Modules.Temas.EfeitoCor.Shader is not null);
+        t.SetApartmentState(ApartmentState.STA); t.Start(); t.Join();
+        Console.WriteLine("shader de cor compilado: " + shader);
+
+        var a = new Layerfold.Modules.Animado.ModuloPapelAnimado();
+        var cfg = new List<(string, object)> { ("conteudo", "cena:galaxia"), ("velocidade", 100) };
+        await a.Configurar(V(cfg.ToArray())); await a.Ativar();
+        await Task.Delay(2500);
+        var proc = System.Diagnostics.Process.GetCurrentProcess(); proc.Refresh(); var c0 = proc.TotalProcessorTime; var t0 = DateTime.UtcNow;
+        await Task.Delay(4000); proc.Refresh();
+        Console.WriteLine($"galáxia 100%: CPU {(proc.TotalProcessorTime - c0).TotalMilliseconds / (DateTime.UtcNow - t0).TotalMilliseconds / Environment.ProcessorCount * 100:N2}% | telas {Layerfold.Modules.Animado.MotorAnimado.Instancia.Animando}");
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        await a.Configurar(V(("conteudo", "cena:galaxia"), ("velocidade", 200), ("saturacao", 170), ("matiz", 90), ("brilho", 10)));
+        Console.WriteLine($"ajuste ao vivo (velocidade 200%, cor): {sw.ElapsedMilliseconds} ms, telas animando {Layerfold.Modules.Animado.MotorAnimado.Instancia.Animando}");
+        proc.Refresh(); c0 = proc.TotalProcessorTime; t0 = DateTime.UtcNow;
+        await Task.Delay(4000); proc.Refresh();
+        Console.WriteLine($"galáxia 200% + cor (shader): CPU {(proc.TotalProcessorTime - c0).TotalMilliseconds / (DateTime.UtcNow - t0).TotalMilliseconds / Environment.ProcessorCount * 100:N2}%");
+        await a.Reverter();
+        Console.WriteLine("reanexações automáticas: " + Layerfold.Modules.Animado.MotorAnimado.Instancia.Recriacoes);
+        Console.WriteLine("após desligar: " + Monitores() + " | igual ao início: " + (Monitores() == antes));
+        Directory.Delete(Caminhos.Raiz, true);
+    }
+}
+
+static class TesteCenas
+{
+    public static async Task Rodar(string[] ids)
+    {
+        Caminhos.Raiz = Path.Combine(Path.GetTempPath(), "layerfold-teste-cenas");
+        var a = new Layerfold.Modules.Animado.ModuloPapelAnimado();
+        var lista = ids.Length > 0 ? ids : Layerfold.Modules.Animado.CenasExtras.Todas.Select(c => c.Id).ToArray();
+        var proc = System.Diagnostics.Process.GetCurrentProcess();
+        foreach (var id in lista)
+        {
+            var v = new Dictionary<string, JsonElement> { ["conteudo"] = JsonSerializer.SerializeToElement("cena:" + id), ["pausar"] = JsonSerializer.SerializeToElement(false) };
+            await a.Configurar(v);
+            if (!a.Ativo) await a.Ativar();
+            await Task.Delay(1500);
+            proc.Refresh(); var c0 = proc.TotalProcessorTime; var t0 = DateTime.UtcNow;
+            await Task.Delay(3000); proc.Refresh();
+            Console.WriteLine($"{id,-10} CPU {(proc.TotalProcessorTime - c0).TotalMilliseconds / (DateTime.UtcNow - t0).TotalMilliseconds / Environment.ProcessorCount * 100,5:N2}%  mem {proc.WorkingSet64 / 1048576} MB");
+        }
+        await a.Reverter();
+        Directory.Delete(Caminhos.Raiz, true);
+    }
+}
+
+static class FolhaCenas
+{
+    public static void Gerar(string saida)
+    {
+        var png = Layerfold.Modules.Temas.Arquivos.EmSta(() =>
+        {
+            var grade = new System.Windows.Controls.Canvas { Width = 5 * 480, Height = 3 * 270, Background = System.Windows.Media.Brushes.Black };
+            var todas = Layerfold.Modules.Animado.CenasExtras.Todas;
+            for (int i = 0; i < todas.Count; i++)
+            {
+                var img = new System.Windows.Controls.Image { Source = Layerfold.Modules.Animado.FotoCena.Desenhar(todas[i], 1920, 1080), Width = 476, Height = 266 };
+                System.Windows.Controls.Canvas.SetLeft(img, (i % 5) * 480 + 2); System.Windows.Controls.Canvas.SetTop(img, (i / 5) * 270 + 2);
+                grade.Children.Add(img);
+                var tb = new System.Windows.Controls.TextBlock { Text = todas[i].Id, Foreground = System.Windows.Media.Brushes.White, FontSize = 16, Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(150, 0, 0, 0)), Padding = new System.Windows.Thickness(6, 2, 6, 2) };
+                System.Windows.Controls.Canvas.SetLeft(tb, (i % 5) * 480 + 8); System.Windows.Controls.Canvas.SetTop(tb, (i / 5) * 270 + 8);
+                grade.Children.Add(tb);
+            }
+            grade.Measure(new System.Windows.Size(grade.Width, grade.Height)); grade.Arrange(new System.Windows.Rect(0, 0, grade.Width, grade.Height)); grade.UpdateLayout();
+            return Layerfold.Modules.Temas.Arquivos.Png(Layerfold.Modules.Temas.Arquivos.Rasterizar(grade, (int)grade.Width, (int)grade.Height));
+        });
+        File.WriteAllBytes(saida, png);
+    }
+}

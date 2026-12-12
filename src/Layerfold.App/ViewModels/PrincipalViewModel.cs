@@ -17,7 +17,7 @@ using Microsoft.Win32;
 
 namespace Layerfold.App.ViewModels;
 
-public enum Pagina { Inicio, Temas, Modulos, Perfis, Apps, Configuracoes, Sobre }
+public enum Pagina { Inicio, Temas, Papeis, Modulos, Perfis, Apps, Configuracoes, Sobre }
 
 public enum TipoAviso { Sucesso, Info, Erro }
 
@@ -314,6 +314,50 @@ public sealed partial class PrincipalViewModel : ObservableObject
         var proximo = lista[(atual + 1) % lista.Count];
         await AplicarPerfil(proximo);
     }
+
+    /// <summary>
+    /// Aplica na hora um ajuste de módulos (ex.: usar uma foto, animar um tema), mantendo o resto do que já está
+    /// aplicado. Antes, relê as listas de papéis de parede (fotos e animados novos entram nas opções).
+    /// </summary>
+    public Task AplicarAjuste(params (string Modulo, bool Ativo, (string Chave, object Valor)[] Valores)[] ajustes) => Ajustar(false, ajustes);
+
+    /// <summary>Igual a <see cref="AplicarAjuste"/>, sem aviso de "aplicado" (sliders ao vivo).</summary>
+    public Task AjustarSilencioso(params (string Modulo, bool Ativo, (string Chave, object Valor)[] Valores)[] ajustes) => Ajustar(true, ajustes);
+
+    /// <summary>Ajustes de exibição do papel de parede (página e painel da bandeja).</summary>
+    public AjustesPapelViewModel AjustesPapel => _ajustesPapel ??= new AjustesPapelViewModel(this);
+    private AjustesPapelViewModel? _ajustesPapel;
+
+    private async Task Ajustar(bool silencioso, (string Modulo, bool Ativo, (string Chave, object Valor)[] Valores)[] ajustes)
+    {
+        if (Ocupado) return;
+        Layerfold.Modules.CatalogoModulos.AtualizarPapeis();
+        foreach (var m in Modulos.Where(m => m.Id is Layerfold.Modules.IdsModulo.Papel or Layerfold.Modules.IdsModulo.PapelAnimado)) m.RecriarItens();
+        var alvo = _gerenciador.EstadoAplicado.Clonar();
+        foreach (var (id, ativo, valores) in ajustes)
+        {
+            var m = alvo.Obter(id);
+            m.Ativo = ativo;
+            foreach (var (k, v) in valores) m.Valores[k] = System.Text.Json.JsonSerializer.SerializeToElement(v);
+            alvo.Modulos[id] = m;
+        }
+        CarregarRascunho(alvo);
+        Ocupado = true;
+        try
+        {
+            var erros = await _gerenciador.Aplicar(Rascunho());
+            if (erros.Count == 0) { if (!silencioso) Avisar(Loc.T("Toast.Aplicado")); }
+            else Avisar(Loc.F("Toast.Erro", erros[0].Erro.Message), TipoAviso.Erro);
+        }
+        finally { Ocupado = false; Recalcular(); _ajustesPapel?.Recarregar(); }
+    }
+
+    /// <summary>Como um módulo está aplicado no sistema agora.</summary>
+    public Layerfold.Core.Estado.EstadoModulo EstadoAplicadoModulo(string id) => _gerenciador.EstadoAplicado.Obter(id);
+
+    /// <summary>Página Papéis de parede (criada na primeira visita).</summary>
+    public PapeisViewModel Papeis => _papeis ??= new PapeisViewModel(this);
+    private PapeisViewModel? _papeis;
 
     [RelayCommand]
     public async Task AplicarPerfil(PerfilViewModel p)

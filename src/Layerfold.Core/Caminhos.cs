@@ -41,6 +41,11 @@ public static class Caminhos
     public static string BackupIcones => Path.Combine(Raiz, "icones-originais.json");
     public static string BackupSons => Path.Combine(Raiz, "sons-originais.json");
 
+    public static string BackupPapelTelas => Path.Combine(Raiz, "papel-telas-original.json");
+    public static string BackupPapelAnimado => Path.Combine(Raiz, "papel-animado-original.json");
+    /// <summary>Existe enquanto o papel de parede animado está ativo (para repintar o fundo após queda).</summary>
+    public static string MarcaAnimado => Path.Combine(Raiz, "papel-animado-ativo");
+
     /// <summary>Cursores gerados pelo app.</summary>
     public static string Cursores => Path.Combine(Raiz, "cursores");
 }

@@ -128,3 +128,19 @@ public static class Janelas
     /// <summary>Tipo de região atual: 0 = erro/sem região, 1 = nula, 2 = simples, 3 = complexa.</summary>
     public static int TipoRegiao(IntPtr h, out Retangulo caixa) => GetWindowRgnBox(h, out caixa);
 }
+
+/// <summary>Consultas extras usadas pelo papel de parede animado.</summary>
+public static class JanelasExtra
+{
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] private static extern bool GetSystemPowerStatus(out EstadoEnergia e);
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    private struct EstadoEnergia { public byte LinhaAc, Bateria, Percentual, EconomiaAtiva; public int Segundos, SegundosCompleta; }
+
+    private static readonly HashSet<string> ClassesShell = ["Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd"];
+
+    public static IntPtr Frente() => GetForegroundWindow();
+    public static bool EhDesktopOuBarra(IntPtr h) => ClassesShell.Contains(Janelas.Classe(h));
+    /// <summary>Verdadeiro se o PC está funcionando na bateria (sem tomada).</summary>
+    public static bool NaBateria() => GetSystemPowerStatus(out var e) && e.LinhaAc == 0;
+}

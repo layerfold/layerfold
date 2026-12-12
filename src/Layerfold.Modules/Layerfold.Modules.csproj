@@ -4,6 +4,7 @@
     <RootNamespace>Layerfold.Modules</RootNamespace>
     <!-- WPF: UI Automation (ícones centralizados) e desenho dos cursores. -->
     <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Layerfold.Core\Layerfold.Core.csproj" />

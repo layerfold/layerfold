@@ -34,6 +34,10 @@ public static class Capturas
                 else if (pagina == Pagina.Temas) vm.Experimentar(vm.Perfis.First(p => p.Perfil.Id == "tema-aurora").Perfil.Estado);
                 else vm.Experimentar(original);
                 await Task.Delay(900);
+                var ocioso = System.Diagnostics.Stopwatch.StartNew();
+                var espera = janela.Dispatcher.InvokeAsync(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle).Task;
+                bool chegou = await Task.WhenAny(espera, Task.Delay(5000)) == espera;
+                Atividade.Registrar($"Capturas: {pagina}/{tema} ocioso {(chegou ? ocioso.ElapsedMilliseconds + " ms" : "NUNCA (5 s)")}");
                 var nome = $"{(int)pagina + 1}-{pagina}-{tema}".ToLowerInvariant();
                 // Nunca copia a tela: o vidro da janela (e janelas por cima) mostrariam conteúdo do usuário.
                 RenderizarEscala(janela, Path.Combine(pasta, nome + ".png"), 1.0);
@@ -59,7 +63,15 @@ public static class Capturas
             cartao.BringIntoView(new Rect(0, Math.Max(0, cartao.ActualHeight - 520), cartao.ActualWidth, 520)); // galeria e ponteiros
             await Task.Delay(700);
         }
-        RenderizarEscala(janela, Path.Combine(pasta, "8-cursor-escuro.png"), 1.0);
+        RenderizarEscala(janela, Path.Combine(pasta, "9-cursor-escuro.png"), 1.0);
+
+        // Extra: painel rápido da bandeja.
+        vm.Experimentar(original);
+        var rapido = new Views.PainelRapido(vm, () => { });
+        rapido.Mostrar();
+        await Task.Delay(700);
+        RenderizarEscala(rapido, Path.Combine(pasta, "10-bandeja-escuro.png"), 1.0);
+        rapido.Close();
 
         vm.Experimentar(original);
         ServicoTema.Aplicar(config.Tema, config.CorDestaque);

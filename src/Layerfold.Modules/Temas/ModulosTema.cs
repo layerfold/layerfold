@@ -10,6 +10,10 @@ namespace Layerfold.Modules.Temas;
 public abstract class ModuloTemaBase : IModulo
 {
     protected Tema Tema { get; private set; } = CatalogoTemas.Todos[0];
+    /// <summary>Valor bruto escolhido (id do tema, ou "foto:&lt;id&gt;" no papel de parede).</summary>
+    protected string Valor { get; private set; } = CatalogoTemas.Todos[0].Id;
+    /// <summary>Todos os valores do módulo (tela, proporção, cores…).</summary>
+    protected EstadoModulo Valores { get; private set; } = new();
     public abstract DescritorModulo Descritor { get; }
     public bool SuportadoNesteSistema => true; // tudo em HKCU: Windows 10 e 11
     public bool Ativo { get; private set; }
@@ -20,7 +24,9 @@ public abstract class ModuloTemaBase : IModulo
     public Task Configurar(IReadOnlyDictionary<string, JsonElement> valores)
     {
         var e = new EstadoModulo { Valores = valores.ToDictionary(k => k.Key, k => k.Value.Clone()) };
-        Tema = CatalogoTemas.Obter(e.Texto("tema", CatalogoTemas.Todos[0].Id));
+        Valores = e;
+        Valor = e.Texto("tema", CatalogoTemas.Todos[0].Id);
+        Tema = CatalogoTemas.Obter(Valor);
         return Ativo ? Task.Run(Aplicar) : Task.CompletedTask;
     }
 
@@ -36,18 +42,65 @@ public abstract class ModuloTemaBase : IModulo
 public sealed class ModuloPapelParede : ModuloTemaBase
 {
     public const string Id = "papel-parede";
-    public static readonly DescritorModulo Desc = new(Id, "Mod.Papel", "IcoPapel", "Tag.Tema", [OpcaoTema("Mod.Tema.Escolha")]);
-    public override DescritorModulo Descritor => Desc;
+    /// <summary>Opções: os temas e as fotos guardadas (biblioteca 4K ou importadas).</summary>
+    public static DescritorModulo CriarDescritor()
+    {
+        var fotos = Animado.BibliotecaPapeis.Listar(Animado.TipoPapel.Foto);
+        var opcoes = CatalogoTemas.Ids.Concat(fotos.Select(f => "foto:" + f.Id)).ToList();
+        var itens = new List<DefinicaoConfig>
+        {
+            new ConfigSelecao("tema", "Mod.Tema.Escolha", opcoes, CatalogoTemas.Todos[0].Id) { Rotulos = fotos.ToDictionary(f => "foto:" + f.Id, f => "🖼 " + f.Nome) },
+        };
+        if (CatalogoModulos.OpcaoTelas("Mod.Telas") is { } telas) itens.Add(telas);
+        itens.AddRange(Animado.ModuloPapelAnimado.OpcoesImagem(animado: false));
+        return new(Id, "Mod.Papel", "IcoPapel", "Tag.Tema", itens);
+    }
+
+    public override DescritorModulo Descritor => CatalogoModulos.PapelParede;
 
     protected override void Aplicar()
     {
-        var tela = Telas.Listar().FirstOrDefault(t => t.Principal);
-        int w = Math.Clamp(tela?.Area.Largura ?? 1920, 800, 3840), h = Math.Clamp(tela?.Area.Altura ?? 1080, 600, 2160);
-        var arq = GeradorPapelParede.Gerar(Tema, w, h, Caminhos.Temas);
-        AparenciaSistema.DefinirPapel(Caminhos.BackupPapel, arq);
+        string origem;
+        if (Valor.StartsWith("foto:") && Animado.BibliotecaPapeis.Obter(Animado.TipoPapel.Foto, Valor[5..]) is { } foto)
+            origem = foto.Caminho(Animado.TipoPapel.Foto);
+        else
+        {
+            var tela = Telas.Listar().FirstOrDefault(t => t.Principal);
+            int w = Math.Clamp(tela?.Area.Largura ?? 1920, 800, 3840), h = Math.Clamp(tela?.Area.Altura ?? 1080, 600, 2160);
+            origem = GeradorPapelParede.Gerar(Tema, w, h, Caminhos.Temas);
+        }
+        var cor = Animado.ModuloPapelAnimado.LerCor(Valores);
+        var imagem = cor.EhNeutro ? origem : ComCor(origem, cor);
+        // Guarda o tipo de fundo (imagem, cor, apresentação) e aplica por monitor, com a posição escolhida.
+        AparenciaSistema.ProtegerCache(Caminhos.BackupPapel);
+        ValoresRegistro.Escrever(Caminhos.BackupPapel, [(AparenciaSistema.TipoFundo, 0), (AparenciaSistema.Papel, ValoresRegistro.Ler(AparenciaSistema.Papel))]);
+        PapelPorTela.Definir(Caminhos.BackupPapelTelas, imagem, Valores.Texto("telas", "todas"), Valores.Texto("proporcao", "preencher"));
     }
 
-    protected override void Restaurar() => AparenciaSistema.RestaurarPapel(Caminhos.BackupPapel);
+    /// <summary>Gera (com cache) uma cópia da imagem com o ajuste de cor.</summary>
+    private static string ComCor(string origem, AjusteCor cor)
+    {
+        var chave = $"{System.IO.Path.GetFileNameWithoutExtension(origem)}-cor-{cor.Brilho:0.00}-{cor.Contraste:0.00}-{cor.Saturacao:0.00}-{cor.Matiz:0}".Replace(',', '.');
+        var destino = System.IO.Path.Combine(Caminhos.Temas, chave + ".png");
+        if (System.IO.File.Exists(destino)) return destino;
+        System.IO.Directory.CreateDirectory(Caminhos.Temas);
+        var png = Arquivos.EmSta(() =>
+        {
+            var img = new System.Windows.Media.Imaging.BitmapImage();
+            img.BeginInit(); img.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad; img.UriSource = new Uri(origem); img.EndInit(); img.Freeze();
+            return Arquivos.Png(cor.Aplicar(img));
+        });
+        System.IO.File.WriteAllBytes(destino, png);
+        return destino;
+    }
+
+    protected override void Restaurar()
+    {
+        // Registro primeiro (tipo de fundo); depois a imagem de cada monitor. Sem dados por monitor
+        // (estado de versões antigas), repinta com o papel de parede do registro.
+        bool registro = ValoresRegistro.Restaurar(Caminhos.BackupPapel) is not null;
+        if (!PapelPorTela.Restaurar(Caminhos.BackupPapelTelas) && registro) AparenciaSistema.RepintarPapel();
+    }
 }
 
 /// <summary>Ícones da área de trabalho (Este Computador, pasta do usuário, Rede, Lixeira).</summary>

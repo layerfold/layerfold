@@ -95,6 +95,14 @@ public partial class App : Application
         if (!_atalhos.Definir(_config.AtalhosGlobais)) Atividade.Registrar("Atalhos globais: combinação já usada por outro programa");
         config.AtalhosMudaram += ligado => _atalhos?.Definir(ligado);
         config.RemoverSolicitado += () => _ = RemoverDoPc(confirmar: true);
+        // Versão nova: avisa pela bandeja (clicar no balão abre a página de download) e dentro do painel.
+        config.VersaoNovaEncontrada += l =>
+        {
+            var texto = Loc.F("Atualizacao.Aviso", l.Tag.TrimStart('v'));
+            _bandeja?.Avisar(texto, () => config.AbrirLancamentoCommand.Execute(null));
+            vm.Avisar(texto);
+        };
+        _ = config.VerificarAoIniciar();
         if (e.Args.Contains("--desinstalar")) { _ = RemoverDoPc(confirmar: true); return; }
         config.IdiomaMudou += () =>
         {

@@ -6,6 +6,7 @@ Tudo o que o painel faz, tela por tela. Se é a sua primeira vez, leia **[Primei
 - [Como o painel pensa: rascunho × sistema](#como-o-painel-pensa-rascunho--sistema)
 - [Início](#início)
 - [Temas](#temas)
+- [Papéis de parede](#papéis-de-parede)
 - [Módulos](#módulos)
   - [Papel de parede, ícones e sons](#papel-de-parede-ícones-e-sons) · [Cantos das janelas](#cantos-das-janelas) · [Barra flutuante](#barra-flutuante) · [Barra transparente](#barra-transparente) · [Ícones centralizados](#ícones-centralizados) · [Itens da barra](#itens-da-barra) · [Tema de cursor](#tema-de-cursor) · [Cores do sistema](#cores-do-sistema)
 - [Perfis](#perfis)
@@ -78,9 +79,42 @@ Um tema muda o Windows inteiro de uma vez: **papel de parede**, **ícones da ár
 
 ---
 
+## Papéis de parede
+
+<img src="capturas/3-papeis-escuro.png" width="760" alt="Papéis de parede">
+
+| Aba | O que tem |
+|---|---|
+| **▶ Animados** | 21 animações: os seis **temas em movimento** e **15 cenas** (chuva, neve, oceano, estrelas cadentes, galáxia, bokeh, lava, chuva digital, brasas, fundo do mar, nuvens, ondas neon, fogos, gradiente fluido, pulso geométrico). **Animar** liga na hora; **Parar animação** volta ao papel de parede comum. |
+| **🖼 Fotos 4K** | Gêneros: Paisagens, Espaço, Animais, Arquitetura, Plantas e flores, NASA · galáxias. Fotos em destaque da Wikimedia Commons (licenças livres) e da NASA (domínio público), só com 4K ou mais. **Usar** baixa a versão 4K e aplica; o ícone ↗ abre a página original com a licença. |
+| **🚀 Vídeos do espaço** | Vídeos da NASA: **Usar** baixa e põe como papel de parede animado. |
+| **📁 Meus arquivos** | O que você baixou ou importou (**Importar GIF, vídeo ou imagem…**), com crédito; **Usar** ou excluir. |
+
+### Ajustes de exibição
+
+O cartão **Ajustes de exibição**, no topo da página, vale para o que estiver aplicado (a animação, se houver; senão o papel de parede comum). Tudo muda **ao vivo**, sem apertar Aplicar:
+
+| Ajuste | O que faz |
+|---|---|
+| **Em qual tela** | Todas as telas, só a principal ou um monitor específico (aparece com 2 monitores ou mais). |
+| **Proporção** | Preencher (corta as sobras), Ajustar (mostra tudo, com bordas), Esticar ou Centralizar. |
+| **Velocidade** | De 25% a 300%, para animações, GIFs e vídeos. |
+| **Brilho, contraste, saturação, matiz** | Nas animações, aplicados pela placa de vídeo; nas fotos, o Layerfold gera uma cópia ajustada. **Padrão** volta tudo ao normal. |
+
+Os mesmos ajustes aparecem nas opções dos módulos *Papel de parede* e *Papel de parede animado* e no **painel rápido da bandeja**.
+
+Como funciona:
+
+- A animação roda numa janela do Layerfold **atrás dos ícones** da área de trabalho (no Windows 10 e no 11), uma por monitor, com o papel de parede comum por baixo.
+- Ela **pausa sozinha** quando uma janela maximizada ou em tela cheia cobre aquele monitor (jogos, vídeos) e, se quiser, na bateria — opções no módulo *Papel de parede animado*.
+- Gasto típico: 1–2% da CPU com os temas animados; vídeos usam a placa de vídeo.
+- Tudo baixado fica em `%APPDATA%\Layerfold\papeis` e sai com *Remover do PC*.
+
+---
+
 ## Módulos
 
-<img src="capturas/3-modulos-escuro.png" width="760" alt="Módulos">
+<img src="capturas/4-modulos-escuro.png" width="760" alt="Módulos">
 
 Cada cartão tem uma chave para ligar e, quando ligado, abre as opções. Embaixo de algumas opções aparece um aviso em cinza explicando limites do Windows. Use a busca no topo para achar um módulo pelo nome.
 
@@ -147,7 +181,7 @@ Algumas opções (relógio, segundos, volume, rede, bateria, central, Reunir Ago
 
 ### Tema de cursor
 
-<img src="capturas/8-cursor-escuro.png" width="760" alt="Galeria e prévia dos cursores">
+<img src="capturas/9-cursor-escuro.png" width="760" alt="Galeria e prévia dos cursores">
 
 Com o módulo ligado aparecem a **galeria** (o ponteiro de cada tema; um clique escolhe) e a faixa **Ponteiros deste tema**, com os 8 ponteiros principais do tema escolhido. A pré-visualização ao vivo também usa o ponteiro de verdade.
 
@@ -180,7 +214,7 @@ Como em Itens da barra, tudo começa com os valores atuais do seu Windows. O Ini
 
 ## Perfis
 
-<img src="capturas/4-perfis-escuro.png" width="760" alt="Perfis">
+<img src="capturas/5-perfis-escuro.png" width="760" alt="Perfis">
 
 Um perfil é uma combinação de módulos e opções.
 
@@ -197,7 +231,7 @@ Em cada cartão: **Aplicar**, **👁 Pré-visualizar**, **Duplicar** e **Exporta
 
 ## Apps
 
-<img src="capturas/5-apps-escuro.png" width="760" alt="Apps">
+<img src="capturas/6-apps-escuro.png" width="760" alt="Apps">
 
 Para quem acabou de formatar o PC: links **oficiais** de download, organizados por categoria.
 
@@ -210,7 +244,7 @@ Para quem acabou de formatar o PC: links **oficiais** de download, organizados p
 
 ## Configurações
 
-<img src="capturas/6-configuracoes-escuro.png" width="760" alt="Configurações">
+<img src="capturas/7-configuracoes-escuro.png" width="760" alt="Configurações">
 
 | Seção | Opções |
 |---|---|
@@ -224,13 +258,23 @@ Para quem acabou de formatar o PC: links **oficiais** de download, organizados p
 
 ## Bandeja e atalhos
 
-Fechar a janela **não** fecha o Layerfold: ele fica na bandeja (perto do relógio), mantendo o visual. Pelo ícone da bandeja dá para abrir o painel, aplicar um perfil ou **Sair** (o visual original volta; na próxima abertura, o que estava aplicado volta sozinho).
+Fechar a janela **não** fecha o Layerfold: ele fica na bandeja (perto do relógio), mantendo o visual.
+
+- **Um clique** no ícone abre o **painel rápido**: a animação atual (anterior · pausar · próxima), os ajustes de tela, proporção, velocidade e cores, *Abrir o painel* e *Reverter tudo*. Clique fora ou `Esc` para fechar.
+- **Dois cliques** abrem o painel completo.
+- **Botão direito**: abrir o painel, ajustes rápidos, aplicar um perfil, *Reverter tudo* ou **Sair** (o visual original volta; na próxima abertura, o que estava aplicado volta sozinho).
+
+<img src="capturas/10-bandeja-escuro.png" width="300" alt="Painel rápido da bandeja">
+
+### Atualizações
+
+Em **Configurações › Atualizações** (e em **Sobre**), *Verificar agora* consulta a página de lançamentos do projeto no GitHub. Com **Procurar atualizações sozinho** ligado, o Layerfold verifica ao abrir, no máximo uma vez por dia, e avisa pela bandeja e na barra lateral quando há versão nova, mostrando as novidades. Ele nunca baixa nem instala nada sozinho: *Ver e baixar* abre a página do lançamento.
 
 | Atalho | Onde | O que faz |
 |---|---|---|
 | `Ctrl+Enter` | Painel | Aplicar |
 | `Ctrl+Shift+R` | Painel | Reverter tudo |
-| `Ctrl+1` … `Ctrl+7` | Painel | Ir para Início, Temas, Módulos, Perfis, Apps, Configurações, Sobre |
+| `Ctrl+1` … `Ctrl+8` | Painel | Ir para Início, Temas, Papéis de parede, Módulos, Perfis, Apps, Configurações, Sobre |
 | `Ctrl+Alt+Shift+R` | Qualquer lugar | Reverter tudo |
 | `Ctrl+Alt+Shift+P` | Qualquer lugar | Aplicar o próximo perfil em destaque |
 

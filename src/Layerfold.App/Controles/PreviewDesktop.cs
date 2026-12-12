@@ -46,7 +46,9 @@ public sealed record PreviewEstado(
             cur.Ativo ? cur.Texto("tema", "neon") : "padrao",
             cur.Ativo ? cur.Numero("tamanho", 32) : 32,
             flut.Ativo && flut.Texto("estilo", "inteira") == "dividida",
-            e.Obter(IdsModulo.Papel) is { Ativo: true } pp ? pp.Texto("tema", "aurora") : null,
+            // Animado ligado manda; senão o papel de parede comum (tema ou "foto:<id>").
+            e.Obter(IdsModulo.PapelAnimado) is { Ativo: true } pa && pa.Texto("conteudo", "") is { } c && c.StartsWith("anim:") ? c[5..]
+                : e.Obter(IdsModulo.Papel) is { Ativo: true } pp ? pp.Texto("tema", "aurora") : null,
             e.Obter(IdsModulo.IconesSistema) is { Ativo: true } ii ? ii.Texto("tema", "aurora") : null);
     }
 }
@@ -202,7 +204,7 @@ public sealed class PreviewDesktop : Decorator
             if (papel is not null)
             {
                 if (!CachePapel.TryGetValue(papel, out var img))
-                    CachePapel[papel] = img = Layerfold.Modules.Temas.GeradorPapelParede.Desenhar(Layerfold.Modules.Temas.CatalogoTemas.Obter(papel), (int)L * 2, (int)A * 2);
+                    CachePapel[papel] = img = papel.StartsWith("foto:") ? FotoPrevia(papel[5..]) : Layerfold.Modules.Temas.GeradorPapelParede.Desenhar(Layerfold.Modules.Temas.CatalogoTemas.Obter(papel), (int)L * 2, (int)A * 2);
                 _imagemTema.Source = img;
             }
             Fade(_imagemTema, papel is null ? 0 : 1);
@@ -220,6 +222,16 @@ public sealed class PreviewDesktop : Decorator
             foreach (var i in _iconesTema) Fade(i, icones is null ? 0 : 1);
             foreach (var r in _iconesPadrao) Fade(r, icones is null ? 1 : 0);
         }
+    }
+
+    /// <summary>Foto guardada (biblioteca 4K) reduzida para a prévia.</summary>
+    private static ImageSource FotoPrevia(string id)
+    {
+        var f = Layerfold.Modules.Animado.BibliotecaPapeis.Obter(Layerfold.Modules.Animado.TipoPapel.Foto, id);
+        if (f is null) return Layerfold.Modules.Temas.GeradorPapelParede.Desenhar(Layerfold.Modules.Temas.CatalogoTemas.Todos[0], 320, 180);
+        var b = new BitmapImage();
+        b.BeginInit(); b.CacheOption = BitmapCacheOption.OnLoad; b.DecodePixelWidth = 1280; b.UriSource = new Uri(f.Caminho(Layerfold.Modules.Animado.TipoPapel.Foto)); b.EndInit(); b.Freeze();
+        return b;
     }
 
     private void Fade(UIElement el, double alvo)

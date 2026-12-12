@@ -74,11 +74,29 @@ Um clique e **tudo** muda junto: papel de parede, ícones da área de trabalho, 
 
 ---
 
+## 🌌 Papéis de parede animados e biblioteca 4K
+
+- **21 animações:** os seis temas em movimento (aurora, grade neon, pétalas, vagalumes, areia, partículas) e **15 cenas** — chuva na cidade, neve, oceano, estrelas cadentes, galáxia, luzes bokeh, lâmpada de lava, chuva digital, brasas, fundo do mar, nuvens, ondas neon, fogos de artifício, gradiente fluido e pulso geométrico — atrás dos ícones da área de trabalho, quase sempre abaixo de 2% da CPU.
+- **Ajustes ao vivo:** em qual tela (todas, só a principal ou uma específica), proporção (preencher, ajustar, esticar, centralizar), **velocidade** da animação e **cores** (brilho, contraste, saturação e matiz) — valem para animações, GIFs, vídeos e fotos, mudam na hora, sem piscar.
+- **Seus GIFs e vídeos:** importe um GIF ou MP4 e use como papel de parede animado.
+- **Fotos 4K por gênero:** paisagens, espaço, animais, arquitetura, plantas — fotos em destaque da **Wikimedia Commons** (licenças livres, com o autor e a licença à vista) e da **NASA** (domínio público). Só aparecem fotos com 4K ou mais.
+- **Vídeos do espaço:** vídeos da NASA para usar como papel de parede animado.
+- Pausa sozinho com janela maximizada, em tela cheia (jogos, filmes) ou na bateria. Tudo volta com *Reverter tudo* — inclusive o papel de parede de cada monitor.
+
+**Painel rápido na bandeja:** um clique no ícone do Layerfold, ao lado do relógio, abre um painel com a animação atual (anterior · pausar · próxima) e os mesmos ajustes de tela, proporção, velocidade e cores. Dois cliques abrem o painel completo.
+
+<p align="center"><img src="docs/capturas/10-bandeja-escuro.png" width="300" alt="Painel rápido da bandeja"></p>
+
+<p align="center"><img src="docs/capturas/3-papeis-escuro.png" width="760" alt="Página Papéis de parede"></p>
+
+---
+
 ## 🧩 O que ele faz
 
 | | Módulo | O que muda | Win 10 | Win 11 |
 |:-:|---|---|:-:|:-:|
-| 🖼 | **Papel de parede** | Papel de parede original do tema, na resolução da sua tela | ✅ | ✅ |
+| 🖼 | **Papel de parede** | Papel de parede do tema ou foto da biblioteca, por monitor, com proporção e cores ajustáveis | ✅ | ✅ |
+| ▶ | **Papel de parede animado** | Tema animado, cena, GIF ou vídeo atrás dos ícones; tela, proporção, velocidade e cores ajustáveis; pausa com janela maximizada ou na bateria | ✅ | ✅ |
 | 🗂 | **Ícones da área de trabalho** | Este Computador, pasta do usuário, Rede e Lixeira com os ícones do tema | ✅ | ✅ |
 | 🔔 | **Sons do sistema** | Bipe, avisos, erro, notificações e dispositivos com os sons do tema | ✅ | ✅ |
 | ▢ | **Cantos das janelas** | No Windows 11, desativa os cantos arredondados nativos (retos) ou deixa-os menores | — | ✅ |
@@ -92,6 +110,7 @@ Um clique e **tudo** muda junto: papel de parede, ícones da área de trabalho, 
 E ainda:
 
 - **🌐 Português e inglês** — troque o idioma do painel em Configurações, na hora.
+- **🔔 Atualizações** — o painel procura versão nova (no máximo uma vez por dia, dá para desligar) e avisa pela bandeja; ou clique em *Verificar agora* em Configurações ou Sobre. Ele só avisa e abre a página de download: nunca baixa nem instala nada sozinho.
 
 - **📦 Apps** — formatou o PC? Uma lista de downloads oficiais (navegadores, comunicação, jogos, drivers, ferramentas de desenvolvimento, componentes do Windows) que já marca o que você tem instalado. Alguns instalam com um clique pelo **winget**.
 - **💾 Perfis** — crie, duplique, importe e exporte suas combinações em JSON.
@@ -100,12 +119,12 @@ E ainda:
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/capturas/3-modulos-escuro.png" alt="Módulos"><p align="center"><sub><b>Módulos</b> — ligue, ajuste e veja na hora</sub></p></td>
-    <td width="50%"><img src="docs/capturas/4-perfis-escuro.png" alt="Perfis"><p align="center"><sub><b>Perfis</b> — um clique e pronto</sub></p></td>
+    <td width="50%"><img src="docs/capturas/4-modulos-escuro.png" alt="Módulos"><p align="center"><sub><b>Módulos</b> — ligue, ajuste e veja na hora</sub></p></td>
+    <td width="50%"><img src="docs/capturas/5-perfis-escuro.png" alt="Perfis"><p align="center"><sub><b>Perfis</b> — um clique e pronto</sub></p></td>
   </tr>
   <tr>
-    <td><img src="docs/capturas/5-apps-escuro.png" alt="Apps"><p align="center"><sub><b>Apps</b> — reinstale tudo depois de formatar</sub></p></td>
-    <td><img src="docs/capturas/6-configuracoes-escuro.png" alt="Configurações"><p align="center"><sub><b>Configurações</b> — do seu jeito</sub></p></td>
+    <td><img src="docs/capturas/6-apps-escuro.png" alt="Apps"><p align="center"><sub><b>Apps</b> — reinstale tudo depois de formatar</sub></p></td>
+    <td><img src="docs/capturas/7-configuracoes-escuro.png" alt="Configurações"><p align="center"><sub><b>Configurações</b> — do seu jeito</sub></p></td>
   </tr>
 </table>
 
@@ -115,7 +134,7 @@ E ainda:
 <table>
   <tr>
     <td width="50%"><img src="docs/capturas/1-inicio-claro.png" alt="Início, tema claro"></td>
-    <td width="50%"><img src="docs/capturas/3-modulos-claro.png" alt="Módulos, tema claro"></td>
+    <td width="50%"><img src="docs/capturas/4-modulos-claro.png" alt="Módulos, tema claro"></td>
   </tr>
 </table>
 </details>
@@ -139,7 +158,7 @@ E ainda:
 
 ## 🧪 Estado do projeto: beta
 
-O Layerfold é **um aplicativo novo**, na sua primeira versão pública (**0.3.0 beta**). Ele foi testado no Windows 10 21H2 e 22H2 com vários monitores, mas o Windows roda em combinações infinitas de hardware, escala, temas e programas. Então, com sinceridade:
+O Layerfold é **um aplicativo novo**, na sua primeira versão pública (**0.5.0 beta**). Ele foi testado no Windows 10 21H2 e 22H2 com vários monitores, mas o Windows roda em combinações infinitas de hardware, escala, temas e programas. Então, com sinceridade:
 
 - **Pode ter bugs.** Alguma janela pode não arredondar direito, a barra pode piscar quando o Explorer se redesenha, um programa específico pode se comportar diferente.
 - **Nada disso é permanente.** No pior caso, `Ctrl+Shift+R`, sair do app ou reiniciar o PC devolve o visual original.
@@ -158,6 +177,7 @@ O Layerfold é **um aplicativo novo**, na sua primeira versão pública (**0.3.0
 ### O que vem por aí
 
 - [ ] Perfis que trocam sozinhos por horário (dia/noite) ou por programa aberto (modo jogo, apresentação)
+- [x] Papéis de parede animados e biblioteca 4K
 - [ ] Efeito de vidro em janelas escolhidas
 - [x] Painel em inglês
 - [ ] Mais idiomas e mais temas
@@ -254,6 +274,8 @@ Projeto independente, **sem relação com a Microsoft nem com o Windhawk**. Wind
 
 **Layerfold** gives Windows 10 a fresh, modern look — in a single `.exe`, without touching system files, and with a button to undo everything.
 
+- **Animated wallpapers** — 21 animations (6 animated themes + 15 scenes), your GIFs and videos, NASA space videos — and a **4K photo library** by genre (Wikimedia Commons and NASA, with credits). Pick the screen, fit, speed and colors (brightness, contrast, saturation, hue) live, from the panel or from a **quick panel in the tray**.
+- **Update notifications:** the app checks GitHub for new versions (once a day at most, can be turned off) and tells you; it never downloads or installs anything by itself.
 - **Complete themes** (Aurora, Cyber, Sakura, Forest, Dune, Graphite): wallpaper, desktop icons, system sounds, cursor and colors change together — all made in code, on Windows 10 and 11.
 - **Window corners** on Windows 11 (turn the native rounded corners off or make them smaller), a **floating taskbar** (whole or split into pills), **transparent / blur / acrylic** taskbar, **centered icons**, **taskbar items** (clock seconds, system icons, notifications), **cursor themes** (built-in or imported) and **system colors**.
 - One-click **profiles**, a **live preview** (nothing changes until you hit *Apply*) and **Revert all** (`Ctrl+Shift+R`).
@@ -262,6 +284,6 @@ Projeto independente, **sem relação com a Microsoft nem com o Windhawk**. Wind
 
 **Download:** grab only **`Layerfold.exe`** from **[Releases](../../releases/latest)** and run it (.NET included). Windows may show a SmartScreen warning because the app isn't signed yet: *More info › Run anyway*.
 
-**Beta:** this is a brand-new app (0.3.0). Bugs are possible — nothing is permanent, and reports are very welcome in **[Issues](../../issues/new/choose)**. The interface is available in Portuguese and English.
+**Beta:** this is a brand-new app (0.5.0). Bugs are possible — nothing is permanent, and reports are very welcome in **[Issues](../../issues/new/choose)**. The interface is available in Portuguese and English.
 
 Independent open-source project, not affiliated with Microsoft or Windhawk. MIT license.

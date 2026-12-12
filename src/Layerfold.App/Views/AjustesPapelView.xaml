@@ -1,0 +1,115 @@
+<UserControl x:Class="Layerfold.App.Views.AjustesPapelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Layerfold.App.Controles">
+    <UserControl.Resources>
+        <!-- Linha de slider: rótulo, slider e valor -->
+        <Style x:Key="ValorSlider" TargetType="Border">
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="MinWidth" Value="48"/>
+            <Setter Property="Background" Value="{DynamicResource SuperficieForte}"/>
+        </Style>
+    </UserControl.Resources>
+    <StackPanel>
+        <!-- Cabeçalho: o que está sendo ajustado -->
+        <DockPanel Margin="0,0,0,10">
+            <Button DockPanel.Dock="Right" Style="{StaticResource BtnFantasma}" Padding="10,4" c:Ui.Icone="&#xE777;"
+                    Content="{DynamicResource Ajustes.Padrao}" Command="{Binding PadraoCommand}" VerticalAlignment="Center"/>
+            <Border Width="30" Height="30" CornerRadius="9" Background="{DynamicResource DestaqueSuave}" Margin="0,0,10,0" VerticalAlignment="Center">
+                <TextBlock Style="{StaticResource Glifo}" Text="&#xE790;" FontSize="14" Foreground="{DynamicResource Destaque}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{DynamicResource Ajustes.Titulo}" FontWeight="SemiBold" FontSize="14"/>
+                <TextBlock Text="{Binding Alvo}" Style="{StaticResource TxtLegenda}" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </DockPanel>
+
+        <Grid x:Name="grade">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="col1"/>
+                <ColumnDefinition x:Name="espaco" Width="28"/>
+                <ColumnDefinition x:Name="col2"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Tela, proporção e velocidade -->
+            <StackPanel x:Name="blocoA">
+                <StackPanel Visibility="{Binding VariasTelas, Converter={StaticResource BoolVis}}" Margin="0,0,0,10">
+                    <TextBlock Text="{DynamicResource Mod.Telas}" Style="{StaticResource TxtLegenda}" Margin="0,0,0,4"/>
+                    <ComboBox Style="{StaticResource ComboLf}" ItemsSource="{Binding Telas}" SelectedItem="{Binding Tela}" DisplayMemberPath="Texto"
+                              AutomationProperties.Name="{DynamicResource Mod.Telas}"/>
+                </StackPanel>
+                <TextBlock Text="{DynamicResource Mod.Imagem.Proporcao}" Style="{StaticResource TxtLegenda}" Margin="0,0,0,4"/>
+                <ComboBox Style="{StaticResource ComboLf}" ItemsSource="{Binding ProporcoesOpcoes}" SelectedItem="{Binding Proporcao}" DisplayMemberPath="Texto"
+                          AutomationProperties.Name="{DynamicResource Mod.Imagem.Proporcao}" Margin="0,0,0,10"/>
+                <Grid Margin="0,0,0,6" IsEnabled="{Binding AnimadoAtivo}" ToolTip="{DynamicResource Ajustes.SoAnimado}">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="92"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock Text="{DynamicResource Mod.Imagem.Velocidade}" Style="{StaticResource TxtSecundario}" VerticalAlignment="Center"/>
+                    <Slider Grid.Column="1" Style="{StaticResource SliderLf}" Minimum="25" Maximum="300" SmallChange="5" LargeChange="25"
+                            Value="{Binding Velocidade}" AutomationProperties.Name="{DynamicResource Mod.Imagem.Velocidade}" Margin="0,0,8,0"/>
+                    <Border Grid.Column="2" Style="{StaticResource ValorSlider}">
+                        <TextBlock Text="{Binding Velocidade, StringFormat={}{0:0}%}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </StackPanel>
+
+            <!-- Cores -->
+            <StackPanel x:Name="blocoB" Grid.Column="2">
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="92"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock Text="{DynamicResource Mod.Imagem.Brilho}" Style="{StaticResource TxtSecundario}" VerticalAlignment="Center"/>
+                    <Slider Grid.Column="1" Style="{StaticResource SliderLf}" Minimum="-50" Maximum="50" SmallChange="1" LargeChange="10"
+                            Value="{Binding Brilho}" AutomationProperties.Name="{DynamicResource Mod.Imagem.Brilho}" Margin="0,0,8,0"/>
+                    <Border Grid.Column="2" Style="{StaticResource ValorSlider}">
+                        <TextBlock Text="{Binding Brilho, StringFormat={}{0:+0;-0;0}}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                    </Border>
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="92"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock Text="{DynamicResource Mod.Imagem.Contraste}" Style="{StaticResource TxtSecundario}" VerticalAlignment="Center"/>
+                    <Slider Grid.Column="1" Style="{StaticResource SliderLf}" Minimum="50" Maximum="150" SmallChange="1" LargeChange="10"
+                            Value="{Binding Contraste}" AutomationProperties.Name="{DynamicResource Mod.Imagem.Contraste}" Margin="0,0,8,0"/>
+                    <Border Grid.Column="2" Style="{StaticResource ValorSlider}">
+                        <TextBlock Text="{Binding Contraste, StringFormat={}{0:0}%}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                    </Border>
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="92"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock Text="{DynamicResource Mod.Imagem.Saturacao}" Style="{StaticResource TxtSecundario}" VerticalAlignment="Center"/>
+                    <Slider Grid.Column="1" Style="{StaticResource SliderLf}" Minimum="0" Maximum="200" SmallChange="1" LargeChange="10"
+                            Value="{Binding Saturacao}" AutomationProperties.Name="{DynamicResource Mod.Imagem.Saturacao}" Margin="0,0,8,0"/>
+                    <Border Grid.Column="2" Style="{StaticResource ValorSlider}">
+                        <TextBlock Text="{Binding Saturacao, StringFormat={}{0:0}%}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                    </Border>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="92"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock Text="{DynamicResource Mod.Imagem.Matiz}" Style="{StaticResource TxtSecundario}" VerticalAlignment="Center"/>
+                    <Grid Grid.Column="1" Margin="0,0,8,0">
+                        <!-- Faixa do arco-íris atrás do slider de matiz -->
+                        <Border Height="4" CornerRadius="2" VerticalAlignment="Center" Margin="8,0" Opacity="0.55" IsHitTestVisible="False">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#00FFFF" Offset="0"/><GradientStop Color="#0000FF" Offset="0.17"/>
+                                    <GradientStop Color="#FF00FF" Offset="0.33"/><GradientStop Color="#FF0000" Offset="0.5"/>
+                                    <GradientStop Color="#FFFF00" Offset="0.67"/><GradientStop Color="#00FF00" Offset="0.83"/>
+                                    <GradientStop Color="#00FFFF" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+                        <Slider Style="{StaticResource SliderLf}" Minimum="-180" Maximum="180" SmallChange="1" LargeChange="15"
+                                Value="{Binding Matiz}" AutomationProperties.Name="{DynamicResource Mod.Imagem.Matiz}"/>
+                    </Grid>
+                    <Border Grid.Column="2" Style="{StaticResource ValorSlider}">
+                        <TextBlock Text="{Binding Matiz, StringFormat={}{0:+0;-0;0}°}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</UserControl>

@@ -34,6 +34,15 @@ O Layerfold é distribuído sob a licença MIT (veja `LICENSE`). É um projeto i
 - Temas de cursor importados pelo usuário pertencem aos seus autores; o Layerfold só copia os arquivos `.cur`/`.ani` para a pasta do usuário. O botão "Procurar temas na web" abre a biblioteca pública do [RW Designer](https://www.rw-designer.com/cursor-library), sem vínculo com o Layerfold.
 - Trilha de fundo do vídeo de apresentação: composta e sintetizada em código para este projeto (tools/Video/Musica.cs), sem samples de terceiros. Livre para qualquer uso (CC0).
 
+## Papéis de parede da biblioteca online
+
+O Layerfold **não inclui** essas imagens e vídeos: a página Papéis de parede só busca e baixa, quando a pessoa clica, a partir de fontes livres, mostrando autor e licença de cada item e um link para a página original.
+
+- **[Wikimedia Commons](https://commons.wikimedia.org/)** — fotos das categorias *Featured pictures* (licenças livres, como CC BY e CC BY-SA). Ao reutilizar uma foto, siga a licença indicada na página dela.
+- **[NASA Image and Video Library](https://images.nasa.gov/)** — fotos e vídeos da NASA, em geral de domínio público ([diretrizes de uso](https://www.nasa.gov/nasa-brand-center/images-and-media/)). A NASA não endossa o Layerfold.
+
+A técnica de mostrar uma janela atrás dos ícones da área de trabalho é conhecida e usada por apps como o [Lively Wallpaper](https://github.com/rocksdanister/lively) (GPL-3.0); a implementação do Layerfold foi escrita do zero.
+
 ## Pacotes de cursores incluídos
 
 O Layerfold traz, embutidos no executável, pacotes de cursores de outros autores cujas licenças permitem redistribuição. Cada pacote vai com o `readme.txt` original do autor.

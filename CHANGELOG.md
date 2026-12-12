@@ -2,6 +2,31 @@
 
 Todas as mudanças importantes do Layerfold ficam aqui. Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.5.0] - 2026-12-11
+
+### Novo
+- **15 cenas animadas** além dos 6 temas em movimento (21 no total): chuva na cidade, neve nas montanhas, oceano, estrelas cadentes, galáxia, luzes bokeh, lâmpada de lava, chuva digital, brasas, fundo do mar, céu de nuvens, ondas neon, fogos de artifício, gradiente fluido e pulso geométrico. Todas desenhadas em código, quase sempre abaixo de 2% da CPU.
+- **Ajustes de exibição ao vivo** para papéis de parede animados e comuns: em qual tela (todas, a principal ou uma específica), proporção (preencher, ajustar, esticar, centralizar), velocidade da animação (25% a 300%) e cores (brilho, contraste, saturação e matiz). Nas animações, as cores são aplicadas pela placa de vídeo, sem recriar nada.
+- **Painel rápido na bandeja:** um clique no ícone abre a animação atual (anterior · pausar · próxima) e os ajustes; dois cliques abrem o painel completo.
+- **Atualizações:** "Verificar agora" em Configurações e Sobre, e verificação automática (no máximo uma vez por dia, pode ser desligada) com aviso na bandeja e na barra lateral. Só avisa e abre a página de download.
+- O papel de parede comum agora pode ir só para um monitor, com a imagem original de cada monitor guardada e devolvida.
+
+### Corrigido
+- Se o papel de parede original era o cache do próprio Windows (`TranscodedWallpaper`), desligar um papel de parede do Layerfold podia devolver a última imagem aplicada em vez da original. Agora a imagem original é copiada antes de mudar.
+- Se o Explorer recria a camada da área de trabalho (reinício do Explorer ou troca de papel de parede), a animação se reanexa sozinha em vez de sumir.
+
+## [0.4.0] - 2026-12-11
+
+### Novo
+- **Página Papéis de parede**, com quatro abas:
+  - **Animados:** os seis temas em movimento (aurora, grade neon, pétalas, vagalumes, areia, partículas), atrás dos ícones da área de trabalho.
+  - **Fotos 4K:** biblioteca por gênero (Paisagens, Espaço, Animais, Arquitetura, Plantas e flores, NASA) com fotos em destaque da Wikimedia Commons e da NASA, só 4K ou mais, com autor e licença.
+  - **Vídeos do espaço:** vídeos da NASA como papel de parede animado.
+  - **Meus arquivos:** importe GIF, MP4 ou imagem; o que foi baixado fica listado com crédito.
+- Módulo **Papel de parede animado** (Windows 10 e 11): uma janela por monitor atrás dos ícones; pausa sozinho com janela maximizada ou em tela cheia e na bateria; o papel de parede comum fica por baixo. Restauração também após queda.
+- O módulo **Papel de parede** aceita as fotos baixadas ou importadas.
+- Atalhos de página: `Ctrl+1` a `Ctrl+8`.
+
 ## [0.3.1] - 2026-12-10
 
 ### Novo
