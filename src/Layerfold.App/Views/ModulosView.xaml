@@ -39,6 +39,18 @@
                            Visibility="{Binding Aviso, Converter={StaticResource NuloVis}}"/>
             </Grid>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TextoViewModel}">
+            <Grid Margin="0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Rotulo}" Style="{StaticResource TxtSecundario}" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" Style="{StaticResource CaixaTexto}" HorizontalAlignment="Left" MinWidth="220" MaxWidth="300"
+                         Text="{Binding Valor, UpdateSourceTrigger=LostFocus}" MaxLength="{Binding Maximo}" c:Ui.DicaVazia="{Binding Dica}"
+                         AutomationProperties.Name="{Binding Rotulo}"/>
+            </Grid>
+        </DataTemplate>
         <DataTemplate DataType="{x:Type vm:AlternarViewModel}">
             <Grid Margin="0,7">
                 <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>

@@ -777,3 +777,76 @@ static class FolhaCenas
         File.WriteAllBytes(saida, png);
     }
 }
+
+static class TesteWidgets
+{
+    sealed class MidiaFalsa : Layerfold.Modules.Widgets.IFonteMidia
+    {
+        public Task<Layerfold.Modules.Widgets.InfoMidia?> Ler() => Task.FromResult<Layerfold.Modules.Widgets.InfoMidia?>(new("Noite Estrelada", "Orquestra Layerfold", true, null, "Spotify"));
+        public Task Comando(Layerfold.Modules.Widgets.ComandoMidia c) => Task.CompletedTask;
+    }
+
+    public static async Task Folha(string saida)
+    {
+        Layerfold.Modules.Widgets.Clima? clima = null;
+        try { clima = await Layerfold.Modules.Widgets.ServicoClima.Obter("São Paulo", false); Console.WriteLine($"clima: {clima?.Lugar} {clima?.Temperatura}° código {clima?.Codigo}, {clima?.Proximos.Count} dias"); }
+        catch (Exception ex) { Console.WriteLine("clima falhou: " + ex.Message); }
+        var leitor = new Layerfold.Modules.Widgets.LeituraSistema(); leitor.Ler(); await Task.Delay(1000);
+        var leitura = leitor.Ler();
+        if (!saida.Contains("scratchpad")) leitura = new Layerfold.Modules.Widgets.Leitura(23, 44, 7.1, 16, 61, "C:", 188, 1240, 96); // documentação: números de demonstração
+        Console.WriteLine($"sistema: CPU {leitura.Cpu:0}% RAM {leitura.Ram:0}% ({leitura.RamUsadaGb:0.0}/{leitura.RamTotalGb:0} GB) disco {leitura.Unidade} {leitura.Disco:0}% rede ↓{leitura.DescidaKbs:0} ↑{leitura.SubidaKbs:0} KB/s");
+        var png = Layerfold.Modules.Temas.Arquivos.EmSta(() =>
+        {
+            var ctx = new Layerfold.Modules.Widgets.ContextoWidget { Agora = new DateTime(2026, 12, 14, 9, 41, 27), Sistema = leitura, Clima = clima,
+                Midia = new("Noite Estrelada", "Orquestra Layerfold", true, null, "Spotify") };
+            var fundo = new System.Windows.Controls.Grid { Width = 4 * 360, Background = new System.Windows.Media.ImageBrush(new System.Windows.Media.Imaging.BitmapImage(new Uri(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Layerfold", "temas", "papel-aurora-2560x1440.png")))) { Stretch = System.Windows.Media.Stretch.UniformToFill } };
+            var colunas = new System.Windows.Controls.StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal, Margin = new System.Windows.Thickness(20) };
+            foreach (var estilo in new[] { "vidro", "escuro", "claro", "destaque" })
+            {
+                var o = Layerfold.Modules.Widgets.OpcoesWidgets.Padrao with { Estilo = estilo, Segundos = estilo == "vidro", Cor = System.Windows.Media.Color.FromRgb(0xFF, 0x7A, 0x59) };
+                var col = new System.Windows.Controls.StackPanel { Width = 340 };
+                foreach (var id in Layerfold.Modules.Widgets.Widget.Ids)
+                {
+                    var w = Layerfold.Modules.Widgets.Widget.Criar(id, o);
+                    w.Atualizar(ctx);
+                    w.Margin = new System.Windows.Thickness(0, 0, 0, 14); w.HorizontalAlignment = System.Windows.HorizontalAlignment.Left;
+                    col.Children.Add(w);
+                }
+                colunas.Children.Add(col);
+            }
+            fundo.Children.Add(colunas);
+            fundo.Measure(new System.Windows.Size(fundo.Width, double.PositiveInfinity));
+            fundo.Arrange(new System.Windows.Rect(fundo.DesiredSize)); fundo.UpdateLayout();
+            return Layerfold.Modules.Temas.Arquivos.Png(Layerfold.Modules.Temas.Arquivos.Rasterizar(fundo, (int)fundo.ActualWidth, (int)fundo.ActualHeight));
+        });
+        File.WriteAllBytes(saida, png);
+    }
+
+    public static async Task AoVivo()
+    {
+        Caminhos.Raiz = Path.Combine(Path.GetTempPath(), "layerfold-teste-widgets");
+        Layerfold.Modules.Widgets.FonteMidia.Atual = new MidiaFalsa();
+        var m = new Layerfold.Modules.Widgets.ModuloWidgets();
+        var v = new Dictionary<string, JsonElement>();
+        foreach (var id in Layerfold.Modules.Widgets.Widget.Ids) v[id] = JsonSerializer.SerializeToElement(true);
+        v["cidade"] = JsonSerializer.SerializeToElement("Curitiba");
+        await m.Configurar(v); 
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        await m.Ativar();
+        Console.WriteLine($"ativar: {sw.ElapsedMilliseconds} ms, janelas {Layerfold.Modules.Widgets.MotorWidgets.Instancia.Abertos}");
+        await Task.Delay(4000);
+        var proc = System.Diagnostics.Process.GetCurrentProcess();
+        proc.Refresh(); var c0 = proc.TotalProcessorTime; var t0 = DateTime.UtcNow;
+        await Task.Delay(10000); proc.Refresh();
+        Console.WriteLine($"6 widgets (sem segundos): CPU {(proc.TotalProcessorTime - c0).TotalMilliseconds / (DateTime.UtcNow - t0).TotalMilliseconds / Environment.ProcessorCount * 100:N2}% | memória {proc.WorkingSet64 / 1048576} MB");
+        v["segundos"] = JsonSerializer.SerializeToElement(true); v["estilo"] = JsonSerializer.SerializeToElement("claro");
+        sw.Restart(); await m.Configurar(v);
+        Console.WriteLine($"trocar estilo ao vivo: {sw.ElapsedMilliseconds} ms");
+        proc.Refresh(); c0 = proc.TotalProcessorTime; t0 = DateTime.UtcNow;
+        await Task.Delay(8000); proc.Refresh();
+        Console.WriteLine($"6 widgets (com segundos): CPU {(proc.TotalProcessorTime - c0).TotalMilliseconds / (DateTime.UtcNow - t0).TotalMilliseconds / Environment.ProcessorCount * 100:N2}%");
+        await m.Reverter();
+        Console.WriteLine($"desligado: janelas {Layerfold.Modules.Widgets.MotorWidgets.Instancia.Abertos}");
+        if (Directory.Exists(Caminhos.Raiz)) Directory.Delete(Caminhos.Raiz, true);
+    }
+}

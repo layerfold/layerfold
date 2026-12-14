@@ -15,11 +15,12 @@
         <KeyBinding Modifiers="Ctrl" Key="D1" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Inicio}"/>
         <KeyBinding Modifiers="Ctrl" Key="D2" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Temas}"/>
         <KeyBinding Modifiers="Ctrl" Key="D3" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Papeis}"/>
-        <KeyBinding Modifiers="Ctrl" Key="D4" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Modulos}"/>
-        <KeyBinding Modifiers="Ctrl" Key="D5" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Perfis}"/>
-        <KeyBinding Modifiers="Ctrl" Key="D6" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Apps}"/>
-        <KeyBinding Modifiers="Ctrl" Key="D7" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Configuracoes}"/>
-        <KeyBinding Modifiers="Ctrl" Key="D8" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Sobre}"/>
+        <KeyBinding Modifiers="Ctrl" Key="D4" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Widgets}"/>
+        <KeyBinding Modifiers="Ctrl" Key="D5" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Modulos}"/>
+        <KeyBinding Modifiers="Ctrl" Key="D6" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Perfis}"/>
+        <KeyBinding Modifiers="Ctrl" Key="D7" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Apps}"/>
+        <KeyBinding Modifiers="Ctrl" Key="D8" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Configuracoes}"/>
+        <KeyBinding Modifiers="Ctrl" Key="D9" Command="{Binding IrParaCommand}" CommandParameter="{x:Static vm:Pagina.Sobre}"/>
         <KeyBinding Modifiers="Ctrl+Shift" Key="R" Command="{Binding ReverterTudoCommand}"/>
         <KeyBinding Modifiers="Ctrl" Key="Enter" Command="{Binding AplicarCommand}"/>
     </Window.InputBindings>
@@ -113,16 +114,18 @@
                                      IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Temas}" ToolTip="Ctrl+2"/>
                         <RadioButton Style="{StaticResource ItemNavegacao}" GroupName="nav" c:Ui.Icone="&#xEB9F;" Content="{DynamicResource Nav.Papeis}"
                                      IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Papeis}" ToolTip="Ctrl+3"/>
+                        <RadioButton Style="{StaticResource ItemNavegacao}" GroupName="nav" c:Ui.Icone="&#xE80A;" Content="{DynamicResource Nav.Widgets}"
+                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Widgets}" ToolTip="Ctrl+4"/>
                         <RadioButton Style="{StaticResource ItemNavegacao}" GroupName="nav" c:Ui.Icone="&#xECA5;" Content="{DynamicResource Nav.Modulos}"
-                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Modulos}" ToolTip="Ctrl+4"/>
+                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Modulos}" ToolTip="Ctrl+5"/>
                         <RadioButton Style="{StaticResource ItemNavegacao}" GroupName="nav" c:Ui.Icone="&#xE728;" Content="{DynamicResource Nav.Perfis}"
-                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Perfis}" ToolTip="Ctrl+5"/>
+                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Perfis}" ToolTip="Ctrl+6"/>
                         <RadioButton Style="{StaticResource ItemNavegacao}" GroupName="nav" c:Ui.Icone="&#xE71D;" Content="{DynamicResource Nav.Apps}"
-                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Apps}" ToolTip="Ctrl+6"/>
+                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Apps}" ToolTip="Ctrl+7"/>
                         <RadioButton Style="{StaticResource ItemNavegacao}" GroupName="nav" c:Ui.Icone="&#xE713;" Content="{DynamicResource Nav.Configuracoes}"
-                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Configuracoes}" ToolTip="Ctrl+7"/>
+                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Configuracoes}" ToolTip="Ctrl+8"/>
                         <RadioButton Style="{StaticResource ItemNavegacao}" GroupName="nav" c:Ui.Icone="&#xE946;" Content="{DynamicResource Nav.Sobre}"
-                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Sobre}" ToolTip="Ctrl+8"/>
+                                     IsChecked="{Binding PaginaAtual, Converter={StaticResource IgualA}, ConverterParameter=Sobre}" ToolTip="Ctrl+9"/>
                     </StackPanel>
                 </DockPanel>
             </Border>

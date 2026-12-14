@@ -3,7 +3,11 @@ using System.Runtime.InteropServices;
 namespace Layerfold.Interop;
 
 /// <summary>Um monitor: nome do dispositivo (ex.: \.\DISPLAY2, estável entre execuções), área e se é o principal.</summary>
-public sealed record InfoTela(string Dispositivo, Retangulo Area, bool Principal);
+public sealed record InfoTela(string Dispositivo, Retangulo Area, bool Principal)
+{
+    /// <summary>Área sem a barra de tarefas.</summary>
+    public Retangulo AreaTrabalho { get; init; }
+}
 
 /// <summary>Monitores conectados.</summary>
 public static class Telas
@@ -38,6 +42,6 @@ public static class Telas
     private static InfoTela? Info(IntPtr m)
     {
         var mi = new MonitorInfoEx { cbSize = Marshal.SizeOf<MonitorInfoEx>() };
-        return GetMonitorInfo(m, ref mi) ? new InfoTela(mi.Dispositivo, mi.Monitor, (mi.Flags & 1) != 0) : null;
+        return GetMonitorInfo(m, ref mi) ? new InfoTela(mi.Dispositivo, mi.Monitor, (mi.Flags & 1) != 0) { AreaTrabalho = mi.Trabalho } : null;
     }
 }

@@ -7,6 +7,7 @@ Tudo o que o painel faz, tela por tela. Se é a sua primeira vez, leia **[Primei
 - [Início](#início)
 - [Temas](#temas)
 - [Papéis de parede](#papéis-de-parede)
+- [Widgets](#widgets)
 - [Módulos](#módulos)
   - [Papel de parede, ícones e sons](#papel-de-parede-ícones-e-sons) · [Cantos das janelas](#cantos-das-janelas) · [Barra flutuante](#barra-flutuante) · [Barra transparente](#barra-transparente) · [Ícones centralizados](#ícones-centralizados) · [Itens da barra](#itens-da-barra) · [Tema de cursor](#tema-de-cursor) · [Cores do sistema](#cores-do-sistema)
 - [Perfis](#perfis)
@@ -112,9 +113,35 @@ Como funciona:
 
 ---
 
+## Widgets
+
+<img src="capturas/4-widgets-escuro.png" width="760" alt="Widgets">
+
+Cada cartão mostra o widget **ao vivo** e tem uma chave para pôr na área de trabalho. Tudo vale na hora, sem *Aplicar*.
+
+| Widget | O que mostra |
+|---|---|
+| **Relógio** | Hora grande e a data; segundos e formato 24 h nas opções. |
+| **Calendário** | O mês inteiro, com hoje marcado na cor de destaque. |
+| **Clima** | Agora e os próximos 3 dias. Digite a cidade em *Cidade do clima* (Enter para confirmar); °C ou °F. Dados do [Open-Meteo](https://open-meteo.com/), atualizados a cada 20 minutos — só o nome da cidade sai do PC. |
+| **Desempenho** | Processador (com gráfico do último minuto), memória, espaço livre no disco do sistema e velocidade da rede. |
+| **Tocando agora** | O que toca no Spotify, no navegador e em outros players (os mesmos que aparecem no controle de volume do Windows), com capa e botões anterior · tocar/pausar · próxima. |
+| **Notas** | Um bloco de anotações; o texto é guardado sozinho em `%APPDATA%\Layerfold\widget-notas.txt`. |
+
+**Aparência e comportamento:** estilo (vidro, escuro, claro ou cor de destaque), opacidade, tamanho (75% a 150%) e onde ficam:
+
+- **Na área de trabalho:** atrás das janelas, como parte do fundo. Quando você mostra a área de trabalho (`Win+D` ou clicando nela), eles aparecem por cima.
+- **Sempre visíveis:** por cima de tudo.
+
+Com **Travar posição** desligado, arraste qualquer widget com o mouse; a posição fica guardada. *Reorganizar posições* volta todos para uma coluna à direita da tela principal. O painel da bandeja tem uma chave para mostrar ou esconder os widgets de uma vez.
+
+Os widgets são janelas do próprio Layerfold: não mudam nada no Windows, gastam menos de 1% da CPU juntos e somem com *Reverter tudo* ou ao sair.
+
+---
+
 ## Módulos
 
-<img src="capturas/4-modulos-escuro.png" width="760" alt="Módulos">
+<img src="capturas/5-modulos-escuro.png" width="760" alt="Módulos">
 
 Cada cartão tem uma chave para ligar e, quando ligado, abre as opções. Embaixo de algumas opções aparece um aviso em cinza explicando limites do Windows. Use a busca no topo para achar um módulo pelo nome.
 
@@ -181,7 +208,7 @@ Algumas opções (relógio, segundos, volume, rede, bateria, central, Reunir Ago
 
 ### Tema de cursor
 
-<img src="capturas/9-cursor-escuro.png" width="760" alt="Galeria e prévia dos cursores">
+<img src="capturas/10-cursor-escuro.png" width="760" alt="Galeria e prévia dos cursores">
 
 Com o módulo ligado aparecem a **galeria** (o ponteiro de cada tema; um clique escolhe) e a faixa **Ponteiros deste tema**, com os 8 ponteiros principais do tema escolhido. A pré-visualização ao vivo também usa o ponteiro de verdade.
 
@@ -214,7 +241,7 @@ Como em Itens da barra, tudo começa com os valores atuais do seu Windows. O Ini
 
 ## Perfis
 
-<img src="capturas/5-perfis-escuro.png" width="760" alt="Perfis">
+<img src="capturas/6-perfis-escuro.png" width="760" alt="Perfis">
 
 Um perfil é uma combinação de módulos e opções.
 
@@ -231,7 +258,7 @@ Em cada cartão: **Aplicar**, **👁 Pré-visualizar**, **Duplicar** e **Exporta
 
 ## Apps
 
-<img src="capturas/6-apps-escuro.png" width="760" alt="Apps">
+<img src="capturas/7-apps-escuro.png" width="760" alt="Apps">
 
 Para quem acabou de formatar o PC: links **oficiais** de download, organizados por categoria.
 
@@ -244,7 +271,7 @@ Para quem acabou de formatar o PC: links **oficiais** de download, organizados p
 
 ## Configurações
 
-<img src="capturas/7-configuracoes-escuro.png" width="760" alt="Configurações">
+<img src="capturas/8-configuracoes-escuro.png" width="760" alt="Configurações">
 
 | Seção | Opções |
 |---|---|
@@ -260,11 +287,11 @@ Para quem acabou de formatar o PC: links **oficiais** de download, organizados p
 
 Fechar a janela **não** fecha o Layerfold: ele fica na bandeja (perto do relógio), mantendo o visual.
 
-- **Um clique** no ícone abre o **painel rápido**: a animação atual (anterior · pausar · próxima), os ajustes de tela, proporção, velocidade e cores, *Abrir o painel* e *Reverter tudo*. Clique fora ou `Esc` para fechar.
+- **Um clique** no ícone abre o **painel rápido**: a animação atual (anterior · pausar · próxima), uma chave para os widgets, os ajustes de tela, proporção, velocidade e cores, *Abrir o painel* e *Reverter tudo*. Clique fora ou `Esc` para fechar.
 - **Dois cliques** abrem o painel completo.
 - **Botão direito**: abrir o painel, ajustes rápidos, aplicar um perfil, *Reverter tudo* ou **Sair** (o visual original volta; na próxima abertura, o que estava aplicado volta sozinho).
 
-<img src="capturas/10-bandeja-escuro.png" width="300" alt="Painel rápido da bandeja">
+<img src="capturas/11-bandeja-escuro.png" width="300" alt="Painel rápido da bandeja">
 
 ### Atualizações
 
@@ -274,7 +301,7 @@ Em **Configurações › Atualizações** (e em **Sobre**), *Verificar agora* co
 |---|---|---|
 | `Ctrl+Enter` | Painel | Aplicar |
 | `Ctrl+Shift+R` | Painel | Reverter tudo |
-| `Ctrl+1` … `Ctrl+8` | Painel | Ir para Início, Temas, Papéis de parede, Módulos, Perfis, Apps, Configurações, Sobre |
+| `Ctrl+1` … `Ctrl+9` | Painel | Ir para Início, Temas, Papéis de parede, Widgets, Módulos, Perfis, Apps, Configurações, Sobre |
 | `Ctrl+Alt+Shift+R` | Qualquer lugar | Reverter tudo |
 | `Ctrl+Alt+Shift+P` | Qualquer lugar | Aplicar o próximo perfil em destaque |
 

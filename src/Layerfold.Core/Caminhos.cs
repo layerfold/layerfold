@@ -41,6 +41,9 @@ public static class Caminhos
     public static string BackupIcones => Path.Combine(Raiz, "icones-originais.json");
     public static string BackupSons => Path.Combine(Raiz, "sons-originais.json");
 
+    /// <summary>Posição de cada widget na tela (não faz parte dos perfis).</summary>
+    public static string Widgets => Path.Combine(Raiz, "widgets.json");
+    public static string NotasWidget => Path.Combine(Raiz, "widget-notas.txt");
     public static string BackupPapelTelas => Path.Combine(Raiz, "papel-telas-original.json");
     public static string BackupPapelAnimado => Path.Combine(Raiz, "papel-animado-original.json");
     /// <summary>Existe enquanto o papel de parede animado está ativo (para repintar o fundo após queda).</summary>

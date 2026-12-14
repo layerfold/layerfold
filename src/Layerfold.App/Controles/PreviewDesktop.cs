@@ -5,6 +5,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 using Layerfold.Core.Estado;
 using Layerfold.Modules;
 
@@ -204,7 +205,7 @@ public sealed class PreviewDesktop : Decorator
             if (papel is not null)
             {
                 if (!CachePapel.TryGetValue(papel, out var img))
-                    CachePapel[papel] = img = papel.StartsWith("foto:") ? FotoPrevia(papel[5..]) : Layerfold.Modules.Temas.GeradorPapelParede.Desenhar(Layerfold.Modules.Temas.CatalogoTemas.Obter(papel), (int)L * 2, (int)A * 2);
+                    CachePapel[papel] = img = papel.StartsWith("foto:") ? FotoPrevia(papel[5..]) : Layerfold.Modules.Temas.MiniaturaTema.Obter(Layerfold.Modules.Temas.CatalogoTemas.Obter(papel));
                 _imagemTema.Source = img;
             }
             Fade(_imagemTema, papel is null ? 0 : 1);
@@ -615,5 +616,56 @@ public static class Ruido
         var b = new ImageBrush(bmp) { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, t, t), ViewportUnits = BrushMappingMode.Absolute, Stretch = Stretch.None };
         b.Freeze();
         return b;
+    }
+}
+
+/// <summary>
+/// Foto da pré-visualização (para chips e cartões de perfil): a <see cref="PreviewDesktop"/> completa custa
+/// caro para montar, e vários cartões ao mesmo tempo deixavam a abertura lenta. Aqui ela é desenhada uma vez,
+/// quando a interface está ociosa (depois de a janela aparecer), e a mesma imagem serve a todos os cartões
+/// com o mesmo estado.
+/// </summary>
+public sealed class PreviewFoto : Image
+{
+    private static readonly Dictionary<PreviewEstado, ImageSource> Cache = new();
+
+    public static readonly DependencyProperty EstadoProperty = DependencyProperty.Register(
+        nameof(Estado), typeof(PreviewEstado), typeof(PreviewFoto),
+        new PropertyMetadata(null, (d, _) => ((PreviewFoto)d).Pedir()));
+
+    public PreviewEstado? Estado { get => (PreviewEstado?)GetValue(EstadoProperty); set => SetValue(EstadoProperty, value); }
+
+    public PreviewFoto()
+    {
+        Stretch = Stretch.UniformToFill;
+        RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.HighQuality);
+    }
+
+    private void Pedir()
+    {
+        if (Estado is not { } e) { Source = null; return; }
+        if (Cache.TryGetValue(e, out var pronta)) { Source = pronta; return; }
+        Source = null;
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (!Equals(Estado, e)) return; // mudou enquanto esperava
+            Source = Desenhar(e);
+            BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(180)));
+        }, DispatcherPriority.ApplicationIdle);
+    }
+
+    /// <summary>Desenha (ou reaproveita) a foto de um estado.</summary>
+    public static ImageSource Desenhar(PreviewEstado e)
+    {
+        if (Cache.TryGetValue(e, out var img)) return img;
+        const double w = 640, h = 360, escala = 1.25;
+        var p = new PreviewDesktop { Animar = false, Estado = e, Width = w, Height = h };
+        p.Measure(new Size(w, h));
+        p.Arrange(new Rect(0, 0, w, h));
+        p.UpdateLayout();
+        var rtb = new RenderTargetBitmap((int)(w * escala), (int)(h * escala), 96 * escala, 96 * escala, PixelFormats.Pbgra32);
+        rtb.Render(p);
+        rtb.Freeze();
+        return Cache[e] = rtb;
     }
 }

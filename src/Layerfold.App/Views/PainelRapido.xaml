@@ -39,6 +39,16 @@
                 </DockPanel>
             </Border>
 
+            <!-- Widgets: liga e desliga todos de uma vez -->
+            <Border CornerRadius="10" Background="{DynamicResource Superficie}" Padding="12,8" Margin="0,0,0,12">
+                <DockPanel>
+                    <CheckBox x:Name="widgets" DockPanel.Dock="Right" Style="{StaticResource Alternador}" VerticalAlignment="Center"
+                              AutomationProperties.Name="{DynamicResource Nav.Widgets}" Click="Widgets_Click"/>
+                    <TextBlock Style="{StaticResource Glifo}" Text="&#xE80A;" FontSize="15" Foreground="{DynamicResource Destaque}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBlock Text="{DynamicResource Nav.Widgets}" FontWeight="SemiBold" FontSize="12.5" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+
             <local:AjustesPapelView x:Name="ajustes" Compacto="True"/>
 
             <Border Height="1" Background="{DynamicResource Borda}" Margin="0,14,0,12"/>

@@ -74,6 +74,7 @@ public partial class MainWindow : Window
                 Pagina.Inicio => new InicioView(),
                 Pagina.Temas => new TemasView(),
                 Pagina.Papeis => new PapeisView(),
+                Pagina.Widgets => new WidgetsView(),
                 Pagina.Modulos => new ModulosView(),
                 Pagina.Perfis => new PerfisView(),
                 Pagina.Apps => new AppsView(),

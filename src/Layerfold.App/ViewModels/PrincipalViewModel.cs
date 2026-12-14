@@ -17,7 +17,7 @@ using Microsoft.Win32;
 
 namespace Layerfold.App.ViewModels;
 
-public enum Pagina { Inicio, Temas, Papeis, Modulos, Perfis, Apps, Configuracoes, Sobre }
+public enum Pagina { Inicio, Temas, Papeis, Widgets, Modulos, Perfis, Apps, Configuracoes, Sobre }
 
 public enum TipoAviso { Sucesso, Info, Erro }
 
@@ -204,7 +204,7 @@ public sealed partial class PrincipalViewModel : ObservableObject
             }
             else Avisar(Loc.T("Toast.Aplicado"));
         }
-        finally { Ocupado = false; Recalcular(); }
+        finally { Ocupado = false; Recalcular(); RecarregarPaineis(); }
     }
 
     // ---------------- Cursores importados ----------------
@@ -277,7 +277,7 @@ public sealed partial class PrincipalViewModel : ObservableObject
             CarregarRascunho(new EstadoModulos());
             Avisar(Loc.T("Toast.Revertido"));
         }
-        finally { Ocupado = false; }
+        finally { Ocupado = false; RecarregarPaineis(); }
     }
 
     // ---------------- Perfis ----------------
@@ -324,6 +324,13 @@ public sealed partial class PrincipalViewModel : ObservableObject
     /// <summary>Igual a <see cref="AplicarAjuste"/>, sem aviso de "aplicado" (sliders ao vivo).</summary>
     public Task AjustarSilencioso(params (string Modulo, bool Ativo, (string Chave, object Valor)[] Valores)[] ajustes) => Ajustar(true, ajustes);
 
+    /// <summary>Páginas que mostram o estado aplicado (ajustes do papel de parede, widgets) releem depois de aplicar.</summary>
+    private void RecarregarPaineis() { _ajustesPapel?.Recarregar(); _widgets?.Recarregar(); }
+
+    /// <summary>Página Widgets (criada na primeira visita).</summary>
+    public WidgetsViewModel Widgets => _widgets ??= new WidgetsViewModel(this);
+    private WidgetsViewModel? _widgets;
+
     /// <summary>Ajustes de exibição do papel de parede (página e painel da bandeja).</summary>
     public AjustesPapelViewModel AjustesPapel => _ajustesPapel ??= new AjustesPapelViewModel(this);
     private AjustesPapelViewModel? _ajustesPapel;
@@ -349,7 +356,7 @@ public sealed partial class PrincipalViewModel : ObservableObject
             if (erros.Count == 0) { if (!silencioso) Avisar(Loc.T("Toast.Aplicado")); }
             else Avisar(Loc.F("Toast.Erro", erros[0].Erro.Message), TipoAviso.Erro);
         }
-        finally { Ocupado = false; Recalcular(); _ajustesPapel?.Recarregar(); }
+        finally { Ocupado = false; Recalcular(); RecarregarPaineis(); }
     }
 
     /// <summary>Como um módulo está aplicado no sistema agora.</summary>
@@ -372,7 +379,7 @@ public sealed partial class PrincipalViewModel : ObservableObject
             if (erros.Count == 0) Avisar(Loc.F("Toast.PerfilAplicado", p.Nome));
             else Avisar(Loc.F("Toast.Erro", erros[0].Erro.Message), TipoAviso.Erro);
         }
-        finally { Ocupado = false; Recalcular(); }
+        finally { Ocupado = false; Recalcular(); RecarregarPaineis(); }
     }
 
     [RelayCommand]

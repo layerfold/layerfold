@@ -43,6 +43,10 @@ O Layerfold **não inclui** essas imagens e vídeos: a página Papéis de parede
 
 A técnica de mostrar uma janela atrás dos ícones da área de trabalho é conhecida e usada por apps como o [Lively Wallpaper](https://github.com/rocksdanister/lively) (GPL-3.0); a implementação do Layerfold foi escrita do zero.
 
+## Dados do clima
+
+O widget de clima usa a API gratuita do **[Open-Meteo](https://open-meteo.com/)** (dados sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), sem conta e sem chave; o crédito aparece no próprio widget. Só o nome da cidade digitada é enviado.
+
 ## Pacotes de cursores incluídos
 
 O Layerfold traz, embutidos no executável, pacotes de cursores de outros autores cujas licenças permitem redistribuição. Cada pacote vai com o `readme.txt` original do autor.

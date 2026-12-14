@@ -26,6 +26,7 @@ public partial class App : Application
 
     protected override async void OnStartup(StartupEventArgs e)
     {
+        Marca("inicio");
         base.OnStartup(e);
         // Ferramenta de build: gera o .ico do executável (cor de destaque padrão) e sai.
         int iIco = Array.IndexOf(e.Args, "--gerar-icone");
@@ -61,10 +62,14 @@ public partial class App : Application
         ServicoTema.Mudou += () => ModuloCores.CorDoApp = ModuloCores.LerHex(_config.CorDestaque) ?? ModuloCores.CorDoApp;
 
         // O que uma sessão que caiu deixou aplicado (e que o Guard não conseguiu desfazer).
+        Marca("config");
         try { Restos.Desfazer(); } catch (Exception ex) { Log(ex); }
+        Marca("restos");
         IniciarGuard();
 
+        Marca("vigia");
         _gerenciador = new GerenciadorModulos(CatalogoModulos.Criar(), Caminhos.Journal);
+        Marca("modulos");
         // Erros dentro das threads dos módulos (nunca derrubam o app) vão para o log.
         Layerfold.Modules.Barra.ServicoBarra.Instancia.Erro += Log;
         foreach (var c in _gerenciador.Modulos.OfType<ModuloCantos>()) c.Erro += Log;
@@ -87,8 +92,15 @@ public partial class App : Application
         config.Principal = vm;
         config.BackupRestaurado += vm.RecarregarPerfis;
 
+        Layerfold.Modules.Widgets.FonteMidia.Atual = new MidiaWindows();
         _vm = vm;
-        _bandeja = new Bandeja(vm, Mostrar, Sair);
+        Marca("painel-vm");
+        // O ícone da bandeja carrega o Windows Forms (~0,25 s): fica para logo depois de a janela aparecer.
+        // Iniciando só na bandeja, ele é criado na hora.
+        bool soBandeja = e.Args.Contains("--bandeja") && _config.IniciarNaBandeja;
+        if (soBandeja) _bandeja = new Bandeja(vm, Mostrar, Sair);
+        else _ = Dispatcher.BeginInvoke(() => _bandeja ??= new Bandeja(vm, Mostrar, Sair), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+        Marca("bandeja");
         _atalhos = new AtalhosGlobais(
             () => Dispatcher.BeginInvoke(async () => { await vm.ReverterTudo(); if (_janela is null) _bandeja?.Avisar(Loc.T("Toast.Revertido")); }),
             () => Dispatcher.BeginInvoke(async () => await vm.AplicarProximoPerfil()));
@@ -130,6 +142,19 @@ public partial class App : Application
             vm.Avisar(Loc.T("Toast.Recuperado"), TipoAviso.Info, 8);
         }
 
+        if (e.Args.Contains("--diag-midia"))
+        {
+            // Diagnóstico: lê a mídia pelo mesmo caminho do widget e anota no registro de atividade.
+            try
+            {
+                var m = await new MidiaWindows().Ler();
+                Atividade.Registrar(m is null ? "Mídia: nada tocando" : $"Mídia: {m.Origem} · {m.Titulo} · {m.Artista} · tocando={m.Tocando} · capa={m.Capa?.Length ?? 0} bytes");
+            }
+            catch (Exception ex) { Atividade.Registrar("Mídia: erro " + ex.GetType().Name + " " + ex.Message); }
+            await Sair();
+            return;
+        }
+
         int iCap = Array.IndexOf(e.Args, "--capturas");
         if (iCap >= 0 && iCap + 1 < e.Args.Length)
         {
@@ -141,6 +166,15 @@ public partial class App : Application
     }
 
     /// <summary>Processo vigia: se este processo morrer sem restaurar o sistema, ele desfaz as regiões.</summary>
+    // Tempos da abertura (ms desde o início do processo), para achar o que deixa a janela lenta.
+    private static readonly List<string> _marcas = new();
+    private static void Marca(string nome)
+    {
+        if (_marcas.Count > 20) return;
+        var ms = (DateTime.Now - System.Diagnostics.Process.GetCurrentProcess().StartTime).TotalMilliseconds;
+        _marcas.Add($"{nome} {ms:0}");
+    }
+
     private static void IniciarGuard()
     {
         // O vigia é o próprio Layerfold.exe em modo --vigia (sem interface): um único executável.
@@ -171,7 +205,10 @@ public partial class App : Application
             _janela = new MainWindow(_vm, _config);
             _janela.FecharParaBandeja += AoFecharParaBandeja;
         }
+        Marca("janela-criada");
         _janela.Show();
+        Marca("janela-mostrada");
+        _janela.Dispatcher.BeginInvoke(() => { Marca("primeiro-quadro"); Atividade.Registrar("Abertura: " + string.Join(", ", _marcas)); }, System.Windows.Threading.DispatcherPriority.ContextIdle);
         if (_janela.WindowState == WindowState.Minimized) _janela.WindowState = WindowState.Normal;
         _janela.Activate();
     }

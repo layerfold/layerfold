@@ -69,6 +69,7 @@ public partial class PainelRapido : Window
         botaoAnimar.Content = anim.Ativo ? "" : "";
         botaoAnimar.ToolTip = Loc.T(anim.Ativo ? "Papeis.Parar" : "Papeis.Animar");
         System.Windows.Automation.AutomationProperties.SetName(botaoAnimar, (string)botaoAnimar.ToolTip);
+        widgets.IsChecked = _vm.EstadoAplicadoModulo(IdsModulo.Widgets).Ativo;
         int ativos = _vm.Modulos.Count(m => m.Ativo);
         estado.Text = Loc.F("Rapido.Estado", ativos);
     }
@@ -93,6 +94,17 @@ public partial class PainelRapido : Window
     {
         var anim = _vm.EstadoAplicadoModulo(IdsModulo.PapelAnimado);
         await _vm.AjustarSilencioso((IdsModulo.PapelAnimado, !anim.Ativo, []));
+        AtualizarEstado();
+    }
+
+    private async void Widgets_Click(object sender, RoutedEventArgs e)
+    {
+        bool ligar = widgets.IsChecked == true;
+        var e0 = _vm.EstadoAplicadoModulo(IdsModulo.Widgets);
+        // Primeira vez: relógio e desempenho, os mais usados.
+        bool algum = Layerfold.Modules.Widgets.Widget.Ids.Any(id => e0.Logico(id, id is "relogio" or "desempenho"));
+        (string, object)[] valores = ligar && !algum ? [("relogio", true), ("desempenho", true)] : [];
+        await _vm.AjustarSilencioso((IdsModulo.Widgets, ligar, valores));
         AtualizarEstado();
     }
 

@@ -34,5 +34,6 @@ public static class Loc
         Atual = codigo;
         // Textos que os módulos montam (ex.: nomes das telas) usam a mesma tradução.
         Layerfold.Modules.TextosModulos.Traduzir = T;
+        Layerfold.Modules.TextosModulos.Idioma = codigo;
     }
 }

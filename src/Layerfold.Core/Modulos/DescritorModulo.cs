@@ -41,3 +41,12 @@ public sealed record ConfigAlternar(string Chave, string ChaveTexto, bool Padrao
 {
     public override JsonElement ValorPadrao => JsonSerializer.SerializeToElement(Padrao);
 }
+
+/// <summary>Campo de texto curto (ex.: cidade do clima).</summary>
+public sealed record ConfigTexto(string Chave, string ChaveTexto, string Padrao, int Maximo = 60) : DefinicaoConfig(Chave, ChaveTexto)
+{
+    public override JsonElement ValorPadrao => JsonSerializer.SerializeToElement(Padrao);
+
+    /// <summary>Texto de exemplo mostrado no campo vazio (chave de tradução).</summary>
+    public string? ChaveDica { get; init; }
+}

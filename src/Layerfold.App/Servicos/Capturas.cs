@@ -20,6 +20,10 @@ public static class Capturas
     {
         Directory.CreateDirectory(pasta);
         // Capturas vão para o README público: a página Apps usa uma lista fixa, não os programas deste PC.
+        // Nem a música que está tocando nem a cidade da pessoa aparecem nas capturas.
+        Layerfold.Modules.Widgets.FonteMidia.Atual = new MidiaDemonstracao();
+        WidgetsViewModel.CidadeDemonstracao = "Rio de Janeiro";
+        WidgetsViewModel.LeituraDemonstracao = new Layerfold.Modules.Widgets.Leitura(23, 44, 7.1, 16, 61, "C:", 188, 1240, 96);
         CatalogoApps.Demonstracao = () => [new("Google Chrome", null), new("Discord", null), new("Steam", null), new("Spotify", null), new("Microsoft Visual Studio Code", null), new("OBS Studio", null)];
         var original = vm.Rascunho();
         var perfil = vm.Perfis.First(p => p.Perfil.Id == "embutido-moderno");
@@ -63,14 +67,14 @@ public static class Capturas
             cartao.BringIntoView(new Rect(0, Math.Max(0, cartao.ActualHeight - 520), cartao.ActualWidth, 520)); // galeria e ponteiros
             await Task.Delay(700);
         }
-        RenderizarEscala(janela, Path.Combine(pasta, "9-cursor-escuro.png"), 1.0);
+        RenderizarEscala(janela, Path.Combine(pasta, "10-cursor-escuro.png"), 1.0);
 
         // Extra: painel rápido da bandeja.
         vm.Experimentar(original);
         var rapido = new Views.PainelRapido(vm, () => { });
         rapido.Mostrar();
         await Task.Delay(700);
-        RenderizarEscala(rapido, Path.Combine(pasta, "10-bandeja-escuro.png"), 1.0);
+        RenderizarEscala(rapido, Path.Combine(pasta, "11-bandeja-escuro.png"), 1.0);
         rapido.Close();
 
         vm.Experimentar(original);
@@ -105,4 +109,12 @@ public static class Capturas
         using var fs = File.Create(arquivo);
         enc.Save(fs);
     }
+}
+
+/// <summary>Música de demonstração para as capturas (nunca a que está tocando no PC).</summary>
+internal sealed class MidiaDemonstracao : Layerfold.Modules.Widgets.IFonteMidia
+{
+    public Task<Layerfold.Modules.Widgets.InfoMidia?> Ler() =>
+        Task.FromResult<Layerfold.Modules.Widgets.InfoMidia?>(new("Noite Estrelada", "Orquestra Layerfold", true, null, "Spotify"));
+    public Task Comando(Layerfold.Modules.Widgets.ComandoMidia c) => Task.CompletedTask;
 }

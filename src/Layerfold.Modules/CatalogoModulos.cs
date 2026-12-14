@@ -18,6 +18,7 @@ public static class IdsModulo
     public const string PapelAnimado = Animado.ModuloPapelAnimado.Id;
     public const string IconesSistema = Temas.ModuloIconesSistema.Id;
     public const string Sons = Temas.ModuloSons.Id;
+    public const string Widgets = Layerfold.Modules.Widgets.ModuloWidgets.Id;
 }
 
 public static class CatalogoModulos
@@ -99,7 +100,7 @@ public static class CatalogoModulos
         PapelAnimado = Animado.ModuloPapelAnimado.CriarDescritor();
     }
 
-    public static IReadOnlyList<DescritorModulo> Todos => [PapelParede, PapelAnimado, Temas.ModuloIconesSistema.Desc, Temas.ModuloSons.Desc, Cores, Cursor, Cantos, BarraFlutuante, BarraTransparente, IconesCentralizados, ItensBarra];
+    public static IReadOnlyList<DescritorModulo> Todos => [PapelParede, PapelAnimado, Widgets.ModuloWidgets.Desc, Temas.ModuloIconesSistema.Desc, Temas.ModuloSons.Desc, Cores, Cursor, Cantos, BarraFlutuante, BarraTransparente, IconesCentralizados, ItensBarra];
 
     /// <summary>
     /// "Em qual tela": só aparece com mais de um monitor. Os monitores são identificados pelo nome do
@@ -132,6 +133,7 @@ public static class CatalogoModulos
         // Aparência do sistema (Windows 10 e 11)
         new Temas.ModuloPapelParede(),
         new Animado.ModuloPapelAnimado(),
+        new Widgets.ModuloWidgets(),
         new Temas.ModuloIconesSistema(),
         new Temas.ModuloSons(),
         new ModuloCores(),

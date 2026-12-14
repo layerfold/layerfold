@@ -131,6 +131,7 @@ public abstract partial class ItemConfigViewModel : ObservableObject
         ConfigSlider s => new SliderViewModel(s),
         ConfigSelecao s => new SelecaoViewModel(s),
         ConfigAlternar a => new AlternarViewModel(a),
+        ConfigTexto t => new TextoViewModel(t),
         _ => throw new NotSupportedException(d.GetType().Name),
     };
 }
@@ -190,4 +191,17 @@ public sealed partial class AlternarViewModel(ConfigAlternar def) : ItemConfigVi
     partial void OnValorChanged(bool value) => Avisar();
     public override JsonElement ValorJson() => JsonSerializer.SerializeToElement(Valor);
     public override void Definir(JsonElement v) => Valor = v.ValueKind is JsonValueKind.True or JsonValueKind.False ? v.GetBoolean() : def.Padrao;
+}
+
+public sealed partial class TextoViewModel(ConfigTexto def) : ItemConfigViewModel(def)
+{
+    public int Maximo => def.Maximo;
+    public string? Dica => def.ChaveDica is { } k ? Loc.T(k) : null;
+
+    [ObservableProperty]
+    private string _valor = def.Padrao;
+
+    partial void OnValorChanged(string value) => Avisar();
+    public override JsonElement ValorJson() => JsonSerializer.SerializeToElement(Valor.Trim());
+    public override void Definir(JsonElement v) => Valor = v.ValueKind == JsonValueKind.String ? v.GetString() ?? "" : def.Padrao;
 }

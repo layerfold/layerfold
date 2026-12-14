@@ -148,6 +148,7 @@ public static class PreparoTemas
                 GeradorPapelParede.Gerar(t, w, h, Caminhos.Temas);
                 GeradorIcones.Gerar(t, Caminhos.Temas);
                 GeradorSons.Gerar(t, Caminhos.Temas);
+                MiniaturaTema.Gerar(t);
             }
             catch (Exception) { /* sem problema: o módulo gera na hora de aplicar */ }
         }

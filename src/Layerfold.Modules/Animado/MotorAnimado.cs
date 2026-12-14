@@ -160,6 +160,7 @@ public sealed class MotorAnimado
         _thread = new Thread(() =>
         {
             _disp = Dispatcher.CurrentDispatcher;
+            ErrosThread.Proteger(_disp, "papel animado");
             pronto.Set();
             Dispatcher.Run();
         }) { IsBackground = true, Name = "Layerfold.PapelAnimado" };

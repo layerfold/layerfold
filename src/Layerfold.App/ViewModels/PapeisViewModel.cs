@@ -65,7 +65,7 @@ public sealed partial class PapeisViewModel : ObservableObject
         Abas = [new("animados", Loc.T("Papeis.Aba.Animados")), new("fotos", Loc.T("Papeis.Aba.Fotos")),
                 new("videos", Loc.T("Papeis.Aba.Videos")), new("meus", Loc.T("Papeis.Aba.Meus"))];
         Generos = BibliotecaOnline.Generos.Where(g => !g.Video).Select(g => new AbaPapel(g.Id, Loc.T(g.ChaveTexto))).ToList();
-        TemasAnimados = CatalogoTemas.Todos.Select(t => new AnimacaoItem("anim:" + t.Id, Loc.T(t.ChaveNome)) { Miniatura = GeradorPapelParede.Desenhar(t, 480, 270) }).ToList();
+        TemasAnimados = CatalogoTemas.Todos.Select(t => new AnimacaoItem("anim:" + t.Id, Loc.T(t.ChaveNome)) { Miniatura = MiniaturaTema.Obter(t) }).ToList();
         Cenas = CenasExtras.Todas.Select(c => new AnimacaoItem("cena:" + c.Id, Loc.T(c.ChaveNome))).ToList();
         _ = CarregarMiniaturasCenas();
         AtualizarAnimadoAtivo();

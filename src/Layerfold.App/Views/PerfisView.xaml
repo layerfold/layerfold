@@ -48,7 +48,7 @@
                             <StackPanel>
                                 <Grid Margin="10,10,10,0">
                                     <Border CornerRadius="8" BorderBrush="{DynamicResource Borda}" BorderThickness="1">
-                                        <c:PreviewDesktop Estado="{Binding Preview, Mode=OneWay}" Animar="False"/>
+                                        <c:PreviewFoto Estado="{Binding Preview, Mode=OneWay}"/>
                                     </Border>
                                     <Border Style="{StaticResource Etiqueta}" Background="{DynamicResource Destaque}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8"
                                             Visibility="{Binding Aplicado, Converter={StaticResource BoolVis}}">

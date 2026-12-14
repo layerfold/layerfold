@@ -21,6 +21,8 @@ return modo switch
     "queda" => await Queda(args),
     "sonda" => SondaMain(),
     "barra" => Barra(),
+    "folha-widgets" => await FW(args[1]),
+    "teste-widgets" => await TW(),
     "folha-cenas" => FC(args[1]),
     "teste-cenas" => await TCe(args.Skip(1).ToArray()),
     "monitores" => MN(),
@@ -105,6 +107,9 @@ static int MN() { Console.WriteLine(TesteAjustes.Monitores()); return 0; }
 static async Task<int> TCe(string[] a) { await TesteCenas.Rodar(a); return 0; }
 
 static int FC(string s) { FolhaCenas.Gerar(s); return 0; }
+
+static async Task<int> FW(string s) { await TesteWidgets.Folha(s); return 0; }
+static async Task<int> TW() { await TesteWidgets.AoVivo(); return 0; }
 
 static int Barra() { SondaBarra.Rodar(); return 0; }
 

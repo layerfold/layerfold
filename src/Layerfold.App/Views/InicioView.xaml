@@ -188,7 +188,7 @@
                                     <Border.Clip>
                                         <RectangleGeometry Rect="0,0,56,32" RadiusX="9" RadiusY="9"/>
                                     </Border.Clip>
-                                    <c:PreviewDesktop Estado="{Binding Preview, Mode=OneWay}" Animar="False" Stretch="UniformToFill"/>
+                                    <c:PreviewFoto Estado="{Binding Preview, Mode=OneWay}"/>
                                 </Border>
                                 <TextBlock Text="{Binding Nome}" VerticalAlignment="Center" Margin="10,0,0,0" FontWeight="SemiBold" FontSize="13"/>
                                 <TextBlock Style="{StaticResource Glifo}" Text="&#xE73E;" FontSize="11" Margin="8,1,0,0" Foreground="{DynamicResource DestaqueTexto}"

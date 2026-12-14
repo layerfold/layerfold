@@ -7,7 +7,6 @@ namespace Layerfold.App.ViewModels;
 /// <summary>Cartão de um tema completo: miniatura do papel de parede, ícones e o perfil por trás.</summary>
 public sealed class TemaViewModel
 {
-    private static readonly Dictionary<string, ImageSource> Miniaturas = new();
 
     public TemaViewModel(PerfilViewModel perfil, Tema tema)
     {
@@ -25,15 +24,12 @@ public sealed class TemaViewModel
     {
         get
         {
-            if (!Miniaturas.TryGetValue(Tema.Id, out var img))
-                Miniaturas[Tema.Id] = img = GeradorPapelParede.Desenhar(Tema, 640, 360);
-            return img;
+            return MiniaturaTema.Obter(Tema);
         }
     }
 
     /// <summary>Os cinco ícones da área de trabalho do tema, para mostrar no cartão.</summary>
-    public IReadOnlyList<ImageSource> Icones => GeradorIcones.Nomes.Take(4)
-        .Select(n => (ImageSource)Arquivos.Rasterizar(GeradorIcones.Desenhar(Tema, n, 48), 48, 48)).ToList();
+    public IReadOnlyList<ImageSource> Icones => MiniaturaTema.IconesDoTema(Tema);
 
     public Brush Destaque
     {

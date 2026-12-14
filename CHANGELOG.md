@@ -2,6 +2,19 @@
 
 Todas as mudanças importantes do Layerfold ficam aqui. Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.6.0] - 2026-12-14
+
+### Novo
+- **Widgets na área de trabalho** (página nova, `Ctrl+4`): relógio, calendário, clima (Open-Meteo, sem conta), desempenho (processador, memória, disco e rede), tocando agora (Spotify, navegador e outros, com capa e controles) e notas. Quatro estilos, opacidade e tamanho; arrastar para posicionar (a posição fica guardada) ou travar; na área de trabalho ou sempre visíveis. Prévias ao vivo na página e chave no painel da bandeja. Juntos, menos de 1% da CPU.
+- Os atalhos de página agora vão de `Ctrl+1` a `Ctrl+9`.
+
+### Mais rápido
+- O painel abre cerca de 0,5 s mais rápido: as prévias dos perfis viraram imagens desenhadas uma vez, quando a interface está ociosa; o ícone da bandeja é criado logo depois de a janela aparecer; as miniaturas dos temas ficam guardadas em disco e são lidas em vez de redesenhadas.
+- O `.exe` vem com o código já compilado (ReadyToRun): abertura e primeira visita a cada página mais rápidas (o arquivo fica maior).
+
+### Estabilidade
+- Um erro inesperado nas threads do papel de parede animado ou dos widgets é anotado em `logs\erros.log` e não fecha mais o app.
+
 ## [0.5.1] - 2026-12-11
 
 ### Corrigido
